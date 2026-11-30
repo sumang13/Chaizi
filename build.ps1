@@ -73,6 +73,7 @@ Copy-Item (Join-Path $sdk "runtimes\win-x64\native\WebView2Loader.dll") $dist -F
 $distWeb = Join-Path $dist "web"
 if (Test-Path $distWeb) { Remove-Item $distWeb -Recurse -Force }
 Copy-Item (Join-Path $root "web") $distWeb -Recurse
+Copy-Item (Join-Path $root "src\app.config") (Join-Path $dist "Chaizi.exe.config") -Force
 Copy-Item (Join-Path $root "docs\README-dist.txt") (Join-Path $dist "README.txt") -Force
 
 # 5) strip runtime junk

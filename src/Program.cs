@@ -85,6 +85,25 @@ namespace Chaizi
         private WebView2 _view;
         private bool _fatal;
         private bool _sizeApplied;
+        private Size _expectedSize = Size.Empty;
+        private const int WM_DPICHANGED = 0x02E0;
+        private const int WM_WINDOWPOSCHANGING = 0x0046;
+        private const int WM_ENTERSIZEMOVE = 0x0231;
+        private const int WM_EXITSIZEMOVE = 0x0232;
+        private const uint SWP_NOSIZE = 0x0001;
+        private bool _inSizeMove;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WINDOWPOS
+        {
+            public IntPtr hwnd;
+            public IntPtr hwndInsertAfter;
+            public int x;
+            public int y;
+            public int cx;
+            public int cy;
+            public uint flags;
+        }
 
         public MainForm(string[] args)
         {
@@ -107,6 +126,14 @@ namespace Chaizi
             Controls.Add(_view);
 
             Load += OnFormLoad;
+            ResizeEnd += delegate { if (WindowState == FormWindowState.Normal) _expectedSize = Size; };
+            Activated += delegate
+            {
+                if (_expectedSize.IsEmpty) return;
+                if (WindowState != FormWindowState.Normal) return;
+                if (Size == _expectedSize) return;
+                Size = _expectedSize;
+            };
             FormClosing += OnClosing;
             DragEnter += OnDragEnter;
             DragDrop += OnDragDrop;
@@ -130,6 +157,7 @@ namespace Chaizi
             int w = Math.Min((int)(1040 * scale), (int)(wa.Width * 0.95));
             int h = Math.Min((int)(720 * scale), (int)(wa.Height * 0.95));
             MinimumSize = new Size(Math.Min((int)(880 * scale), w), Math.Min((int)(560 * scale), h));
+            _expectedSize = new Size(w, h);
             Size = new Size(w, h);
             Location = new Point(
                 wa.Left + (wa.Width - w) / 2,
@@ -289,8 +317,57 @@ namespace Chaizi
                 if (r.Width > screen.Width) r.Width = screen.Width;
                 if (r.Height > screen.Height) r.Height = screen.Height;
                 Bounds = r;
+                _expectedSize = r.Size;
             }
             catch { }
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_ENTERSIZEMOVE)
+            {
+                _inSizeMove = true;
+            }
+            else if (m.Msg == WM_EXITSIZEMOVE)
+            {
+                _inSizeMove = false;
+                if (WindowState == FormWindowState.Normal) _expectedSize = Size;
+            }
+            else if (m.Msg == WM_WINDOWPOSCHANGING && _sizeApplied && !_inSizeMove && WindowState == FormWindowState.Normal)
+            {
+                // WebView2 在还原时会以“边框级”的增量把父窗口撑大，这里挡掉这种小幅增长
+                var wp = (WINDOWPOS)Marshal.PtrToStructure(m.LParam, typeof(WINDOWPOS));
+                if ((wp.flags & SWP_NOSIZE) == 0)
+                {
+                    int dw = wp.cx - Width;
+                    int dh = wp.cy - Height;
+                    if (dw > 0 && dw <= 40 && dh >= 0 && dh <= 40)
+                    {
+                        wp.cx = Width;
+                        wp.cy = Height;
+                        Marshal.StructureToPtr(wp, m.LParam, false);
+                    }
+                }
+            }
+            else if (m.Msg == WM_DPICHANGED && _sizeApplied)
+            {
+                int dpi = (int)(m.WParam.ToInt64() & 0xFFFF);
+                ApplyForDpi(dpi);
+                return;
+            }
+            base.WndProc(ref m);
+        }
+
+        private void ApplyForDpi(int dpi)
+        {
+            float scale = dpi > 0 ? dpi / 96f : 1f;
+            var wa = Screen.FromHandle(Handle).WorkingArea;
+            int w = Math.Min((int)(1040 * scale), (int)(wa.Width * 0.95));
+            int h = Math.Min((int)(720 * scale), (int)(wa.Height * 0.95));
+            _expectedSize = new Size(w, h);
+            MinimumSize = new Size(Math.Min((int)(880 * scale), w), Math.Min((int)(560 * scale), h));
+            Size = new Size(w, h);
+            Location = new Point(wa.Left + (wa.Width - w) / 2, wa.Top + (wa.Height - h) / 2);
         }
 
         private void OnClosing(object sender, FormClosingEventArgs e)
