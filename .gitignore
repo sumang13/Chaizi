@@ -1,0 +1,14 @@
+# 构建产物
+dist/
+build/
+web/data/ids.js
+web/data/ix.js
+*.user
+*.suo
+.vs/
+node_modules/
+npm-debug.log*
+*.zip
+
+# 原始素材（web/assets/xiaohe.png 已收录同一张图）
+小鹤音形-Full.png

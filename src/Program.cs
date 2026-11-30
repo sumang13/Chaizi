@@ -1,0 +1,297 @@
+﻿using System;
+using System.Drawing;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
+
+namespace Chaizi
+{
+    internal static class Program
+    {
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr FindWindow(string cls, string title);
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr h);
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr h, int cmd);
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDpiAwarenessContext(IntPtr value);
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
+        [DllImport("user32.dll")]
+        internal static extern uint GetDpiForWindow(IntPtr hwnd);
+
+        public static void Log(string msg)
+        {
+            var line = DateTime.Now.ToString("s") + " " + msg + Environment.NewLine;
+            try
+            {
+                File.AppendAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log.txt"), line, Encoding.UTF8);
+            }
+            catch { }
+            try
+            {
+                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "log.txt"), line, Encoding.UTF8);
+            }
+            catch { }
+        }
+
+        [STAThread]
+        private static void Main(string[] args)
+        {
+            bool dpiOk = false;
+            try { dpiOk = SetProcessDpiAwarenessContext(new IntPtr(-4)); } catch { }
+            if (!dpiOk) { try { SetProcessDPIAware(); } catch { } }
+            AppDomain.CurrentDomain.UnhandledException += delegate(object s, UnhandledExceptionEventArgs e)
+            {
+                Log("UNHANDLED: " + (e.ExceptionObject as Exception));
+            };
+
+            bool created;
+            using (var mutex = new Mutex(true, "Chaizi.SingleInstance", out created))
+            {
+                if (!created)
+                {
+                    var h = FindWindow(null, "拆字查询");
+                    if (h != IntPtr.Zero) { ShowWindow(h, 9); SetForegroundWindow(h); }
+                    return;
+                }
+                try
+                {
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new MainForm(args));
+                }
+                catch (Exception ex)
+                {
+                    Log("FATAL: " + ex);
+                    MessageBox.Show("启动失败：" + ex.Message, "拆字查询");
+                }
+            }
+        }
+    }
+
+    internal sealed class MainForm : Form
+    {
+        private readonly string _webRoot;
+        private readonly string _startChar;
+        private readonly bool _wantMap;
+        private WebView2 _view;
+        private bool _fatal;
+
+        public MainForm(string[] args)
+        {
+            _webRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web");
+            string first = args != null && args.Length > 0 ? args[0] : null;
+            _wantMap = first == "--map";
+            _startChar = (_wantMap || first == null) ? null : FirstChar(first);
+
+            Text = "拆字查询";
+            StartPosition = FormStartPosition.CenterScreen;
+            MinimumSize = new Size(760, 500);
+            Size = new Size(1000, 700);
+            BackColor = Color.FromArgb(250, 248, 244);
+            AllowDrop = true;
+
+            _view = new WebView2();
+            _view.Dock = DockStyle.Fill;
+            Controls.Add(_view);
+
+            Load += OnFormLoad;
+            FormClosing += OnClosing;
+            DragEnter += OnDragEnter;
+            DragDrop += OnDragDrop;
+        }
+
+        private void OnFormLoad(object sender, EventArgs e)
+        {
+            ApplyInitialSize();
+            LoadBounds();
+            InitAsync();
+        }
+
+        private void ApplyInitialSize()
+        {
+            float scale = 1f;
+            try { uint d = Program.GetDpiForWindow(Handle); if (d > 0) scale = d / 96f; } catch { }
+            if (scale <= 0.1f) { try { scale = DeviceDpi / 96f; } catch { } }
+            var wa = Screen.FromControl(this).WorkingArea;
+            int w = Math.Min((int)(1040 * scale), (int)(wa.Width * 0.95));
+            int h = Math.Min((int)(720 * scale), (int)(wa.Height * 0.95));
+            MinimumSize = new Size(Math.Min((int)(880 * scale), w), Math.Min((int)(560 * scale), h));
+            Size = new Size(w, h);
+            Location = new Point(
+                wa.Left + (wa.Width - w) / 2,
+                wa.Top + (wa.Height - h) / 2);
+        }
+
+        private async void InitAsync()
+        {
+            try
+            {
+                var env = await CoreWebView2Environment.CreateAsync(null, UserDataFolder(), null);
+                await _view.EnsureCoreWebView2Async(env);
+                var core = _view.CoreWebView2;
+                core.SetVirtualHostNameToFolderMapping("app.local", _webRoot, CoreWebView2HostResourceAccessKind.Allow);
+                core.Settings.IsStatusBarEnabled = false;
+                core.Settings.AreDevToolsEnabled = true;
+                core.Settings.IsZoomControlEnabled = true;
+                core.NewWindowRequested += delegate(object s2, CoreWebView2NewWindowRequestedEventArgs ev)
+                {
+                    ev.Handled = true;
+                    try { System.Diagnostics.Process.Start(ev.Uri); } catch { }
+                };
+                core.NavigationCompleted += delegate(object s, CoreWebView2NavigationCompletedEventArgs ev)
+                {
+                    if (!ev.IsSuccess) ShowLoadError("页面加载失败，请确认 web 目录完整。");
+                };
+                var query = new System.Collections.Generic.List<string>();
+                query.Add("v=" + DateTime.Now.Ticks.ToString());
+                if (_startChar != null) query.Add("c=" + Uri.EscapeDataString(_startChar));
+                else if (_wantMap) query.Add("map=1");
+                var url = "https://app.local/index.html?" + string.Join("&", query.ToArray());
+                _view.Source = new Uri(url);
+            }
+            catch (Exception ex)
+            {
+                Program.Log("WebView2 init failed: " + ex);
+                FallbackToEdge(ex);
+            }
+        }
+
+        private void ShowLoadError(string msg)
+        {
+            MessageBox.Show(this, msg, "拆字查询", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void FallbackToEdge(Exception ex)
+        {
+            _fatal = true;
+            try
+            {
+                var page = Path.Combine(_webRoot, "index.html");
+                if (!File.Exists(page))
+                {
+                    MessageBox.Show(this, "缺少 web\\index.html，程序不完整。", "拆字查询");
+                    Close();
+                    return;
+                }
+                var url = new Uri(page).AbsoluteUri + "?v=" + DateTime.Now.Ticks.ToString();
+                if (_startChar != null) url += "&c=" + Uri.EscapeDataString(_startChar);
+                System.Diagnostics.Process.Start("msedge.exe",
+                    "--app=\"" + url + "\" --window-size=1120,760");
+            }
+            catch (Exception inner)
+            {
+                MessageBox.Show(this,
+                    "无法启动内嵌浏览器（WebView2）：\n" + ex.Message +
+                    "\n\n降级启动 Edge 也失败：\n" + inner.Message,
+                    "拆字查询");
+            }
+            Close();
+        }
+
+        private void OnDragEnter(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(DataFormats.UnicodeText)) e.Effect = DragDropEffects.Copy;
+        }
+
+        private void OnDragDrop(object sender, DragEventArgs e)
+        {
+            var text = e.Data.GetData(DataFormats.UnicodeText) as string;
+            if (string.IsNullOrEmpty(text)) return;
+            var ch = FirstChar(text);
+            if (ch == null) return;
+            if (_view.CoreWebView2 != null)
+                _view.CoreWebView2.ExecuteScriptAsync("window.chaiziQuery && window.chaiziQuery(" + JsString(ch) + ");");
+        }
+
+        private static string FirstChar(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return null;
+            var si = new System.Globalization.StringInfo(s);
+            var t = si.SubstringByTextElements(0, 1);
+            return t;
+        }
+
+        private static string JsString(string s)
+        {
+            var sb = new StringBuilder("\"");
+            foreach (var c in s)
+            {
+                if (c == '"' || c == '\\') { sb.Append('\\'); sb.Append(c); }
+                else if (c < 0x20) sb.Append("\\u").Append(((int)c).ToString("x4"));
+                else sb.Append(c);
+            }
+            sb.Append("\"");
+            return sb.ToString();
+        }
+
+        private static string UserDataFolder()
+        {
+            try
+            {
+                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi", "WebView2");
+                Directory.CreateDirectory(dir);
+                return dir;
+            }
+            catch
+            {
+                var dir2 = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "userdata");
+                Directory.CreateDirectory(dir2);
+                return dir2;
+            }
+        }
+
+        private string SettingsPath()
+        {
+            try
+            {
+                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi");
+                Directory.CreateDirectory(dir);
+                return Path.Combine(dir, "window.txt");
+            }
+            catch
+            {
+                return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "window.txt");
+            }
+        }
+
+        private void LoadBounds()
+        {
+            try
+            {
+                var p = SettingsPath();
+                if (!File.Exists(p)) return;
+                var parts = File.ReadAllLines(p);
+                if (parts.Length < 4) return;
+                int x, y, w, h;
+                if (!int.TryParse(parts[0], out x) || !int.TryParse(parts[1], out y) ||
+                    !int.TryParse(parts[2], out w) || !int.TryParse(parts[3], out h)) return;
+                if (w < 880 || h < 560) return;
+                var r = new Rectangle(x, y, w, h);
+                var screen = Screen.FromRectangle(r).WorkingArea;
+                if (!screen.IntersectsWith(r)) return;
+                Bounds = r;
+            }
+            catch { }
+        }
+
+        private void OnClosing(object sender, FormClosingEventArgs e)
+        {
+            try
+            {
+                if (!_fatal && WindowState == FormWindowState.Normal)
+                    File.WriteAllLines(SettingsPath(), new string[] {
+                        Bounds.X.ToString(), Bounds.Y.ToString(), Bounds.Width.ToString(), Bounds.Height.ToString() });
+            }
+            catch { }
+        }
+    }
+}
