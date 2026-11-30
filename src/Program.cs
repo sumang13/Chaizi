@@ -84,6 +84,7 @@ namespace Chaizi
         private readonly bool _wantMap;
         private WebView2 _view;
         private bool _fatal;
+        private bool _sizeApplied;
 
         public MainForm(string[] args)
         {
@@ -93,6 +94,7 @@ namespace Chaizi
             _startChar = (_wantMap || first == null) ? null : FirstChar(first);
 
             Text = "拆字查询";
+            AutoScaleMode = AutoScaleMode.None;
             try { this.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(760, 500);
@@ -119,6 +121,8 @@ namespace Chaizi
 
         private void ApplyInitialSize()
         {
+            if (_sizeApplied) return;
+            _sizeApplied = true;
             float scale = 1f;
             try { uint d = Program.GetDpiForWindow(Handle); if (d > 0) scale = d / 96f; } catch { }
             if (scale <= 0.1f) { try { scale = DeviceDpi / 96f; } catch { } }
@@ -282,6 +286,8 @@ namespace Chaizi
                 var r = new Rectangle(x, y, w, h);
                 var screen = Screen.FromRectangle(r).WorkingArea;
                 if (!screen.IntersectsWith(r)) return;
+                if (r.Width > screen.Width) r.Width = screen.Width;
+                if (r.Height > screen.Height) r.Height = screen.Height;
                 Bounds = r;
             }
             catch { }
