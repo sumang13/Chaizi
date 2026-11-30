@@ -91,6 +91,21 @@ namespace Chaizi
         private const int WM_ENTERSIZEMOVE = 0x0231;
         private const int WM_EXITSIZEMOVE = 0x0232;
         private const uint SWP_NOSIZE = 0x0001;
+        private const uint SWP_NOZORDER = 0x0004;
+        private const uint SWP_NOACTIVATE = 0x0010;
+        private bool _inDpiChange;
+
+        [DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
         private bool _inSizeMove;
 
         [StructLayout(LayoutKind.Sequential)]
@@ -127,13 +142,6 @@ namespace Chaizi
 
             Load += OnFormLoad;
             ResizeEnd += delegate { if (WindowState == FormWindowState.Normal) _expectedSize = Size; };
-            Activated += delegate
-            {
-                if (_expectedSize.IsEmpty) return;
-                if (WindowState != FormWindowState.Normal) return;
-                if (Size == _expectedSize) return;
-                Size = _expectedSize;
-            };
             FormClosing += OnClosing;
             DragEnter += OnDragEnter;
             DragDrop += OnDragDrop;
@@ -333,7 +341,7 @@ namespace Chaizi
                 _inSizeMove = false;
                 if (WindowState == FormWindowState.Normal) _expectedSize = Size;
             }
-            else if (m.Msg == WM_WINDOWPOSCHANGING && _sizeApplied && !_inSizeMove && WindowState == FormWindowState.Normal)
+            else if (m.Msg == WM_WINDOWPOSCHANGING && _sizeApplied && !_inSizeMove && !_inDpiChange && WindowState == FormWindowState.Normal)
             {
                 // WebView2 在还原时会以“边框级”的增量把父窗口撑大，这里挡掉这种小幅增长
                 var wp = (WINDOWPOS)Marshal.PtrToStructure(m.LParam, typeof(WINDOWPOS));
@@ -351,23 +359,29 @@ namespace Chaizi
             }
             else if (m.Msg == WM_DPICHANGED && _sizeApplied)
             {
-                int dpi = (int)(m.WParam.ToInt64() & 0xFFFF);
-                ApplyForDpi(dpi);
+                // 按系统建议的矩形平滑迁移，不重新居中，避免拖动时跳动
+                _inDpiChange = true;
+                try
+                {
+                    var r = (RECT)Marshal.PtrToStructure(m.LParam, typeof(RECT));
+                    int w = r.Right - r.Left;
+                    int h = r.Bottom - r.Top;
+                    if (w > 0 && h > 0)
+                    {
+                        // 先按新 DPI 收紧最小尺寸，避免旧 MinSize 把窗口顶大
+                        float s = w / 1040f;
+                        MinimumSize = new Size(Math.Min((int)(880 * s), w), Math.Min((int)(560 * s), h));
+                        SetWindowPos(Handle, IntPtr.Zero, r.Left, r.Top, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+                        _expectedSize = new Size(w, h);
+                    }
+                }
+                finally
+                {
+                    _inDpiChange = false;
+                }
                 return;
             }
             base.WndProc(ref m);
-        }
-
-        private void ApplyForDpi(int dpi)
-        {
-            float scale = dpi > 0 ? dpi / 96f : 1f;
-            var wa = Screen.FromHandle(Handle).WorkingArea;
-            int w = Math.Min((int)(1040 * scale), (int)(wa.Width * 0.95));
-            int h = Math.Min((int)(720 * scale), (int)(wa.Height * 0.95));
-            _expectedSize = new Size(w, h);
-            MinimumSize = new Size(Math.Min((int)(880 * scale), w), Math.Min((int)(560 * scale), h));
-            Size = new Size(w, h);
-            Location = new Point(wa.Left + (wa.Width - w) / 2, wa.Top + (wa.Height - h) / 2);
         }
 
         private void OnClosing(object sender, FormClosingEventArgs e)
