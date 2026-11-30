@@ -35,6 +35,15 @@
 
 产物在 dist/，整目录压缩即可分发。仓库已内置 vendor/ixdata.json，构建时无需联网获取音形数据（IDS 数据仍在构建时下载）。
 
+## 发版说明
+
+Release 描述有两种写法：
+
+1. **自动**：不带说明文件时，由 GitHub 根据提交自动生成。
+2. **自定义**：在 `docs/release-notes/` 下新建 `<tag>.md`（例如 `v1.0.2.md`），打 tag 时会把该文件内容作为 Release 描述；模板见 `docs/release-notes/TEMPLATE.md`。
+
+已经发出去的 Release 也可以直接在网页上点 **Edit** 修改描述，不影响已上传的附件。
+
 ## 自动发布
 
 仓库已带 .github/workflows/build.yml：
