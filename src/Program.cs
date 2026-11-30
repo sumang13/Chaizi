@@ -93,6 +93,7 @@ namespace Chaizi
             _startChar = (_wantMap || first == null) ? null : FirstChar(first);
 
             Text = "拆字查询";
+            try { this.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(760, 500);
             Size = new Size(1000, 700);

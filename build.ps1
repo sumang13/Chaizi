@@ -51,9 +51,11 @@ $coreRef = Join-Path $sdk "lib\net462\Microsoft.Web.WebView2.Core.dll"
 $formRef = Join-Path $sdk "lib\net462\Microsoft.Web.WebView2.WinForms.dll"
 $exeOut = Join-Path $dist "Chaizi.exe"
 $srcFile = Join-Path $root "src\Program.cs"
+$iconFile = Join-Path $root "assets\chaizi.ico"
 $cscArgs = @(
     "/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/langversion:5",
     "/win32manifest:$manifest",
+    "/win32icon:$iconFile",
     "/reference:System.dll", "/reference:System.Core.dll",
     "/reference:System.Drawing.dll", "/reference:System.Windows.Forms.dll",
     "/reference:$coreRef",
@@ -71,6 +73,7 @@ Copy-Item (Join-Path $sdk "runtimes\win-x64\native\WebView2Loader.dll") $dist -F
 $distWeb = Join-Path $dist "web"
 if (Test-Path $distWeb) { Remove-Item $distWeb -Recurse -Force }
 Copy-Item (Join-Path $root "web") $distWeb -Recurse
+Copy-Item (Join-Path $root "docs\README-dist.txt") (Join-Path $dist "README.txt") -Force
 
 # 5) strip runtime junk
 foreach ($junk in @((Join-Path $dist "userdata"), (Join-Path $dist "log.txt"), (Join-Path $dist "window.txt"))) {
