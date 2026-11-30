@@ -21,6 +21,8 @@
 
 解压发布包后双击 Chaizi.exe，请保持目录完整（不要只拷 exe）。
 
+运行时数据（WebView2 缓存、最近记录、窗口尺寸）默认写在**程序目录**下的 `userdata/` 与 `window.txt`，整个文件夹可直接搬移；若程序目录不可写，会自动回退到 `%LOCALAPPDATA%\Chaizi`。
+
 ## 构建
 
 需要：Windows、.NET Framework 4.8（系统自带 csc.exe）、Node.js 20+。

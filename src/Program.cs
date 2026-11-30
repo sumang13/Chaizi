@@ -236,15 +236,16 @@ namespace Chaizi
 
         private static string UserDataFolder()
         {
+            // 便携优先：缓存放在程序目录，便于整体搬移；目录不可写时回退到用户目录
             try
             {
-                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi", "WebView2");
+                var dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "userdata");
                 Directory.CreateDirectory(dir);
                 return dir;
             }
             catch
             {
-                var dir2 = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "userdata");
+                var dir2 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi", "WebView2");
                 Directory.CreateDirectory(dir2);
                 return dir2;
             }
@@ -254,13 +255,15 @@ namespace Chaizi
         {
             try
             {
-                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi");
+                var dir = AppDomain.CurrentDomain.BaseDirectory;
                 Directory.CreateDirectory(dir);
                 return Path.Combine(dir, "window.txt");
             }
             catch
             {
-                return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "window.txt");
+                var dir2 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi");
+                Directory.CreateDirectory(dir2);
+                return Path.Combine(dir2, "window.txt");
             }
         }
 
