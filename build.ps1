@@ -15,7 +15,8 @@ if (-not (Test-Path $coreDll)) {
     $nupkg = Join-Path $cache "webview2.nupkg"
     if (-not (Test-Path $nupkg)) {
         Write-Host "downloading WebView2 SDK ..."
-        node (Join-Path $root "build\fetch-sdk.mjs")
+        node (Join-Path $root "tools\fetch-sdk.mjs")
+        if ($LASTEXITCODE -ne 0) { throw "download WebView2 SDK failed" }
     }
     $zip = Join-Path $cache "webview2.zip"
     Copy-Item $nupkg $zip -Force
@@ -25,13 +26,21 @@ if (-not (Test-Path $coreDll)) {
 }
 
 # 2) data
-if (-not $SkipData) { node (Join-Path $root "build\make-data.mjs") }
+if (-not $SkipData) {
+    node (Join-Path $root "tools\make-data.mjs")
+    if ($LASTEXITCODE -ne 0) { throw "make-data failed" }
+}
 if (-not $NoIx) {
-    node (Join-Path $root "build\make-ix.mjs")
+    node (Join-Path $root "tools\make-ix.mjs")
+    if ($LASTEXITCODE -ne 0) { throw "make-ix failed" }
 } else {
     $ix = Join-Path $root "web\data\ix.js"
     if (Test-Path $ix) { Remove-Item $ix -Force }
 }
+
+# check generated data
+$idsJs = Join-Path $root "web\data\ids.js"
+if (-not (Test-Path $idsJs)) { throw "missing web/data/ids.js (run without -SkipData)" }
 
 # 3) compile
 $dist = Join-Path $root "dist"

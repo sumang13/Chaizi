@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   windows:
@@ -24,25 +25,48 @@ jobs:
         shell: pwsh
         run: ./build.ps1
 
-      - name: Package
+      - name: Upload unsigned artifact
+        id: upload_unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: chaizi-unsigned
+          path: dist/
+
+      - name: Sign with SignPath
+        id: sign
+        if: ${{ vars.SIGNPATH_ORG_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: chaizi
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: chaizi
+          github-artifact-id: ${{ steps.upload_unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Package (signed)
+        if: ${{ vars.SIGNPATH_ORG_ID != '' }}
         shell: pwsh
         run: |
-          $name = "Chaizi-win-x64"
-          if ($env:GITHUB_REF -like "refs/tags/*") {
-            $tag = $env:GITHUB_REF -replace "refs/tags/", ""
-            $name = "Chaizi-$tag-win-x64"
-          }
-          Compress-Archive -Path dist/* -DestinationPath "$name.zip" -Force
-          "ZIP_NAME=$name" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $zip = Get-ChildItem signed -Filter *.zip | Select-Object -First 1
+          if (-not $zip) { throw "no signed zip found" }
+          Copy-Item $zip.FullName "Chaizi-win-x64.zip" -Force
+
+      - name: Package (unsigned fallback)
+        if: ${{ vars.SIGNPATH_ORG_ID == '' }}
+        shell: pwsh
+        run: Compress-Archive -Path dist/* -DestinationPath Chaizi-win-x64.zip -Force
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.ZIP_NAME }}
-          path: ${{ env.ZIP_NAME }}.zip
+          name: Chaizi-win-x64
+          path: Chaizi-win-x64.zip
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ env.ZIP_NAME }}.zip
+          files: Chaizi-win-x64.zip
           generate_release_notes: true
