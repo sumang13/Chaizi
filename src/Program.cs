@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -8,9 +8,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.0.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.0.1")]
+[assembly: System.Reflection.AssemblyVersion("2.0.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.0.2.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.0.2")]
 
 namespace Chaizi
 {
@@ -198,11 +198,23 @@ namespace Chaizi
         /// <summary>按当前 DPI 记录「逻辑尺寸」（96 DPI 基准），跨屏切换时用它换算，避免逐次累积放大。</summary>
         private void UpdateLogicalSize()
         {
+            RefreshDpi();
             if (_curDpi <= 0 || WindowState != FormWindowState.Normal) return;
             if (Width <= 0 || Height <= 0) return;
             _logicalSize = new Size(
                 (int)Math.Round(Width * 96.0 / _curDpi),
                 (int)Math.Round(Height * 96.0 / _curDpi));
+        }
+
+        /// <summary>始终以窗口当前所在显示器的 DPI 为准，避免依赖可能滞后/缺失的 WM_DPICHANGED。</summary>
+        private void RefreshDpi()
+        {
+            try
+            {
+                uint d = Program.GetDpiForWindow(Handle);
+                if (d > 0) _curDpi = (int)d;
+            }
+            catch { }
         }
 
         private async void InitAsync()
@@ -658,6 +670,27 @@ namespace Chaizi
                 int minW = (int)Math.Round(880 * newDpi / 96.0);
                 int minH = (int)Math.Round(560 * newDpi / 96.0);
                 MinimumSize = new Size(minW, minH);
+
+                // 拖拽中：完全沿用 v2.0.0 的行为（直接套用系统建议矩形，不做位置钳制）。
+                // 位置由拖拽循环与系统建议共同决定，宿主额外钳制坐标会让鼠标与页面逐渐错位。
+                if (_inSizeMove)
+                {
+                    if (sugW > 0 && sugH > 0)
+                    {
+                        _curDpi = newDpi;
+                        _expectedSize = new Size(sugW, sugH);
+                        Program.Log("dpi(drag) " + newDpi + " " + Width + "x" + Height + " -> " + sugW + "x" + sugH +
+                            " @" + r.Left + "," + r.Top);
+                        _applyingBounds = true;
+                        try
+                        {
+                            SetWindowPos(Handle, IntPtr.Zero, r.Left, r.Top, sugW, sugH,
+                                SWP_NOZORDER | SWP_NOACTIVATE);
+                        }
+                        finally { _applyingBounds = false; }
+                    }
+                    return;
+                }
 
                 int w, h;
                 if (_logicalSize.Width > 0 && _logicalSize.Height > 0)
