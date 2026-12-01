@@ -119,28 +119,62 @@ def read_unihan_table(path):
     return out
 
 
-def load_pinyin(pinyin_dir):
-    """新口径：kTGHZ2013 ∪ kXHC1983 优先；只有两表都没有的字才取 kHanyuPinyin。
-
-    只要字出现在 TGHZ/XHC 任一表里，就以两表的并集为准，不再补 kHanyuPinyin 的又音
-    （例如 干：TGHZ/XHC 只有 gān,gàn，kHanyuPinyin 的 àn 不取）。
-    """
+def load_pinyin_tables(pinyin_dir):
+    """读三张 Unihan 读音表：kTGHZ2013 / kXHC1983 / kHanyuPinyin。"""
     tghz = read_unihan_table(os.path.join(pinyin_dir, "kTGHZ2013.txt"))
     xhc = read_unihan_table(os.path.join(pinyin_dir, "kXHC1983.txt"))
     hanyu = read_unihan_table(os.path.join(pinyin_dir, "kHanyuPinyin.txt"))
-    out = {}
-    for ch in set(tghz) | set(xhc):
-        toks = []
-        for t in tghz.get(ch, []) + xhc.get(ch, []):
-            if t not in toks:
-                toks.append(t)
-        out[ch] = toks
-    for ch, toks in hanyu.items():
-        if ch not in out:
-            out[ch] = list(toks)
-    if not out:
+    if not (tghz or xhc or hanyu):
         print("警告：未找到 kTGHZ2013/kXHC1983/kHanyuPinyin，拼音只保留汉典读音")
-    return out
+    return tghz, xhc, hanyu
+
+
+def build_py_rows(zd, tghz, xhc, hanyu, legacy, ids):
+    """第四版拼音口径。
+
+    1. 底 = kTGHZ2013 ∪ kXHC1983 ∪ 汉典（去重，顺序 TGHZ → XHC → 汉典）；
+    2. 底里没有的字才用 kHanyuPinyin；
+    3. 仍没有的字取旧 pinyin.txt，避免整行丢拼音（如 〇）；
+    4. 多音字排序：pinyin.txt 里已有的读音按 pinyin.txt 顺序提前，其余保持底内顺序，
+       与 v2.0.x 的显示习惯一致。
+    """
+    def hz_py(ch):
+        r = zd.get(ch)
+        if not r or not r.get("py"):
+            return []
+        out = []
+        for p in r["py"].split():
+            if not VALID_PY.match(p):
+                continue
+            if len(p) == 1 and p.isascii():   # 汉典把 ü 类音节截断成的单字母
+                continue
+            if p not in out:
+                out.append(p)
+        return out
+
+    chars = set(ids) | set(tghz) | set(xhc) | set(hanyu) | set(legacy) | {c for c in zd if hz_py(c)}
+    rows = []
+    for ch in sorted(chars, key=ord):
+        base = []
+        for t in tghz.get(ch, []) + xhc.get(ch, []) + hz_py(ch):
+            if t not in base:
+                base.append(t)
+        if base:
+            read = base
+        elif hanyu.get(ch):
+            read = list(hanyu[ch])
+        elif legacy.get(ch):
+            read = list(legacy[ch])
+        else:
+            # 最后兜底：旧表里这一行是汉典给的（可能含单字母），保持不丢字
+            r = zd.get(ch)
+            read = [p for p in (r.get("py") or "").split() if VALID_PY.match(p)] if r else []
+        if not read:
+            continue
+        pri = [t for t in legacy.get(ch, []) if t in read]
+        rest = [t for t in read if t not in pri]
+        rows.append((ch, pri + rest))
+    return rows
 
 
 def load_pinyin_legacy(cache, pinyin_dir):
@@ -216,7 +250,7 @@ def main():
         print("警告：缺少 web/data/ids.js，无法计算合成笔顺校验集（先运行 tools/make-data.mjs）")
 
     zd = load_zd(args.cache, args.mdx)
-    py = load_pinyin(args.pinyin)
+    tghz, xhc, hanyu = load_pinyin_tables(args.pinyin)
     py_legacy = load_pinyin_legacy(args.cache, args.pinyin)
     ccs = load_cnman(args.cache)
 
@@ -245,35 +279,11 @@ def main():
         f.write("\n".join(bs_rows) + "\n")
 
     # 拼音
-    def hz_py(ch):
-        r = zd.get(ch)
-        if not r or not r.get("py"):
-            return None
-        parts = [p for p in r["py"].split() if VALID_PY.match(p)]
-        return parts or None
-
-    def merge_py(primary, extra):
-        """合并两个来源的读音：pinyin-data 在前，补入汉典独有的读音（如 朅 → qiè hé）。
-
-        汉典偶尔把带 ü / 特殊元音的读音截断成单个字母（略 l、虐 n），这类补音丢弃；
-        汉典是唯一来源时保持原样，避免丢字。
-        """
-        if not primary:
-            return list(extra or [])
-        out = list(primary)
-        for r in extra or []:
-            if r not in out and not (len(r) == 1 and r.isascii()):
-                out.append(r)
-        return out
-
-    py_rows = []
-    for ch in sorted(set(ids) | set(py) | set(py_legacy) | {c for c in zd if hz_py(c)}, key=ord):
-        read = merge_py(py.get(ch) or py_legacy.get(ch), hz_py(ch))
-        if read:
-            py_rows.append(ch + "\t" + " ".join(read))
+    py_rows = [ch + "\t" + " ".join(read)
+               for ch, read in build_py_rows(zd, tghz, xhc, hanyu, py_legacy, ids)]
     with open(os.path.join(OUT, "py.tsv"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("# 读音：kTGHZ2013∪kXHC1983 优先，缺字取 kHanyuPinyin、再缺取 pinyin.txt；与汉典并集；"
-                "格式 字<TAB>读音（空格分隔）\n")
+        f.write("# 读音：kTGHZ2013 ∪ kXHC1983 ∪ 汉典 为底；底里没有的字取 kHanyuPinyin、再缺取 pinyin.txt；"
+                "多音字按常用读音优先；格式 字<TAB>读音（空格分隔）\n")
         f.write("\n".join(py_rows) + "\n")
 
     # 总笔画校验集（合成笔顺时，汉典总笔画与合成位数一致的字才显示画数）

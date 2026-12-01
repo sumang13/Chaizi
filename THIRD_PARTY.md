@@ -23,8 +23,8 @@
 ## 4. 拼音数据
 
 - 来源：https://github.com/mozillazg/pinyin-data （MIT），取其中的 `kTGHZ2013`、`kXHC1983`、`kHanyuPinyin` 三个字段
-- 选取规则：`kTGHZ2013 ∪ kXHC1983` 优先；只有这两表都没有的字才用 `kHanyuPinyin`；再没有的字用同包的 `pinyin.txt`（旧口径兜底，避免丢字）
-- 补充来源：汉典 MDict 的「拼音」字段，与上述结果取并集（同一多音字补齐两边的读音，如 `朅` → `qiè hé`）；汉典的单字母残缺补音丢弃
+- 选取规则：以 `kTGHZ2013 ∪ kXHC1983 ∪ 汉典「拼音」` 为底；底里没有的字才用 `kHanyuPinyin`；再没有的字用同包的 `pinyin.txt` 兜底（避免整行丢拼音）
+- 汉典的单字母残缺补音丢弃；多音字顺序按 `pinyin.txt` 的常用读音优先
 - 许可：MIT
 - 用途：`vendor/py.tsv` → `web/data/py.js`，覆盖 45,719 字
 

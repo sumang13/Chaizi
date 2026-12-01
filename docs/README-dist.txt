@@ -1,4 +1,4 @@
-拆字查询 (Chaizi) v2.1.1
+拆字查询 (Chaizi) v2.1.2
 ========================
 
 离线的汉字拆解查询工具：输入一个字，按 CJKVI IDS 数据递归展开，一直拆到
@@ -59,7 +59,7 @@ window.txt       本程序目录下（窗口位置与尺寸）
 --------
 - 拆解：CJKVI IDS（基于 CHISE IDS Database），GPLv2
 - 音形：flypy.cc 的 ixdata.json，版权归小鹤音形作者
-- 拼音：pinyin-data（kTGHZ2013/kXHC1983/kHanyuPinyin，MIT）与汉典读音并集；笔顺：汉典 MDict + CNMan（GB 13000.1）
+- 拼音：pinyin-data（kTGHZ2013/kXHC1983/kHanyuPinyin，MIT）与汉典读音，以 TGHZ/XHC/汉典为底；笔顺：汉典 MDict + CNMan（GB 13000.1）
 - 字表：国务院《通用规范汉字表》（2013）附件1
 - 详见仓库 THIRD_PARTY.md
 
