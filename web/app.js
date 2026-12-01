@@ -181,6 +181,9 @@
 
     // 汉典在线（zdic）拼音/笔顺对照
     renderZdic(ch, py || "", st ? st.text : "");
+
+    // 汉语国学（拼音/笔顺名称/笔顺编码）
+    renderHygx(ch, py || "", st ? st.text : "");
   }
 
   /* ---------- render tree ---------- */
@@ -402,8 +405,15 @@
       return;
     }
     if (d.cmd === "zdic.result") {
-      zdicCache[d.ch] = d;
+      if (d.ok) zdicCache[d.ch] = d; else delete zdicCache[d.ch];
+      delete zdicPending[d.ch];
       if (zdicCur.ch === d.ch) { clearTimeout(zdicCur.timer); showZdic(d); }
+      return;
+    }
+    if (d.cmd === "hygx.result") {
+      if (d.ok) hygxCache[d.ch] = d; else delete hygxCache[d.ch];
+      delete hygxPending[d.ch];
+      if (hygxCur.ch === d.ch) { clearTimeout(hygxCur.timer); showHygx(d); }
       return;
     }
     if (d.cmd === "custom.lookup") {
@@ -417,6 +427,7 @@
 
   /* ---------- 汉典在线（zdic.net，只取拼音与笔顺编号） ---------- */
   var zdicCache = {};
+  var zdicPending = {};
   var zdicCur = { ch: null, py: "", bs: "", timer: 0 };
   var zdicAuto = true;
   try { zdicAuto = localStorage.getItem("chaizi.zdicAuto") !== "0"; } catch (e) {}
@@ -434,7 +445,7 @@
     try { if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage(s); } catch (e) {}
   }
 
-  function zdicLine(label, remote, local, isPinyin) {
+  function onlineLine(label, remote, local, isPinyin) {
     var row = el("div", "ix-row");
     row.appendChild(el("span", "ix-k", label));
     var v = el("span", "ix-v");
@@ -444,15 +455,21 @@
       v.appendChild(el("span", "zdic-v", remote));
       var same;
       if (isPinyin) {
+        // 拼音按“集合”比较：数量或内容任一不同都算异常
         var rt = String(remote).split(/\s+/).filter(Boolean);
         var lt = String(local || "").split(/\s+/).filter(Boolean);
-        same = rt.length > 0 && rt.every(function (t) { return lt.indexOf(t) >= 0; });
+        var rs = rt.slice().sort().join(" ");
+        var ls = lt.slice().sort().join(" ");
+        same = rs === ls;
       } else {
         same = String(local || "").replace(/\s+/g, "") === String(remote).replace(/\s+/g, "");
       }
-      var cmp = el("span", "zdic-cmp" + (same ? "" : " diff"), "本地 " + (local || "—"));
-      cmp.title = same ? "本地已包含 zdic 的读音/笔顺" : "与本地数据不一致";
-      v.appendChild(cmp);
+      // 只有和本地不一致（异常）时才显示“本地 …”
+      if (!same) {
+        var cmp = el("span", "zdic-cmp diff", "本地 " + (local || "—"));
+        cmp.title = "与本地数据不一致";
+        v.appendChild(cmp);
+      }
     }
     row.appendChild(v);
     return row;
@@ -466,8 +483,8 @@
       box.appendChild(el("span", "chip muted", d.error || "在线数据不可用"));
       return;
     }
-    box.appendChild(zdicLine("拼音", d.pinyin, zdicCur.py, true));
-    box.appendChild(zdicLine("笔顺", d.bs, zdicCur.bs, false));
+    box.appendChild(onlineLine("拼音", d.pinyin, zdicCur.py, true));
+    box.appendChild(onlineLine("笔顺", d.bs, zdicCur.bs, false));
   }
 
   function renderZdic(ch, py, bs, force) {
@@ -484,14 +501,86 @@
       return;
     }
     if (zdicCache[ch]) { showZdic(zdicCache[ch]); return; }
+    if (zdicPending[ch]) { box.appendChild(el("span", "chip muted", "查询中…")); return; }
     if (!force && !zdicAuto) {
       box.appendChild(el("span", "chip muted", "自动获取已关闭，点「刷新」获取"));
       return;
     }
+    zdicPending[ch] = 1;
     box.appendChild(el("span", "chip muted", "查询中…"));
     hostPostStr("zdic|" + ch);
     zdicCur.timer = setTimeout(function () {
+      delete zdicPending[ch];
       if (zdicCur.ch !== ch) return;
+      box.innerHTML = "";
+      box.appendChild(el("span", "chip muted", "在线查询超时"));
+    }, 12000);
+  }
+
+  /* ---------- 汉语国学（hanyuguoxue.com，拼音/笔顺名称/笔顺编码） ---------- */
+  var hygxCache = {};
+  var hygxPending = {};
+  var hygxCur = { ch: null, py: "", bs: "", timer: 0 };
+  var hygxAuto = true;
+  try { hygxAuto = localStorage.getItem("chaizi.hygxAuto") !== "0"; } catch (e) {}
+
+  function hygxAutoLabel() {
+    var b = $("hygxAuto");
+    if (!b) return;
+    b.textContent = hygxAuto ? "开启" : "关闭";
+    b.title = hygxAuto
+      ? "自动获取已开启：每次查询都会拉取；点击切换为关闭"
+      : "自动获取已关闭：只有点「刷新」才拉取；点击切换为开启";
+  }
+
+  function plainLine(label, value, cls) {
+    var row = el("div", "ix-row");
+    row.appendChild(el("span", "ix-k", label));
+    var v = el("span", "ix-v");
+    if (!value) v.appendChild(el("span", "chip muted", "—"));
+    else v.appendChild(el("span", cls || "zdic-v", value));
+    row.appendChild(v);
+    return row;
+  }
+
+  function showHygx(d) {
+    var box = $("hygxBox");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!d.ok) {
+      box.appendChild(el("span", "chip muted", d.error || "在线数据不可用"));
+      return;
+    }
+    box.appendChild(onlineLine("拼音", d.pinyin, hygxCur.py, true));
+    box.appendChild(plainLine("笔顺名", d.names, "hygx-names"));
+    box.appendChild(onlineLine("笔顺码", d.code, hygxCur.bs, false));
+  }
+
+  function renderHygx(ch, py, bs, force) {
+    var box = $("hygxBox");
+    if (!box) return;
+    hygxCur.ch = ch; hygxCur.py = py || ""; hygxCur.bs = bs || "";
+    clearTimeout(hygxCur.timer);
+    box.innerHTML = "";
+    var open = $("hygxOpen");
+    if (open) open.href = "https://www.hanyuguoxue.com/zidian/zi-" + ch.codePointAt(0);
+    hygxAutoLabel();
+    if (!CUSTOM_READY) {
+      box.appendChild(el("span", "chip muted", "仅桌面程序支持"));
+      return;
+    }
+    if (hygxCache[ch]) { showHygx(hygxCache[ch]); return; }
+    if (hygxPending[ch]) { box.appendChild(el("span", "chip muted", "查询中…")); return; }
+    if (!force && !hygxAuto) {
+      box.appendChild(el("span", "chip muted", "自动获取已关闭，点「刷新」获取"));
+      return;
+    }
+    hygxPending[ch] = 1;
+    box.appendChild(el("span", "chip muted", "查询中…"));
+    hostPostStr("hygx|" + ch);
+    hygxCur.timer = setTimeout(function () {
+      delete hygxPending[ch];
+      if (hygxCur.ch !== ch) return;
       box.innerHTML = "";
       box.appendChild(el("span", "chip muted", "在线查询超时"));
     }, 12000);
@@ -679,6 +768,17 @@
       try { localStorage.setItem("chaizi.zdicAuto", zdicAuto ? "1" : "0"); } catch (e) {}
       zdicAutoLabel();
       if (state.ch) renderZdic(state.ch, zdicCur.py, zdicCur.bs, zdicAuto);
+    };
+    $("hygxAuto").onclick = function () {
+      hygxAuto = !hygxAuto;
+      try { localStorage.setItem("chaizi.hygxAuto", hygxAuto ? "1" : "0"); } catch (e) {}
+      hygxAutoLabel();
+      if (state.ch) renderHygx(state.ch, hygxCur.py, hygxCur.bs, hygxAuto);
+    };
+    $("hygxRefresh").onclick = function () {
+      if (!state.ch) return;
+      delete hygxCache[state.ch];
+      renderHygx(state.ch, hygxCur.py, hygxCur.bs, true);
     };
     $("zdicRefresh").onclick = function () {
       if (!state.ch) return;

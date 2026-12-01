@@ -10,9 +10,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.2.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.2")]
+[assembly: System.Reflection.AssemblyVersion("2.1.3.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.3.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.3")]
 
 namespace Chaizi
 {
@@ -85,6 +85,18 @@ namespace Chaizi
 
     internal sealed class MainForm : Form
     {
+        // 在线请求：D/E 回退开关 + A/B 节流参数
+        // 回退 D/E：把 BrowserLikeNetwork 改为 false（不带 Cookie、不发 Sec-Fetch 头）
+        private const bool BrowserLikeNetwork = true;
+        // 回退 A：把 MinGapMs 改为 0（关闭同站点请求间隔）；B 的 429 退避仍会生效
+        private const int MinGapMs = 1200;
+        private static readonly CookieContainer CookieJar = new CookieContainer();
+        private static readonly object NetGate = new object();
+        private static DateTime _zdicNext = DateTime.MinValue;
+        private static DateTime _hygxNext = DateTime.MinValue;
+        private static DateTime _zdicBlockedUntil = DateTime.MinValue;
+        private static DateTime _hygxBlockedUntil = DateTime.MinValue;
+
         private readonly string _webRoot;
         private readonly string _startChar;
         private readonly bool _wantMap;
@@ -328,6 +340,7 @@ namespace Chaizi
                 try { s = e.TryGetWebMessageAsString(); } catch { }
                 if (s != null && s.StartsWith("lookup|", StringComparison.Ordinal)) LookupCustom(s.Substring(7));
                 else if (s != null && s.StartsWith("zdic|", StringComparison.Ordinal)) FetchZdic(s.Substring(5));
+                else if (s != null && s.StartsWith("hygx|", StringComparison.Ordinal)) FetchHygx(s.Substring(5));
                 return;
             }
             if (raw.IndexOf("\"custom.pick\"", StringComparison.Ordinal) >= 0) { PickCustom(); return; }
@@ -366,34 +379,29 @@ namespace Chaizi
             string pinyin = null, bs = null, error = null;
             try
             {
-                try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { }
-                var url = "https://www.zdic.net/hans/" + Uri.EscapeDataString(ch);
-                var req = (HttpWebRequest)WebRequest.Create(url);
-                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0";
-                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
-                req.Referer = "https://www.zdic.net/";
-                req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
-                req.Timeout = 8000;
-                req.ReadWriteTimeout = 8000;
-                try { req.Headers.Add("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8"); } catch { }
-                using (var resp = (HttpWebResponse)req.GetResponse())
-                using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+                var wait = BlockedSeconds(ref _zdicBlockedUntil);
+                if (wait > 0)
                 {
-                    var html = sr.ReadToEnd();
+                    error = "请求过快，约 " + wait + " 秒后重试";
+                }
+                else
+                {
+                    WaitTurn(ref _zdicNext);
+                    var html = FetchHtml("https://www.zdic.net/hans/" + Uri.EscapeDataString(ch), "https://www.zdic.net/");
                     // 多音字在页面里是多个 <span class="meta-pinyin">，全部取回
                     pinyin = AllMatches(html, "class=\"meta-pinyin\"[^>]*>\\s*([^<]+?)\\s*<");
                     bs = FirstMatch(html, "笔顺</span>\\s*<span class=\"meta-value[^\"]*\">\\s*([1-5]+)");
                     if (pinyin == null && bs == null) error = "页面中未找到拼音/笔顺";
                 }
             }
-            catch (WebException wex)
+            catch (RateLimitedException rex)
             {
-                var hr = wex.Response as HttpWebResponse;
-                error = hr != null ? "HTTP " + (int)hr.StatusCode : wex.Message;
+                lock (NetGate) _zdicBlockedUntil = DateTime.UtcNow.AddSeconds(rex.RetryAfterSeconds);
+                error = "请求过快，约 " + rex.RetryAfterSeconds + " 秒后重试";
             }
             catch (Exception ex)
             {
-                error = ex.Message;
+                error = NetError(ex);
             }
             var sb = new StringBuilder();
             sb.Append("{\"cmd\":\"zdic.result\",\"ch\":").Append(JsonStr(ch))
@@ -404,6 +412,228 @@ namespace Chaizi
               .Append('}');
             var json = sb.ToString();
             try { _view.BeginInvoke((Action)delegate { SendHostJson(json); }); } catch { }
+        }
+
+        // 汉语国学（hanyuguoxue.com）：拼音、笔顺名称、笔顺编码
+        private void FetchHygx(string ch)
+        {
+            if (string.IsNullOrEmpty(ch)) return;
+            ThreadPool.QueueUserWorkItem(delegate { FetchHygxWorker(ch); });
+        }
+
+        private void FetchHygxWorker(string ch)
+        {
+            string pinyin = null, names = null, code = null, error = null;
+            try
+            {
+                var wait = BlockedSeconds(ref _hygxBlockedUntil);
+                if (wait > 0)
+                {
+                    error = "请求过快，约 " + wait + " 秒后重试";
+                }
+                else
+                {
+                    WaitTurn(ref _hygxNext);
+                    // 汉语国学用十进制码位：https://www.hanyuguoxue.com/zidian/zi-30177
+                    var cp = char.ConvertToUtf32(ch, 0).ToString();
+                    var html = FetchHtml("https://www.hanyuguoxue.com/zidian/zi-" + cp, "https://www.hanyuguoxue.com/");
+                    pinyin = ExtractHygxPinyin(html);
+                    // 页面内嵌的 __HYGX_ZIDIAN_DETAIL__ 有 strokeNames（服务端渲染，图片笔顺页也有）
+                    var strokes = ParseHygxStrokeNames(html);
+                    if (strokes != null)
+                    {
+                        names = string.Join("、", strokes);
+                        var codeSb = new StringBuilder();
+                        foreach (var n in strokes) codeSb.Append(StrokeCode(n));
+                        code = codeSb.ToString();
+                    }
+                    if (code == null) code = FirstMatch(html, "笔顺编码</dt>\\s*<dd>\\s*(\\d+)");
+                    if (code == null) code = FirstMatch(html, "hygx-zd-stroke-codes__value\">\\s*(\\d+)");
+                    if (names == null)
+                    {
+                        var m = Regex.Match(html, "笔顺名称</dt>\\s*<dd>(.*?)</dd>", RegexOptions.Singleline);
+                        names = m.Success ? StripTags(m.Groups[1].Value) : null;
+                    }
+                    if (pinyin == null && names == null && code == null) error = "页面中未找到拼音/笔顺";
+                }
+            }
+            catch (RateLimitedException rex)
+            {
+                lock (NetGate) _hygxBlockedUntil = DateTime.UtcNow.AddSeconds(rex.RetryAfterSeconds);
+                error = "请求过快，约 " + rex.RetryAfterSeconds + " 秒后重试";
+            }
+            catch (Exception ex)
+            {
+                error = NetError(ex);
+            }
+            var sb = new StringBuilder();
+            sb.Append("{\"cmd\":\"hygx.result\",\"ch\":").Append(JsonStr(ch))
+              .Append(",\"ok\":").Append(error == null ? "true" : "false")
+              .Append(",\"pinyin\":").Append(JsonStr(pinyin))
+              .Append(",\"names\":").Append(JsonStr(names))
+              .Append(",\"code\":").Append(JsonStr(code))
+              .Append(",\"error\":").Append(JsonStr(error))
+              .Append('}');
+            var json = sb.ToString();
+            try { _view.BeginInvoke((Action)delegate { SendHostJson(json); }); } catch { }
+        }
+
+        private static string FetchHtml(string url, string referer)
+        {
+            try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { }
+            var req = (HttpWebRequest)WebRequest.Create(url);
+            req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0";
+            req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+            req.Referer = referer;
+            req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+            req.Timeout = 8000;
+            req.ReadWriteTimeout = 8000;
+            try { req.Headers.Add("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8"); } catch { }
+            if (BrowserLikeNetwork)
+            {
+                // D：复用 Cookie 容器；E：补浏览器常见头
+                req.CookieContainer = CookieJar;
+                try { req.Headers.Add("Upgrade-Insecure-Requests", "1"); } catch { }
+                try { req.Headers.Add("Sec-Fetch-Site", "none"); } catch { }
+                try { req.Headers.Add("Sec-Fetch-Mode", "navigate"); } catch { }
+                try { req.Headers.Add("Sec-Fetch-Dest", "document"); } catch { }
+            }
+            HttpWebResponse resp;
+            try
+            {
+                resp = (HttpWebResponse)req.GetResponse();
+            }
+            catch (WebException wex)
+            {
+                var hr = wex.Response as HttpWebResponse;
+                if (hr != null && (int)hr.StatusCode == 429)
+                {
+                    var secs = ParseRetryAfter(hr);
+                    try { hr.Close(); } catch { }
+                    throw new RateLimitedException(secs);
+                }
+                throw;
+            }
+            using (resp)
+            using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+            {
+                return sr.ReadToEnd();
+            }
+        }
+
+        private sealed class RateLimitedException : Exception
+        {
+            public readonly int RetryAfterSeconds;
+            public RateLimitedException(int seconds) : base("HTTP 429") { RetryAfterSeconds = seconds; }
+        }
+
+        private static int ParseRetryAfter(HttpWebResponse hr)
+        {
+            try
+            {
+                var v = hr.Headers["Retry-After"];
+                if (!string.IsNullOrEmpty(v))
+                {
+                    int s;
+                    if (int.TryParse(v, out s)) return Math.Max(1, Math.Min(300, s));
+                    DateTime dt;
+                    if (DateTime.TryParse(v, out dt))
+                    {
+                        var sec = (int)(dt.ToUniversalTime() - DateTime.UtcNow).TotalSeconds;
+                        return Math.Max(1, Math.Min(300, sec));
+                    }
+                }
+            }
+            catch { }
+            return 15;
+        }
+
+        private static int BlockedSeconds(ref DateTime until)
+        {
+            lock (NetGate)
+            {
+                var s = (int)(until - DateTime.UtcNow).TotalSeconds;
+                return s > 0 ? s : 0;
+            }
+        }
+
+        private static void WaitTurn(ref DateTime next)
+        {
+            int delay;
+            lock (NetGate)
+            {
+                var now = DateTime.UtcNow;
+                var earliest = next;
+                delay = now < earliest ? (int)(earliest - now).TotalMilliseconds : 0;
+                next = (now > earliest ? now : earliest).AddMilliseconds(MinGapMs);
+            }
+            if (delay > 0) Thread.Sleep(delay);
+        }
+
+        private static string NetError(Exception ex)
+        {
+            var wex = ex as WebException;
+            if (wex != null)
+            {
+                var hr = wex.Response as HttpWebResponse;
+                return hr != null ? "HTTP " + (int)hr.StatusCode : wex.Message;
+            }
+            return ex.Message;
+        }
+
+        private static string StripTags(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return null;
+            var t = s.Replace("&nbsp;", " ");
+            t = Regex.Replace(t, "<[^>]+>", "");
+            t = Regex.Replace(t, "\\s+", "");
+            return t.Length == 0 ? null : t;
+        }
+
+        // 从 window.__HYGX_ZIDIAN_DETAIL__ 的 strokeNames 数组取笔顺名称
+        private static string[] ParseHygxStrokeNames(string html)
+        {
+            var m = Regex.Match(html, "strokeNames:\\[([^\\]]*)\\]");
+            if (!m.Success) return null;
+            var list = new System.Collections.Generic.List<string>();
+            foreach (Match t in Regex.Matches(m.Groups[1].Value, "\"([^\"]*)\""))
+            {
+                var v = t.Groups[1].Value.Trim();
+                if (v.Length > 0) list.Add(v);
+            }
+            return list.Count == 0 ? null : list.ToArray();
+        }
+
+        // 笔画名称 → 五类笔顺编码（横1 竖2 撇3 点/捺4 其余折类5）
+        private static char StrokeCode(string name)
+        {
+            switch (name)
+            {
+                case "横": case "提": return '1';
+                case "竖": case "竖钩": return '2';
+                case "撇": return '3';
+                case "点": case "捺": return '4';
+                default: return '5';
+            }
+        }
+
+        // 汉语国学的拼音：优先取标题括号里的读音（服务端渲染稳定），再补 .hygx-zd-py-text / data-pinyin
+        private static string ExtractHygxPinyin(string html)
+        {
+            var list = new System.Collections.Generic.List<string>();
+            Action<string> addAll = delegate(string text)
+            {
+                if (text == null) return;
+                foreach (var part in text.Split(new char[] { '、', '，', ',', ' ', '\u00a0' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var v = part.Trim();
+                    if (v.Length > 0 && !list.Contains(v)) list.Add(v);
+                }
+            };
+            addAll(FirstMatch(html, "<title>[^<]*?（([^）]+)）"));
+            addAll(AllMatches(html, "class=\"hygx-zd-py-text\">([^<]+)</span>"));
+            if (list.Count == 0) addAll(AllMatches(html, "data-pinyin=\"([^\"]+)\""));
+            return list.Count == 0 ? null : string.Join(" ", list.ToArray());
         }
 
         private static string FirstMatch(string html, string pattern)
