@@ -47,9 +47,10 @@
     <div class="block">
       <div class="label label-row">
         <span>汉典在线</span>
-        <span class="src" id="zdicSrc">zdic.net</span>
-        <a class="ix-link" id="zdicOpen" href="https://www.zdic.net/" target="_blank" rel="noreferrer">打开</a>
-        <button class="linkbtn" id="zdicRefresh" title="重新获取 zdic 数据">刷新</button>
+        <a class="ix-link" id="zdicOpen" href="https://www.zdic.net/" target="_blank" rel="noreferrer">在 zdic.net 中查看 ↗</a>
+        <span class="src"></span>
+        <button class="linkbtn" id="zdicAuto" title="开启后每次查询自动获取；关闭后只点「刷新」获取">开启</button>
+        <button class="linkbtn" id="zdicRefresh" title="立即获取当前字的 zdic 数据">刷新</button>
       </div>
       <div id="zdicBox" class="ix"></div>
     </div>
@@ -114,7 +115,7 @@
       <div id="batchResult" class="batch-result"></div>
     </div>
     <div id="aboutPane" class="hidden">
-      <p>拆字查询 v2.1.0</p>
+      <p>拆字查询 v2.1.1</p>
       <p>拆解数据：CJKVI IDS（基于 CHISE IDS Database），覆盖 89,937 个字符。</p>
       <p>音形数据：flypy.cc 的 ixdata.json（8,407 字），仅作并列展示。</p>
       <p>拼音数据：pinyin-data（MIT，Unicode/汉典），汉字 45,719 个；笔顺数据：汉典 + CNMan，57,943 个（未收录的字按部件推定）。</p>

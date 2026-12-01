@@ -10,9 +10,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.0")]
+[assembly: System.Reflection.AssemblyVersion("2.1.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.1")]
 
 namespace Chaizi
 {
@@ -380,9 +380,9 @@ namespace Chaizi
                 using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
                 {
                     var html = sr.ReadToEnd();
-                    pinyin = FirstMatch(html, "class=\"meta-pinyin\"[^>]*>\\s*([^<]+?)\\s*<");
+                    // 多音字在页面里是多个 <span class="meta-pinyin">，全部取回
+                    pinyin = AllMatches(html, "class=\"meta-pinyin\"[^>]*>\\s*([^<]+?)\\s*<");
                     bs = FirstMatch(html, "笔顺</span>\\s*<span class=\"meta-value[^\"]*\">\\s*([1-5]+)");
-                    if (pinyin != null) pinyin = pinyin.Trim();
                     if (pinyin == null && bs == null) error = "页面中未找到拼音/笔顺";
                 }
             }
@@ -412,6 +412,21 @@ namespace Chaizi
             {
                 var m = Regex.Match(html, pattern);
                 return m.Success ? m.Groups[1].Value : null;
+            }
+            catch { return null; }
+        }
+
+        private static string AllMatches(string html, string pattern)
+        {
+            try
+            {
+                var list = new System.Collections.Generic.List<string>();
+                foreach (Match m in Regex.Matches(html, pattern))
+                {
+                    var v = m.Groups[1].Value.Trim();
+                    if (v.Length > 0 && !list.Contains(v)) list.Add(v);
+                }
+                return list.Count == 0 ? null : string.Join(" ", list.ToArray());
             }
             catch { return null; }
         }

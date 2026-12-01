@@ -418,6 +418,17 @@
   /* ---------- 汉典在线（zdic.net，只取拼音与笔顺编号） ---------- */
   var zdicCache = {};
   var zdicCur = { ch: null, py: "", bs: "", timer: 0 };
+  var zdicAuto = true;
+  try { zdicAuto = localStorage.getItem("chaizi.zdicAuto") !== "0"; } catch (e) {}
+
+  function zdicAutoLabel() {
+    var b = $("zdicAuto");
+    if (!b) return;
+    b.textContent = zdicAuto ? "开启" : "关闭";
+    b.title = zdicAuto
+      ? "自动获取已开启：每次查询都会拉取；点击切换为关闭"
+      : "自动获取已关闭：只有点「刷新」才拉取；点击切换为开启";
+  }
 
   function hostPostStr(s) {
     try { if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage(s); } catch (e) {}
@@ -433,13 +444,14 @@
       v.appendChild(el("span", "zdic-v", remote));
       var same;
       if (isPinyin) {
-        var first = String(remote).split(/\s+/)[0];
-        same = String(local || "").split(/\s+/).indexOf(first) >= 0;
+        var rt = String(remote).split(/\s+/).filter(Boolean);
+        var lt = String(local || "").split(/\s+/).filter(Boolean);
+        same = rt.length > 0 && rt.every(function (t) { return lt.indexOf(t) >= 0; });
       } else {
         same = String(local || "").replace(/\s+/g, "") === String(remote).replace(/\s+/g, "");
       }
       var cmp = el("span", "zdic-cmp" + (same ? "" : " diff"), "本地 " + (local || "—"));
-      cmp.title = same ? "与本地数据一致" : "与本地数据不一致";
+      cmp.title = same ? "本地已包含 zdic 的读音/笔顺" : "与本地数据不一致";
       v.appendChild(cmp);
     }
     row.appendChild(v);
@@ -458,7 +470,7 @@
     box.appendChild(zdicLine("笔顺", d.bs, zdicCur.bs, false));
   }
 
-  function renderZdic(ch, py, bs) {
+  function renderZdic(ch, py, bs, force) {
     var box = $("zdicBox");
     if (!box) return;
     zdicCur.ch = ch; zdicCur.py = py || ""; zdicCur.bs = bs || "";
@@ -466,11 +478,16 @@
     box.innerHTML = "";
     var open = $("zdicOpen");
     if (open) open.href = "https://www.zdic.net/hans/" + encodeURIComponent(ch);
+    zdicAutoLabel();
     if (!CUSTOM_READY) {
       box.appendChild(el("span", "chip muted", "仅桌面程序支持"));
       return;
     }
     if (zdicCache[ch]) { showZdic(zdicCache[ch]); return; }
+    if (!force && !zdicAuto) {
+      box.appendChild(el("span", "chip muted", "自动获取已关闭，点「刷新」获取"));
+      return;
+    }
     box.appendChild(el("span", "chip muted", "查询中…"));
     hostPostStr("zdic|" + ch);
     zdicCur.timer = setTimeout(function () {
@@ -657,10 +674,16 @@
     $("backBtn").onclick = function () { goNav(-1); };
     $("fwdBtn").onclick = function () { goNav(1); };
     $("customPick").onclick = pickCustom;
+    $("zdicAuto").onclick = function () {
+      zdicAuto = !zdicAuto;
+      try { localStorage.setItem("chaizi.zdicAuto", zdicAuto ? "1" : "0"); } catch (e) {}
+      zdicAutoLabel();
+      if (state.ch) renderZdic(state.ch, zdicCur.py, zdicCur.bs, zdicAuto);
+    };
     $("zdicRefresh").onclick = function () {
       if (!state.ch) return;
       delete zdicCache[state.ch];
-      renderZdic(state.ch, zdicCur.py, zdicCur.bs);
+      renderZdic(state.ch, zdicCur.py, zdicCur.bs, true);
     };
     if (CUSTOM_READY) {
       window.chrome.webview.addEventListener("message", onHostMessage);
