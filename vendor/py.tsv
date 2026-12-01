@@ -1,12 +1,12 @@
-# 读音：pinyin-data（MIT）+ 汉典补充；格式 字<TAB>读音（空格分隔）
+# 读音：pinyin-data（MIT）与汉典读音的并集（多音字补全）；格式 字<TAB>读音（空格分隔）
 〇	líng yuán xīng
 㐀	qiū
-㐁	tiàn
+㐁	tiàn tiǎn
 㐄	kuà
 㐅	wǔ
-㐆	yǐn
-㐌	yí
-㐖	xié
+㐆	yǐn yī
+㐌	yí sì
+㐖	xié yè
 㐜	chóu
 㐡	nuò
 㐤	dān qiú
@@ -23,17 +23,17 @@
 㐳	wù
 㐴	pān
 㐵	rú
-㐷	mǎ
+㐷	mǎ mà mián
 㐸	qiàn cì
 㐹	yì
 㐺	yín zhòng
-㐻	nèi
-㐼	chèng
+㐻	nèi ňg
+㐼	chèng zhěng
 㐽	fēng
 㐾	ruǎn yuàn
 㑀	tài
 㑁	zhuō
-㑂	fǎng
+㑂	fǎng páng
 㑃	ǎo
 㑄	wǔ
 㑅	zuò
@@ -41,9 +41,9 @@
 㑈	dòng
 㑉	sù
 㑊	yì
-㑋	qióng
+㑋	qióng jiòng kǒng
 㑌	kuāng wāng
-㑍	lèi
+㑍	lèi lěi
 㑎	nǎo
 㑏	zhù
 㑐	shū
@@ -51,13 +51,13 @@
 㑔	xǔ
 㑗	shēn
 㑘	jiè
-㑙	dié
+㑙	dié yǒng
 㑚	nuó
 㑛	sù
 㑜	yì chì
 㑝	lòng
 㑞	yìng
-㑟	běng
+㑟	běng bó pěng
 㑣	lán
 㑤	miáo
 㑥	yì
@@ -66,54 +66,54 @@
 㑨	yǔ
 㑩	luó
 㑪	chái
-㑮	hún
+㑮	hún wén
 㑯	xǔ
 㑰	huì
 㑱	rǎo
 㑳	zhòu zhū
-㑵	hàn
+㑵	hàn jí jié zhǎ zí
 㑶	xì
-㑷	tài
-㑸	yáo
+㑷	tài tiàn zhuàn
+㑸	yáo ǎi yóu
 㑹	huì
 㑺	jùn
 㑻	mà
 㑼	lüè
 㑽	táng
-㑾	yáo
-㑿	zhào
+㑾	yáo xiáo
+㑿	zhào tiáo
 㒀	zhāi zhǎ
-㒁	yǔ
-㒂	zhuó
+㒁	yǔ yùn
+㒂	zhuó kù
 㒃	èr
-㒄	rǎn
+㒄	rǎn nàng nèn
 㒅	qǐ
-㒆	chì
-㒇	wǔ
+㒆	chì kè xì xiào yàn
+㒇	wǔ mù
 㒈	hàn
 㒉	tǎng
 㒊	sè
 㒋	sī
 㒌	qióng
-㒍	léi
-㒎	sà
+㒍	léi lěi
+㒎	sà sǎ tàn
 㒑	kuǐ huì
 㒒	pú
 㒓	tà
-㒔	shú dú tù
+㒔	shú dú tù shǔ
 㒕	yāng
 㒖	ǒu
 㒗	tái
 㒙	mián
 㒚	yìn wěn
 㒛	diào
-㒜	yǔ
+㒜	yǔ yú
 㒝	miè wà
-㒞	jùn
+㒞	jùn kě
 㒟	niǎo
 㒠	xiè
 㒡	yóu
-㒤	chè
+㒤	chè shè
 㒥	fēng
 㒦	lěi lèi
 㒧	lì
@@ -124,20 +124,20 @@
 㒳	liǎng
 㒴	gǔ
 㒵	mào
-㒷	guǎ
-㒸	suì
+㒷	guǎ xìng xǔ
+㒸	suì xuán
 㒻	mào
 㒼	mán
 㒽	quān
 㒾	shì
-㒿	lí
+㒿	lí lì
 㓁	wǎng
 㓂	kòu
-㓃	dù
+㓃	dù chuí zhà
 㓄	zhèn
 㓅	tīng
-㓈	bìng
-㓉	huò
+㓈	bìng bèi fèi yè
+㓉	huò huàn huó
 㓊	dòng
 㓋	gòng
 㓌	chēng
@@ -147,175 +147,175 @@
 㓑	xìng
 㓓	nán
 㓔	xiè
-㓖	bì
-㓗	jié
+㓖	bì bié
+㓗	jié qǐ
 㓘	sù
 㓚	gōng
 㓜	yòu
 㓝	xíng
-㓞	qià
+㓞	qià qì yáo
 㓟	pí
 㓠	diàn diǎn
-㓡	fǔ guā
+㓡	fǔ guā fǒu
 㓢	luò
 㓣	qià gē
-㓤	qià
+㓤	qià jié
 㓥	tāng
 㓦	bāi
-㓧	gān
-㓨	cí
+㓧	gān yǎn
+㓨	cí cì
 㓩	xuān jiē
 㓪	lǎng
-㓭	shé
+㓭	shé hé
 㓮	diāo
 㓯	lí
 㓰	huà
 㓱	tóu shū
-㓲	piān
+㓲	piān piàn
 㓳	dī
-㓴	ruǎn
+㓴	ruǎn jùn
 㓵	è
 㓶	qiè
 㓷	yì
-㓸	zhuō dōu
+㓸	zhuō dōu jué zhuó
 㓹	ruì cuì jì
-㓺	jiān qián
-㓼	chì
+㓺	jiān qián jiàn
+㓼	chì chòng
 㓽	chóng
 㓾	xī chí
-㔀	lüè
+㔀	lüè qíng
 㔁	dēng
 㔂	lín
-㔃	jué xuē
+㔃	jué xuē pì
 㔄	sù
 㔅	xiào
-㔆	zàn
-㔉	zhǔ
+㔆	zàn chán
+㔉	zhǔ zhú
 㔊	zhǎn dǎn
-㔋	jiān lán
-㔌	zòu cǒu
-㔍	chuā zhá
-㔎	xiè
+㔋	jiān lán jiàn làn
+㔌	zòu cǒu zhòu
+㔍	chuā zhá duǒ
+㔎	xiè yì
 㔏	lì luǒ
-㔑	chì
+㔑	chì dào qì shuì
 㔒	xí
-㔓	jiǎn
+㔓	jiǎn xiàn
 㔕	jí
 㔗	fèi bèi fú
 㔘	chù
-㔙	bēng
-㔚	jié
-㔜	bá
+㔙	bēng bǎng péng
+㔚	jié kǒu
+㔜	bá bó
 㔝	liǎng liáng
-㔞	kuài
-㔠	xiā hé
+㔞	kuài kuàng wàng
+㔠	xiā hé jiá
 㔡	biē
 㔢	jué xuē
-㔣	léi
-㔤	xìn
+㔣	léi lèi
+㔤	xìn shěn
 㔥	bài pí
 㔦	yǎng
-㔧	lǜ
+㔧	lǜ xuè
 㔨	bèi
 㔩	è
 㔪	lǔ
-㔭	chè
+㔭	chè chí yí
 㔮	nuó
 㔯	xuán suǎn
 㔰	héng
 㔱	yǔ
-㔳	guǐ
+㔳	guǐ gùn huán jué
 㔴	yì
-㔵	xuǎn
+㔵	xuǎn xiàn
 㔶	gòng gǎn
 㔷	lòu
 㔸	tī
 㔹	lè
 㔺	shì
 㔼	sǔn
-㔽	yào
+㔽	yào yǒu
 㔾	xiān jié
 㔿	zòu
 㕁	què
 㕂	yín qín
 㕃	xī
-㕄	zhǐ
-㕅	jiá
+㕄	zhǐ zhì
+㕅	jiá jiǎ
 㕆	hù
-㕇	lā
-㕈	yǐ
+㕇	lā lá
+㕈	yǐ hòu
 㕉	kè
 㕊	fū
-㕋	qín
+㕋	qín jìng
 㕌	ài
-㕎	kè
+㕎	kè è kǔn
 㕏	chú
 㕐	xiě xiè
 㕑	chú
-㕒	wēi
+㕒	wēi wéi wěi
 㕕	huàn
 㕖	sù
 㕗	yòu
-㕙	jùn
+㕙	jùn ruì
 㕚	zhǎo
-㕛	xù
+㕛	xù yǒu yòu
 㕜	shǐ
 㕞	shuā
 㕟	kuì kuài
 㕠	shuāng
-㕡	hé
-㕢	gài hài
-㕣	yǎn
+㕡	hé hè huò
+㕢	gài hài jù lǔn nǒu
+㕣	yǎn yàn
 㕤	qiú
-㕥	shēn
+㕥	shēn yǐ
 㕦	huà
 㕧	xī
 㕨	fàn
-㕩	pàng
+㕩	pàng zhàng
 㕪	dǎn
 㕫	fǎng fēng
 㕬	gōng sòng
-㕭	āo ào
-㕮	fǔ
-㕯	nè
-㕰	xuè ma
+㕭	āo ào bì
+㕮	fǔ tiào
+㕯	nè nèi
+㕰	xuè ma hè
 㕱	yóu
 㕲	huá yíng
 㕴	chén
-㕵	guó
+㕵	guó hún luǒ
 㕶	ň ňg
 㕷	huà pā
 㕸	lì
 㕹	fá
-㕺	xiāo
-㕻	pǒu
+㕺	xiāo háo
+㕻	pǒu tòu
 㕽	sì
-㖀	lè
+㖀	lè luò
 㖁	lìn
 㖂	yì
 㖃	hǒu hòu
 㖅	xù
-㖆	qú
+㖆	qú qǔ
 㖇	ér
 㖊	xún
-㖏	niè
+㖏	niè nèi
 㖐	wěi
 㖑	xiè
 㖒	tí
 㖓	hóng
 㖔	tǔn
-㖕	niè xīn
+㖕	niè xīn bò
 㖖	niè
 㖗	yín
 㖘	zhēn
 㖞	wāi
 㖟	shòu
-㖠	nuò
+㖠	nuò bà
 㖡	yè
-㖢	qí
+㖢	qí jí
 㖣	tòu
 㖤	hán
-㖥	jùn
+㖥	jùn jiǒng
 㖦	dǒng
 㖧	hūn wěn
 㖨	lù
@@ -330,34 +330,34 @@
 㖸	xué niā
 㖹	pēn fèn
 㖺	chǔn
-㖻	niú ròu
-㖼	duǒ
-㖽	zé
+㖻	niú ròu róu
+㖼	duǒ lín móu
+㖽	zé zéi
 㖾	è
 㖿	xié yé
 㗀	yōu
 㗁	è
 㗂	shěng
-㗃	wěn hūn
-㗄	kū
+㗃	wěn hūn yìn
+㗄	kū mán màn
 㗅	hú
-㗆	gé
+㗆	gé kài
 㗇	xiá ya
 㗈	màn
-㗉	lüè è
+㗉	lüè è bì
 㗊	jí léi
 㗋	hóu
 㗌	zhì
 㗏	wāi
-㗑	bai
+㗑	bai bài
 㗒	ài
 㗓	zhuī
 㗔	qiān
 㗕	gòu gōu
 㗖	dàn
-㗗	bēi
-㗘	bó
-㗙	chū nà zhōu
+㗗	bēi bǎi
+㗘	bó fù
+㗙	chū nà zhōu chú
 㗚	lì
 㗛	xiào
 㗜	xiù
@@ -372,9 +372,9 @@
 㗫	qiè
 㗬	zhā
 㗭	xī
-㗰	cóng
+㗰	cóng chù
 㗱	jí
-㗲	huò
+㗲	huò xì
 㗳	tǎ dā
 㗴	yán
 㗵	xù
@@ -391,29 +391,29 @@
 㘃	ruò
 㘄	lēng
 㘅	xián
-㘆	tǎi
+㘆	tǎi tái
 㘇	róng
-㘈	yì nǐ
+㘈	yì nǐ yī
 㘉	zhì
 㘊	xī yì
 㘋	xián
 㘌	jù
-㘍	jí
-㘎	hǎn
-㘐	pào
+㘍	jí qì
+㘎	hǎn hàn
+㘐	pào pěng
 㘑	lì
 㘓	lán
-㘔	sǎi
+㘔	sǎi cǎn
 㘕	hǎn lán
 㘖	yán
 㘗	qū
-㘙	yán
+㘙	yán yǎn
 㘚	hǎn
 㘛	kān
-㘜	chǐ
-㘝	niè
+㘜	chǐ chóu chù
+㘝	niè niǎn nà
 㘞	huò
-㘠	bì
+㘠	bì mì
 㘡	xiá
 㘢	wěng
 㘣	xuán yuán
@@ -421,7 +421,7 @@
 㘥	yóu
 㘦	qín
 㘧	xù
-㘨	niè
+㘨	niè nèi
 㘩	bì
 㘪	hào
 㘫	jǐng
@@ -439,13 +439,13 @@
 㘺	fá
 㘿	niè
 㙀	liù jiù
-㙁	méi mù
+㙁	méi mù mǎng mèi nà
 㙂	duì wèng
 㙃	bāng
 㙄	bì
 㙅	bǎo
 㙇	chù
-㙈	xià
+㙈	xià hán
 㙉	tiǎn
 㙊	cháng zhàng
 㙍	duō
@@ -457,25 +457,25 @@
 㙓	kuí
 㙔	wěi hán
 㙕	kuài
-㙗	wēi
+㙗	wēi kuài
 㙘	yāo
 㙙	lǒng
 㙚	xīng
 㙛	bǔ
-㙜	chí
+㙜	chí tái
 㙝	xié
 㙞	niè
 㙟	lǎng
 㙠	yī yì
 㙡	zōng
-㙢	mán
+㙢	mán mén
 㙣	zhàng
 㙤	xià
-㙥	gùn
+㙥	gùn gǔn
 㙦	xié
-㙨	jì
+㙨	jì qí
 㙩	liáo
-㙪	yì
+㙪	yì yè
 㙫	jí
 㙬	yín
 㙮	dā da
@@ -483,44 +483,44 @@
 㙰	xiè
 㙱	hào
 㙲	yǒng
-㙳	kǎn hǎn
-㙴	chàn
+㙳	kǎn hǎn hé
+㙴	chàn zhàn
 㙵	tái
 㙶	táng
 㙷	zhí zhé
-㙸	bào
+㙸	bào bó pú
 㙹	méng
 㙺	kuí guì
-㙻	chán
+㙻	chán qiè zàn
 㙼	lěi
-㙾	xì
+㙾	xì xué
 㚀	xī
-㚁	qiào
-㚂	nàng
-㚃	yūn
+㚁	qiào qiáo qù
+㚂	nàng ráng
+㚃	yūn yún yùn
 㚅	lóng
 㚆	fù
 㚇	zōng
 㚉	gǔ
 㚊	kāi
 㚋	diāo
-㚌	huà
-㚍	kuǐ kuì
+㚌	huà huǒ
+㚍	kuǐ kuì guó
 㚏	gǎo
 㚐	tào
 㚒	shǎn
-㚓	lǎi
+㚓	lǎi lái
 㚔	niè xìng
-㚕	fú
+㚕	fú bì
 㚖	gǎo zé
-㚗	qié
+㚗	qié xié
 㚘	bàn hè fú
 㚙	jiā
 㚚	kōng kuāng
 㚛	xì
 㚜	yù xù
-㚝	zhuī
-㚞	shěn
+㚝	zhuī kuí
+㚞	shěn měng yìng yùn
 㚟	chuò
 㚠	xiāo
 㚡	jǐ
@@ -533,17 +533,17 @@
 㚨	shěn
 㚩	rǎn
 㚪	hào
-㚫	sà
+㚫	sà shà zhà
 㚬	jūn
 㚭	yóu
-㚯	xín
+㚯	xín xún
 㚰	pēi bǐ
 㚱	qiū
-㚲	chān diǎn diàn
+㚲	chān diǎn diàn shàn
 㚴	bù
 㚵	dōng
 㚶	sì yí
-㚷	ěr
+㚷	ěr nǎi
 㚹	mǎo liǔ
 㚺	yùn
 㚻	jī
@@ -560,21 +560,21 @@
 㛊	duǒ
 㛍	qiè xiǎn xiá
 㛎	lǚ
-㛏	qiú
-㛐	sǒu
+㛏	qiú òu
+㛐	sǒu xuán
 㛑	càn
 㛒	dòu
 㛓	xī
 㛔	fēng péng
 㛕	yì è
 㛖	suō
-㛗	qiē zuō suō
+㛗	qiē zuō suō zuò
 㛘	pò
-㛙	xīn qiè
+㛙	xīn qiè qín shěn shèn
 㛚	tǒng yǒng
-㛛	xìn
+㛛	xìn zhèn
 㛜	yóu
-㛝	bèi
+㛝	bèi bèng
 㛞	lòng
 㛣	yún
 㛤	lí
@@ -583,105 +583,105 @@
 㛧	mǎn
 㛨	qiǎng
 㛩	zhóu
-㛪	yàn yān
+㛪	yàn yān yuán
 㛫	xī
 㛬	lù
 㛭	xī
 㛮	sǎo
 㛯	fàn miǎn zhuàn
-㛱	wěi wēi
+㛱	wěi wēi ruì
 㛲	fà
-㛳	yì
+㛳	yì chà
 㛴	nǎo
 㛵	chēng
-㛶	tàn
+㛶	tàn chóu tán
 㛷	jī
 㛸	shù
 㛹	pián
 㛺	ān
-㛻	kuā
+㛻	kuā kuǐ
 㛼	chā shà
 㛾	xián
 㛿	zhì
 㜂	fēng
-㜃	liàn
+㜃	liàn liáo máng
 㜄	xún
 㜅	xù
 㜆	mì
 㜇	huì yè
 㜈	mù
 㜉	yōng
-㜊	zhǎn
+㜊	zhǎn pàng
 㜋	yì
 㜌	nǒu gòu kòu
 㜍	táng
-㜎	xī xì
+㜎	xī xì qí
 㜏	yún
 㜐	shù
-㜑	fú
+㜑	fú pó
 㜒	yì
 㜓	dá
 㜕	lián
 㜖	cáo
-㜗	cān sēn
+㜗	cān sēn cǎn chú xuàn
 㜘	jù qù chá
 㜙	lù
 㜚	sù
-㜛	nèn
+㜛	nèn ruǎn
 㜜	ào
-㜝	ǎn yǎn
+㜝	ǎn yǎn àn
 㜞	qiàn cán
 㜠	cuī
 㜡	cōng
-㜣	rán rǎn
-㜤	niǎn tiǎn tán
-㜥	mái
-㜦	xín
+㜣	rán rǎn niàn
+㜤	niǎn tiǎn tán shěn
+㜥	mái mó
+㜦	xín hàn niè sì xié
 㜧	yuè
-㜨	nái
-㜩	ào
-㜪	shēn
-㜫	mà
+㜨	nái ér
+㜩	ào bié
+㜪	shēn xiǎn
+㜫	mà méi měi
 㜭	dāng
 㜮	làn lán
 㜯	xī
 㜰	yuè
-㜱	zhì
-㜲	wěng
+㜱	zhì dòng
+㜲	wěng yíng
 㜳	huái
 㜴	mèng
 㜵	niǎo
 㜶	wǎn
-㜷	mí xiǎn
+㜷	mí xiǎn nǎi
 㜸	niè
 㜹	qú
 㜺	zàn
 㜻	liàn
-㜼	zhí
+㜼	zhí zhì
 㜽	zǐ
 㜾	hái
 㜿	xù
 㝀	hào
-㝁	xuān qióng
+㝁	xuān qióng xún
 㝂	zhì zhè
-㝃	miǎn
-㝄	chún
+㝃	miǎn fàn wǎn
+㝄	chún qì rùn
 㝅	gòu
 㝇	chún
 㝈	luán
 㝉	zhù
 㝊	shǒu
-㝋	liǎo
-㝌	jiù
+㝋	liǎo liáo liú
+㝌	jiù jié zhòu
 㝍	xiě
 㝎	dìng
 㝏	jiè
 㝐	róng
-㝑	máng
-㝓	kè
-㝔	yǎo
+㝑	máng páng
+㝓	kè gé
+㝔	yǎo yào
 㝕	níng
-㝖	yí
+㝖	yí yín
 㝗	láng lǎng
 㝘	yóng
 㝙	yín
@@ -689,17 +689,17 @@
 㝛	sù
 㝝	lín
 㝞	yā yà
-㝟	máo
+㝟	máo mào wǔ
 㝠	míng
 㝡	zuì
 㝢	yǔ
-㝣	yì
+㝣	yì yè
 㝤	gòu
 㝥	mǐ
-㝦	jùn
+㝦	jùn yá
 㝧	wěn
 㝩	kāng
-㝪	diàn
+㝪	diàn dǐng
 㝫	lóng
 㝭	xǐng
 㝮	cuì
@@ -709,21 +709,21 @@
 㝲	qǐn
 㝴	wán
 㝵	dé ài
-㝶	ài
+㝶	ài dé
 㝸	biàn
 㝹	nóu
-㝺	lián
+㝺	lián lín
 㝻	jǐn
 㝼	yū
-㝽	chuí
+㝽	chuí shuǐ zhuǐ
 㝾	zuǒ
-㝿	bǒ
+㝿	bǒ bó fù qiàn
 㞀	huī
 㞁	yào
 㞂	tuǐ tuì
-㞃	jì
+㞃	jì jí
 㞄	ān
-㞅	luò
+㞅	luò guǒ
 㞆	jǐ
 㞇	wěi
 㞈	bō
@@ -731,33 +731,33 @@
 㞊	xù
 㞋	niǎn jí
 㞌	yùn
-㞎	bǎ pā
+㞎	bǎ pā fú pá
 㞏	zhé jié
 㞐	jū
 㞑	wěi
 㞒	xiè xì
-㞓	qì jī
+㞓	qì jī qǐ
 㞔	yí
 㞕	xiè
 㞖	cí cì
 㞗	qiú
-㞘	dū
+㞘	dū tún
 㞙	niào
 㞚	qì zhǎ
 㞛	jǐ
 㞜	tuī
 㞞	sóng
 㞟	diàn dǐng
-㞠	láo
+㞠	láo liáo
 㞡	zhǎn
 㞤	yín cén
 㞥	cén
 㞦	jǐ
 㞧	huì
-㞨	zǐ
+㞨	zǐ zǎi
 㞩	lán
 㞪	náo
-㞫	jù
+㞫	jù zǒu
 㞬	qìn
 㞭	dài
 㞯	jié
@@ -772,18 +772,18 @@
 㞹	kě
 㞺	zú
 㞻	hào
-㞼	chéng
+㞼	chéng shèng zhé
 㞽	xuè
-㞾	ní
-㞿	chì
+㞾	ní yì
+㞿	chì qí
 㟀	lián
 㟁	àn
-㟂	mǔ
+㟂	mǔ chǐ
 㟃	sī
 㟄	xiáng
 㟅	yáng
 㟆	huá
-㟇	cuò cuó
+㟇	cuò cuó cuǒ
 㟈	qiú
 㟉	láo
 㟊	fú
@@ -800,11 +800,11 @@
 㟖	lòng lóng
 㟗	bīn
 㟘	tiáo
-㟙	zé
+㟙	zé lǎo zhái
 㟚	qí
 㟛	zàn
 㟜	mí
-㟝	péi
+㟝	péi pǒu
 㟞	zhàn
 㟟	xiàng
 㟠	gǎng
@@ -812,20 +812,20 @@
 㟤	lù
 㟥	cēn
 㟦	yùn
-㟧	è
-㟨	duān
-㟩	mín
+㟧	è niè xùn
+㟨	duān quán
+㟩	mín mǐn wěn
 㟪	wēi wěi
 㟫	quán
-㟬	sǒu
+㟬	sǒu shǔ
 㟭	mín
 㟮	tū
 㟯	è
 㟰	mǐng
 㟱	yǎo
-㟲	jué
+㟲	jué yuán
 㟳	lì
-㟴	kuài
+㟴	kuài kuǐ wěi
 㟵	gǎng
 㟶	yuán
 㟷	da
@@ -847,8 +847,8 @@
 㠊	qū
 㠋	è
 㠌	qī
-㠍	jí
-㠎	jí jié
+㠍	jí jié qì
+㠎	jí jié qì
 㠏	huá
 㠐	jiào
 㠑	zuì
@@ -856,25 +856,25 @@
 㠓	méng
 㠔	bài
 㠕	wěi
-㠖	yǐ
-㠗	ào
+㠖	yǐ jì
+㠗	ào wò
 㠘	yǔ
 㠙	háo
-㠚	duì
+㠚	duì zhuó
 㠛	wò
 㠜	nì
 㠝	cuán
 㠟	lí
 㠠	lú
 㠡	niǎo
-㠢	huái
-㠣	lì
+㠢	huái huà huàn mò
+㠣	lì lài
 㠥	lǜ léi lěi
 㠦	fēng
-㠧	mǐ
+㠧	mǐ mí
 㠨	yù
 㠪	jù
-㠭	zhǎn
+㠭	zhǎn zhàn
 㠮	pēng gāng
 㠯	yǐ
 㠱	jì qǐ
@@ -891,66 +891,66 @@
 㠾	yuān
 㠿	zī cǐ
 㡀	bì
-㡁	kuǎ
+㡁	kuǎ kǎi kuà
 㡂	lì
 㡃	huāng
-㡄	xún
+㡄	xún sǔn
 㡅	nuǒ
 㡆	huāng
-㡇	zhé jiē
+㡇	zhé jiē jí
 㡈	wèn mén miǎn
-㡉	xián
-㡊	qià
-㡋	yé ān
-㡌	mào
+㡉	xián yán
+㡊	qià qiǎn
+㡋	yé ān è
+㡌	mào mèi
 㡎	shān
 㡏	shù xū tóu shū
-㡑	qiāo jiǎo
+㡑	qiāo jiǎo qiǎo
 㡒	zhūn
 㡓	kūn
-㡔	wù
+㡔	wù mù
 㡕	yīng
 㡖	chuáng
 㡗	tí
 㡘	lián lín
-㡙	bī
+㡙	bī bì pí
 㡚	gōu
 㡛	máng
 㡜	xiè xuě
-㡝	fèng
-㡞	lóu lǚ
+㡝	fèng fú
+㡞	lóu lǚ lěi
 㡟	zāo
 㡠	zhèng
 㡡	chú
 㡢	màn
 㡣	lóng
-㡥	yìn
+㡥	yìn yǐn
 㡦	pīn
 㡧	zhèng
 㡨	jiān qiān
 㡩	luán
 㡪	nié
 㡫	yì
-㡭	jì
+㡭	jì kuí
 㡮	jí
 㡯	zhái dù duó
 㡰	yǔ
 㡱	jiǔ
 㡲	huán
-㡳	zhǐ
+㡳	zhǐ dǐ zhé
 㡴	lā
 㡵	líng
-㡶	zhǐ
+㡶	zhǐ jì
 㡷	běn
 㡸	zhà zhǎ chá
-㡹	jū
+㡹	jū cì
 㡺	dàn
 㡻	liào
 㡼	yì
 㡽	zhào
 㡾	xiàn
 㡿	chì
-㢀	cì
+㢀	cì zì
 㢁	chǐ shǐ
 㢂	yǎn tuí duī
 㢃	láng
@@ -961,12 +961,12 @@
 㢉	chá
 㢊	ǎi yǐ
 㢋	chǐ
-㢍	yǐng
-㢎	zhé
+㢍	yǐng yíng
+㢎	zhé chà zé zhái
 㢏	tóu yǔ yú
 㢑	tuí
 㢒	chá
-㢓	yǎo
+㢓	yǎo zhàng
 㢔	zǒng
 㢖	pān bān
 㢗	qiào
@@ -977,10 +977,10 @@
 㢜	kāng kàng
 㢝	sū
 㢞	yì
-㢟	chān
-㢠	jiǒng
+㢟	chān chǎn
+㢠	jiǒng jùn
 㢡	jiǎng
-㢣	jìng
+㢣	jìng qíng
 㢥	dòng
 㢧	juàn
 㢨	hàn
@@ -988,25 +988,25 @@
 㢬	hóng
 㢮	chí
 㢯	diāo mín
-㢰	bì
+㢰	bì huán
 㢲	xùn
 㢳	lú
 㢵	xié shè
 㢶	bì
 㢸	bì
 㢺	xián
-㢻	ruì
+㢻	ruì wěi
 㢼	biè
 㢽	ěr
 㢾	juàn
 㣀	zhèn
 㣁	bèi
-㣂	è
-㣃	yǔ
+㣂	è yì
+㣃	yǔ yù
 㣄	qú
 㣅	zàn
-㣆	mí
-㣇	yì
+㣆	mí pèi
+㣇	yì nǐ
 㣈	sì
 㣌	shàn
 㣍	tái
@@ -1022,22 +1022,22 @@
 㣛	tà huì
 㣜	xíng
 㣝	sōng
-㣞	duó
+㣞	duó duò
 㣟	xì
 㣠	tāo tóng
 㣢	tí
-㣣	shàn
+㣣	shàn shǎn
 㣤	jiàn
 㣥	zhì
 㣦	wēi
-㣧	yìn
-㣪	huǎn
+㣧	yìn yǒng
+㣪	huǎn kuò
 㣫	zhǒng dòng
 㣬	qì
 㣭	zōng
 㣯	xiè
 㣰	xiè
-㣱	zé
+㣱	zé zuò
 㣲	wéi
 㣵	tà
 㣶	zhān
@@ -1048,16 +1048,16 @@
 㣽	shù nù
 㣾	chà
 㣿	zhuó diǎo
-㤁	miǎn
+㤁	miǎn tiǎn
 㤂	jí
 㤃	fáng
 㤄	pèi
 㤅	ài xì jì
 㤆	fàn
-㤇	ǎo
+㤇	ǎo fó wù
 㤈	qìn
-㤉	qiā yà
-㤊	xiào
+㤉	qiā yà qià yá
+㤊	xiào yáo
 㤋	fēn
 㤌	gān
 㤍	qiāo qiǎo
@@ -1067,38 +1067,38 @@
 㤑	yòu
 㤒	gāo
 㤓	bèn
-㤔	fù
+㤔	fù fú
 㤕	chù pò
 㤖	zhù
-㤘	zhòu
+㤘	zhòu chù cù
 㤚	háng
-㤛	nín
+㤛	nín rèn
 㤜	jué
 㤝	chōng
 㤞	chà duó zé
-㤟	kǒng
+㤟	kǒng tòu
 㤠	liè
 㤡	lì liè
-㤢	yù
-㤤	yú
+㤢	yù xù
+㤤	yú yǔ
 㤥	hài
 㤦	lì
-㤧	hóu
-㤨	gǒng
+㤧	hóu hòu
+㤨	gǒng qióng
 㤩	kè
 㤪	yuàn
 㤫	dé
-㤬	huì
+㤬	huì kuì
 㤭	jiāo
-㤮	guàng
-㤯	jiǒng
-㤰	zuò
+㤮	guàng kuáng
+㤯	jiǒng jùn
+㤰	zuò zǎn
 㤱	fù dòu
-㤲	qiè
+㤲	qiè qù
 㤳	běi
-㤴	chè shè dié
+㤴	chè shè dié xí
 㤵	cí
-㤶	máng màng
+㤶	máng màng páng
 㤷	hān
 㤸	xì
 㤹	qiú jiù
@@ -1108,41 +1108,41 @@
 㤾	sàn tàn
 㤿	yān
 㥀	zhí dé
-㥁	dé
+㥁	dé zhí zhòu
 㥂	tè
 㥃	mèn
 㥄	líng
 㥅	shòu
-㥆	tuì
-㥇	cán
+㥆	tuì diàn
+㥇	cán càn
 㥈	dié
-㥉	chè
+㥉	chè chì
 㥊	péng pēng
 㥋	yī
 㥌	jú
 㥍	jì
-㥎	lái
+㥎	lái lí
 㥏	tiǎn
 㥐	yuàn
 㥒	cǎi cāi
-㥓	qī
-㥔	yù
+㥓	qī qǐ
+㥔	yù yú
 㥕	lián
 㥖	cōng
 㥚	yú yǔ
-㥛	jí kè
+㥛	jí kè sù
 㥜	wèi
-㥝	mǐ
-㥞	suì
+㥝	mǐ miǎn
+㥞	suì cuì qiàn
 㥟	xié
-㥠	xū
-㥡	chì
+㥠	xū xǔ
+㥡	chì xì
 㥢	qiú jiū
 㥣	huì
 㥥	yú
-㥦	qiè
+㥦	qiè xiá xiǎn
 㥧	shùn
-㥨	shuì wěi
+㥨	shuì wěi chuí
 㥩	duǒ
 㥪	lóu
 㥫	dūn
@@ -1152,24 +1152,24 @@
 㥯	yǐn
 㥰	sāo
 㥱	fěi
-㥲	chēn shèn
+㥲	chēn shèn yín
 㥳	yuán
-㥴	yí tí
+㥴	yí tí yǐ
 㥵	hùn
 㥶	sè qiān
-㥷	yè
+㥷	yè yì
 㥸	mǐn
 㥹	fěn
-㥺	hé
-㥼	yìn yān
+㥺	hé hè
+㥼	yìn yān yǐn
 㥽	cè zé
 㥾	nì
 㥿	ào
 㦀	féng
 㦁	lián liǎn
-㦂	cháng
+㦂	cháng tàng
 㦃	chǎn
-㦄	má
+㦄	má mì
 㦅	diē dì chài
 㦆	hū xiā
 㦇	lù
@@ -1177,33 +1177,33 @@
 㦉	yì
 㦊	huá
 㦋	zhā
-㦌	hū xù
+㦌	hū xù tuì
 㦍	è
-㦎	huò
+㦎	huò huà
 㦏	sǔn xuàn
 㦐	nì
-㦑	xiàn hān
+㦑	xiàn hān liǎn
 㦒	lí
 㦓	xiàn rǎn
 㦔	yàn
 㦕	lóng
 㦖	mèn
-㦗	jīn jìn
+㦗	jīn jìn jiàn
 㦘	jī
 㦚	biǎn
 㦛	yǔ yú
 㦜	huò xuè
 㦝	miǎo
 㦞	chóu
-㦟	mái
+㦟	mái hài
 㦡	lè
-㦢	jié
+㦢	jié qì
 㦣	wèi
 㦤	yì
-㦥	xuān xiǎn
-㦦	xì
+㦥	xuān xiǎn huán
+㦦	xì hè
 㦧	cǎn
-㦨	lán
+㦨	lán làn
 㦩	yǐn
 㦪	xiè
 㦫	zā
@@ -1213,43 +1213,43 @@
 㦯	huò
 㦰	jiān
 㦱	wǒ
-㦴	gé
+㦴	gé qià
 㦵	zhū
 㦶	dié yǒng
 㦷	yǒng
 㦸	jǐ
-㦹	yáng
-㦺	rù
-㦻	xí
+㦹	yáng àng yǐng
+㦺	rù rǔ
+㦻	xí zhé
 㦼	shuàng
-㦽	yù
+㦽	yù xù
 㦾	yí
 㦿	qiǎn hù
 㧀	jí
 㧁	qù hé
 㧂	tián
 㧃	shōu jiū
-㧄	qiǎn
+㧄	qiǎn qiú
 㧅	mù dāo
 㧆	jīn
 㧇	mǎo
-㧈	yǐn
-㧉	gài hài yè
+㧈	yǐn yìn
+㧉	gài hài yè kuì
 㧊	pō bá
-㧋	xuǎn
+㧋	xuǎn xiǎn
 㧌	mào
 㧍	fǎng bēng
 㧎	yá yà qiā
 㧏	gāng
 㧐	sǒng
-㧑	huī
-㧒	yù
+㧑	huī wéi wěi
+㧒	yù xué yuè
 㧓	guā
 㧔	guài
-㧕	liǔ
+㧕	liǔ jiù yú
 㧖	è
 㧗	zǐ jǐ zhǐ
-㧘	zì
+㧘	zì cuì nǎo
 㧙	bì bié
 㧚	wǎ
 㧛	lǎn
@@ -1257,7 +1257,7 @@
 㧟	kuǎi
 㧡	hài wèi
 㧢	yīn
-㧣	zhū
+㧣	zhū zhù
 㧤	chòng
 㧥	xiǎn
 㧦	xuàn hōng
@@ -1270,19 +1270,19 @@
 㧮	hū
 㧯	lǎo
 㧰	lì
-㧱	chèn
+㧱	chèn ná nì tiàn
 㧲	sǎn
-㧳	zhuò bāi
+㧳	zhuò bāi bǎi bó
 㧴	wǒ é
-㧵	póu
+㧵	póu pǒu
 㧶	kēng
-㧷	tùn
+㧷	tùn duò
 㧸	pēng
 㧹	tè
 㧺	tà
-㧻	zhuó zú dū
+㧻	zhuó zú dū zhǐ
 㧼	biào
-㧽	gù
+㧽	gù hú
 㧾	hū
 㨀	bǐng
 㨁	zhì zhí
@@ -1293,17 +1293,17 @@
 㨆	lǐn
 㨇	pó
 㨈	jǐ
-㨉	mín wěn
+㨉	mín wěn mǐn
 㨊	wěi tuǒ duò
-㨋	chě
-㨌	gòu
+㨋	chě lè zhèn
+㨌	gòu rú rǔ
 㨍	bāng
-㨎	rú
+㨎	rú ruán
 㨏	tān
-㨐	bǔ
+㨐	bǔ péi
 㨑	zōng
-㨒	kuī
-㨓	láo
+㨒	kuī kuí wěi xié
+㨓	láo liáo
 㨔	hàn
 㨕	yíng
 㨖	zhì
@@ -1313,13 +1313,13 @@
 㨚	xún sǔn
 㨛	shǎn shàn
 㨜	qián
-㨝	xiē
+㨝	xiē xiè
 㨞	sù
-㨟	hāi
+㨟	hāi hái
 㨠	mì
 㨡	hún
 㨢	pī
-㨤	huì
+㨤	huì kuǎi wài
 㨥	nà
 㨦	sǒng
 㨧	bèn
@@ -1329,21 +1329,21 @@
 㨫	lǎn
 㨭	hù
 㨮	dōu
-㨯	huò
-㨰	gǔn
+㨯	huò kuò
+㨰	gǔn gé hùn huò jié
 㨱	yáo
 㨲	cè
 㨳	guǐ jì
 㨴	jiàn
 㨵	jiǎn
-㨶	dǎo
+㨶	dǎo chóu zhǒu zhòu
 㨷	jìn
 㨸	mà
 㨹	huì xuě
-㨺	miǎn mén
+㨺	miǎn mén mì
 㨻	cán shǎn zàn chàn
 㨼	lüè
-㨽	pì
+㨽	pì pǐ qiǎo
 㨾	yàng
 㨿	jù
 㩀	jù
@@ -1352,8 +1352,8 @@
 㩄	shāi
 㩅	chōu
 㩆	jiù zú
-㩇	huò zuó huá
-㩈	yǔn
+㩇	huò zuó huá huà
+㩈	yǔn xiàn
 㩉	dá lā xī xié
 㩊	xuān
 㩋	xiāo sù
@@ -1364,9 +1364,9 @@
 㩒	qín
 㩓	huǐ
 㩔	tún
-㩖	qiáng
-㩗	xí
-㩘	nǐ
+㩖	qiáng tiáo
+㩗	xí xié
+㩘	nǐ yǐ
 㩙	sāi
 㩚	méng
 㩛	tuán
@@ -1376,35 +1376,35 @@
 㩟	zhài
 㩠	āo piǎo póu
 㩡	luǒ
-㩢	miè mì
+㩢	miè mì mí
 㩤	fū
 㩦	xié xī
 㩧	bó
 㩨	huì
-㩩	qǐng
-㩪	xié
-㩭	bó
-㩮	qián
-㩯	pó
-㩰	jiǎo
+㩩	qǐng qǐ
+㩪	xié xìn yé
+㩭	bó jiǎo xiào
+㩮	qián xián
+㩯	pó bǎn pán
+㩰	jiǎo qiáo xiǔ
 㩱	jué
-㩲	kǔn
+㩲	kǔn quán
 㩳	sǒng
 㩴	jú qú
 㩵	è
-㩶	niè
+㩶	niè nǐng
 㩷	qiān
 㩸	dié
-㩹	dié
+㩹	dié zhá
 㩻	qī guì guǐ
 㩼	zhī
 㩽	qí chì è
-㩾	zhuì qí
+㩾	zhuì qí chuí
 㩿	kū
 㪀	yú
 㪁	qín kān qiàn qián
 㪂	kū
-㪃	hé
+㪃	hé kě kè
 㪄	fú
 㪅	gèng gēng
 㪆	dǐ
@@ -1413,7 +1413,7 @@
 㪉	hé
 㪊	qún
 㪋	hàn hě
-㪌	tǒng
+㪌	tǒng yú yǔ
 㪍	bó bèi
 㪎	shǎn nà
 㪏	bǐ
@@ -1421,12 +1421,12 @@
 㪑	yè
 㪒	ní
 㪓	chuái
-㪔	sàn
+㪔	sàn tán
 㪕	diào chuò
 㪖	lù
 㪗	tǒu
 㪘	liǎn
-㪙	kě
+㪙	kě kè kuò
 㪚	sàn
 㪛	zhěn
 㪜	chuǎi duǒ
@@ -1435,56 +1435,56 @@
 㪠	qiān qiàn jiān
 㪡	kài kě
 㪢	shǎo
-㪣	xiāo qiāo
+㪣	xiāo qiāo qiào
 㪤	bì
 㪥	zhā
 㪦	yìn
 㪧	xī
 㪨	shàn
 㪩	sù
-㪪	sà
+㪪	sà xǐ
 㪫	ruì
 㪬	chuō zhuó
 㪭	lú
 㪮	líng
-㪯	chá
+㪯	chá jǔ qú
 㪱	huàn
 㪴	jiá
 㪵	bàn
 㪶	hú
 㪷	dǒu
-㪹	lǒu
+㪹	lǒu lù
 㪺	jū
 㪻	juàn
 㪼	kě
-㪽	suǒ
+㪽	suǒ suò
 㪾	luò gé
-㪿	zhé
+㪿	zhé shé
 㫀	dǐng
 㫁	duàn
 㫂	zhù
 㫃	yǎn
 㫄	páng
-㫅	chá
+㫅	chá qí shí
 㫊	yǐ ě
 㫍	yóu yǎo
-㫎	huī gǔn
+㫎	huī gǔn kuài
 㫏	yǎo
 㫐	yǎo
 㫑	zhǐ shí
 㫒	gǒng
-㫓	qǐ
+㫓	qǐ qì
 㫔	gèn
 㫗	hòu
-㫘	mì
+㫘	mì miǎn
 㫙	fú
 㫚	hū
-㫛	guàng
-㫜	tǎn
+㫛	guàng kuáng kuàng mǔ
+㫜	tǎn dàn
 㫝	dī
 㫟	yán
 㫢	qù
-㫤	chǎng
+㫤	chǎng zhào
 㫥	mǐng
 㫦	tāo
 㫧	bào
@@ -1493,32 +1493,32 @@
 㫯	mào
 㫰	làng lǎng
 㫱	nǎn nàn
-㫲	bèi
+㫲	bèi pèi
 㫳	chén
 㫵	fēi
-㫶	zhǒu
+㫶	zhǒu cǒu
 㫷	jī
-㫸	jiē
-㫹	shù
+㫸	jiē qiè
+㫹	shù dài yú
 㫻	kùn
-㫼	dié
+㫼	dié zhé zhì
 㫽	lù
 㬂	yú
 㬃	tái
 㬄	chàn
 㬅	màn
-㬆	mǐn
+㬆	mǐn mián miàn
 㬇	huàn
 㬈	wēn
-㬉	nuǎn
+㬉	nuǎn ruò
 㬊	huàn huǎn
 㬋	hóu
 㬌	jìng
 㬍	bó
 㬎	xiǎn
 㬏	lì
-㬐	jìn zī
-㬒	mǎng
+㬐	jìn zī jǐn xíng yǐng
+㬒	mǎng mào
 㬓	piào
 㬔	háo
 㬕	yáng
@@ -1539,11 +1539,11 @@
 㬦	yuè
 㬧	bó
 㬩	huì
-㬪	dié
+㬪	dié zhì
 㬫	yàn
 㬬	jù
-㬭	jiào
-㬮	nàn
+㬭	jiào shǎn yǎo
+㬮	nàn kuài
 㬯	liè
 㬰	yú
 㬱	tì
@@ -1556,15 +1556,15 @@
 㬹	zhēng
 㬻	huāng hāng huǎng
 㬼	fù
-㬿	tūn
+㬿	tūn dùn
 㭁	réng
 㭂	jiǎo
 㭄	xìn
 㭇	yuàn
-㭈	jué
+㭈	jué kuài
 㭉	huá
 㭋	bàng
-㭌	móu
+㭌	móu yú
 㭎	gāng
 㭏	wěi
 㭑	mèi
@@ -1573,7 +1573,7 @@
 㭔	lú
 㭕	qū
 㭘	gé hé
-㭙	zhé
+㭙	zhé shé
 㭚	lǚ
 㭛	pài bà
 㭜	róng
@@ -1584,16 +1584,16 @@
 㭡	xì xìn
 㭢	xīn
 㭤	niǎo
-㭨	xié
-㭩	liè
+㭨	xié yé
+㭩	liè lèi líng
 㭪	fū
-㭫	cuó cuán
+㭫	cuó cuán zhèn
 㭬	zhuó
-㭭	bā bèi biē
+㭭	bā bèi biē fèi
 㭮	zuò zǎn
-㭯	zhé dié
-㭰	zuī zuǐ
-㭱	hé
+㭯	zhé dié nà
+㭰	zuī zuǐ jì jué
+㭱	hé xiá
 㭲	jí
 㭴	jiān
 㭸	tú
@@ -1602,64 +1602,64 @@
 㭻	táng
 㭼	tà
 㭽	dǐ
-㭾	jué
+㭾	jué yuè
 㭿	áng
 㮀	hán
-㮁	xiáo
+㮁	xiáo yáo
 㮂	jú
 㮃	wēi ruí
-㮄	bǎng
+㮄	bǎng bì péng
 㮅	zhuī
 㮆	niè
 㮇	tiàn
 㮈	nài
-㮋	yǒu
-㮌	mián
+㮋	yǒu yù
+㮌	mián mǐn
 㮏	nài nì nà
-㮐	shěng sì
+㮐	shěng sì xǐng
 㮑	chā qì
 㮒	yān yīn
 㮓	gèn
 㮔	chòng tóng
-㮕	ruǎn
+㮕	ruǎn ér
 㮖	jiá
 㮗	qín
-㮘	máo
+㮘	máo mào
 㮙	è
 㮚	lì
 㮛	chí yí
 㮜	zāng
-㮝	hé
-㮞	jié
-㮟	niǎn kā
+㮝	hé luò
+㮞	jié ní yá
+㮟	niǎn kā jí pèng ròu
 㮡	guàn
 㮢	hóu
-㮣	gài
-㮥	bèn fàn
+㮣	gài zé
+㮥	bèn fàn fèn
 㮦	suǒ sè
 㮧	wū wēn
-㮨	jì
+㮨	jì jí
 㮩	xī
 㮪	qióng
 㮫	hé xiá qià
 㮬	wēng
 㮭	xián
 㮮	jié
-㮯	hún huá
-㮰	pí
+㮯	hún huá kuǎn
+㮰	pí bí
 㮱	shēn
 㮲	chōu
 㮳	zhèn
 㮵	zhān
-㮶	shuò
+㮶	shuò shì
 㮷	jī
 㮸	sòng
 㮹	zhǐ
 㮺	běn
 㮾	lǎng
 㮿	bì
-㯀	xuàn
-㯁	péi
+㯀	xuàn xiǎn
+㯁	péi bàng
 㯂	dài
 㯃	qī
 㯄	zhī
@@ -1667,42 +1667,42 @@
 㯆	chǎn shàn
 㯇	bì
 㯈	sù
-㯉	huò
+㯉	huò chū
 㯊	hén
 㯋	jiǒng yǐng
 㯌	chuán
 㯍	jiǎng
 㯎	nèn
 㯏	gǔ
-㯐	fǎng
+㯐	fǎng tuǒ
 㯓	tà dá
 㯔	cuì
 㯕	xī
 㯖	dé
-㯗	xián
+㯗	xián rǎn shùn xiàn
 㯘	kuǎn
-㯙	zhé
-㯚	tā
-㯛	hú
+㯙	zhé chè
+㯚	tā dá
+㯛	hú huò
 㯜	cuì
 㯝	lù
-㯞	juàn
+㯞	juàn yuè
 㯟	lù
-㯠	qiàn
+㯠	qiàn xiàn xún
 㯡	pào páo
 㯢	zhèn
 㯤	lì
-㯥	cáo zāo
+㯥	cáo zāo zhá
 㯦	qí
 㯩	tì
 㯪	líng
 㯫	qú
 㯬	liǎn
 㯭	lǔ
-㯮	shú
+㯮	shú shǔ
 㯯	gòng dǎn jù
-㯰	zhé
-㯱	pāo
+㯰	zhé zhí
+㯱	pāo biǎo piáo
 㯲	jìn
 㯳	qíng
 㯶	zōng
@@ -1710,29 +1710,29 @@
 㯸	jǐn
 㯹	biǎo
 㯺	jiàn
-㯻	gǔn
+㯻	gǔn hùn
 㯽	bīn
 㯾	zāo
 㯿	liè là
 㰀	lí
 㰁	luǒ
-㰂	shěn
+㰂	shěn sǔn
 㰃	mián miàn
 㰄	jiàn
 㰅	dí zhé
 㰆	bèi
 㰈	liǎn
-㰊	xián
+㰊	xián xún
 㰋	pín
 㰌	què
 㰍	lóng
 㰎	zuì
-㰐	jué
+㰐	jué kuí lěi tuǐ tuǒ
 㰑	shān
-㰒	xué
+㰒	xué shé
 㰔	xiè
 㰖	lǎn
-㰗	qí
+㰗	qí cù
 㰘	yí
 㰙	nuó
 㰚	lí
@@ -1740,17 +1740,17 @@
 㰝	yǐ
 㰞	chī
 㰟	jì qì
-㰠	hāng
+㰠	hāng kàng
 㰡	xiè
 㰢	kēng
-㰣	zī
+㰣	zī zì
 㰤	hē qiè
 㰥	xì huì
 㰦	qù
 㰧	hāi
 㰨	xiā
 㰩	hāi
-㰪	guī
+㰪	guī wá
 㰫	chān
 㰬	xún
 㰭	xū
@@ -1758,21 +1758,21 @@
 㰯	kòu tòu tǒu hòu
 㰰	xiā qiè hē
 㰱	shà
-㰲	yū xù
+㰲	yū xù yù
 㰳	yà yā
-㰴	pǒu
+㰴	pǒu pó
 㰵	zú
 㰶	yǒu ǒu
 㰷	zì
-㰸	liǎn
-㰹	xiān xiàn hǎn
+㰸	liǎn liàn luǎn
+㰹	xiān xiàn hǎn jìn
 㰺	xià xiá
 㰻	yǐ xī hòu
 㰼	shà qiè
-㰽	yàn
+㰽	yàn mǐ
 㰾	jiào
 㰿	xī
-㱀	chǐ
+㱀	chǐ chuài
 㱁	shì kuǎn
 㱂	kāng
 㱃	yǐn
@@ -1784,66 +1784,66 @@
 㱉	yè
 㱊	yōu
 㱋	què
-㱌	yé chè
+㱌	yé chè yǎn
 㱍	luán
 㱎	kūn
 㱏	zhèng
 㱔	xiē
 㱖	cuì
 㱗	xiū
-㱘	àn
+㱘	àn yǎn
 㱙	xiǔ guǎ
-㱚	cán
+㱚	cán hài shàn
 㱛	chuǎn bù
 㱜	zhá
-㱞	yì lā
-㱟	pī pǐ
+㱞	yì lā jí
+㱟	pī pǐ bó pí
 㱠	kū gū
 㱡	shēng
 㱢	láng
 㱣	tuǐ
 㱤	xī
 㱥	líng lèng
-㱦	qī
+㱦	qī è guì jǐ
 㱧	wò yuǎn
 㱨	liàn
 㱩	dú
-㱪	mèn
+㱪	mèn hūn
 㱫	làn
 㱬	wěi
 㱭	duàn
-㱮	kuài huì
-㱯	ái
+㱮	kuài huì kuì
+㱯	ái bèi jì jiàn shǎn shèn yǐ
 㱰	zǎi
-㱱	huì
+㱱	huì wù xì
 㱲	yì
 㱳	mò
 㱴	zì
-㱵	fèn
-㱶	péng bēng
-㱸	bì
-㱹	lì
+㱵	fèn bèn
+㱶	péng bēng bèng jiào qiǎo rù
+㱸	bì bié
+㱹	lì suàn xiàn
 㱺	lú
-㱻	luò
+㱻	luò luǒ
 㱼	hāi
-㱽	zhěn qín
+㱽	zhěn qín dàn
 㱾	gāi kāi
 㱿	què hù qiǎng
-㲀	zhēn chēn
+㲀	zhēn chēn chén
 㲁	kōng zhōng
 㲂	chéng
 㲃	jiù
-㲄	jué kū
+㲄	jué kū kòu
 㲅	jì
 㲆	líng
 㲈	sháo táo
 㲉	què
 㲊	ruì
-㲋	chuò
+㲋	chuò zhuó zú
 㲌	nèng
 㲍	zhī
 㲎	lóu
-㲏	pāo
+㲏	pāo bǎo piǎo pín pìng
 㲒	bào qú
 㲓	róng shù
 㲔	xiān
@@ -1853,17 +1853,17 @@
 㲘	qú
 㲚	shā
 㲛	zhǐ
-㲜	tán
+㲜	tán tǎn
 㲝	rǒng
 㲞	sū zú
 㲟	yǐng
 㲠	máo
-㲡	nài
-㲢	biàn
+㲡	nài nì
+㲢	biàn bié
 㲤	shuāi
 㲥	táng
-㲦	hàn
-㲧	sào
+㲦	hàn hě
+㲧	sào zào
 㲨	róng
 㲪	dēng
 㲫	pú
@@ -1872,61 +1872,61 @@
 㲯	rán
 㲰	níng
 㲱	liè
-㲲	dié
+㲲	dié yì
 㲳	dié zhì
-㲴	zhòng
+㲴	zhòng zhòu
 㲶	lǜ
 㲷	dàn
 㲸	xī
-㲹	guǐ
-㲺	jí
+㲹	guǐ qiú
+㲺	jí kè léi
 㲻	nì
 㲼	yì chà
-㲽	niàn rěn
-㲾	yǔ
+㲽	niàn rěn xiàn
+㲾	yǔ yù
 㲿	wǎng
-㳀	guò
+㳀	guò kǎi xì
 㳁	zè
 㳂	yán yàn
 㳃	cuì
 㳄	xián
-㳅	jiǎo
-㳆	tǒu
+㳅	jiǎo liú
+㳆	tǒu shǔ
 㳇	fù
 㳈	pèi
 㳊	yōu zhōng
 㳋	qiū
 㳌	yā
 㳍	bù
-㳎	biàn
-㳏	shì
-㳐	zhá
+㳎	biàn fàn
+㳏	shì chǐ
+㳐	zhá sà zhǎ
 㳑	yì
-㳒	biàn
+㳒	biàn fǎ
 㳔	duì
 㳕	lán
 㳖	yī
 㳗	chài chà
 㳘	chōng
 㳙	xuàn
-㳚	xù
+㳚	xù yù
 㳛	yú yóu
 㳜	xiū
 㳠	tà
 㳡	guō
-㳥	lòng
+㳥	lòng jù
 㳦	xiè
-㳧	chè rè
-㳨	jiǎn
+㳧	chè rè xí
+㳨	jiǎn zá zǎn
 㳩	tān
-㳪	pì
-㳫	zǎn
+㳪	pì pàn
+㳫	zǎn tà
 㳬	xuán
 㳭	xián
 㳮	niào
 㳴	mì
 㳵	jì
-㳶	nǒu rǔ
+㳶	nǒu rǔ gòu
 㳷	hū mǐn wěn tuì
 㳸	huā
 㳹	wǎng wāng
@@ -1939,9 +1939,9 @@
 㴀	fàn fān
 㴁	yì
 㴂	tān
-㴃	lèi
-㴄	yǒng
-㴆	jìn
+㴃	lèi lì
+㴄	yǒng yíng
+㴆	jìn xìng
 㴇	shè máng
 㴈	yìn
 㴉	jǐ
@@ -1951,7 +1951,7 @@
 㴐	miàn miǎn
 㴑	sù
 㴒	yì
-㴓	shāi
+㴓	shāi zǎi
 㴔	yì xì sè
 㴕	jí
 㴖	luò
@@ -1980,72 +1980,72 @@
 㴵	mì
 㴶	què hú
 㴷	dān
-㴸	shǎn
+㴸	shǎn nà yè
 㴼	sù
-㴽	xiè
+㴽	xiè yìn
 㴾	bó
 㴿	dǐng
-㵀	zú
-㵂	shù
-㵃	shé
-㵄	hàn yù
-㵅	tān tàn
-㵆	gǎo
-㵊	nà
+㵀	zú cuàn
+㵂	shù chuǎng
+㵃	shé chè máng tán tuò zuì
+㵄	hàn yù qià
+㵅	tān tàn dàn
+㵆	gǎo hào
+㵊	nà shěn zhé
 㵋	mì
-㵌	xún
+㵌	xún chàn qióng
 㵍	mèn
-㵎	jiàn
+㵎	jiàn hǎn kǎn
 㵏	cuǐ
 㵐	jué
 㵑	hè
 㵒	fèi pài bì
 㵓	shí
-㵔	chě
+㵔	chě chè
 㵕	shèn
 㵖	nǜ
-㵗	píng
+㵗	píng fù pán
 㵘	màn
 㵝	yì
 㵞	chóu
 㵠	kū
 㵡	báo
-㵢	léi
-㵣	kě
-㵤	shà
-㵥	mì
+㵢	léi lěi
+㵣	kě luǒ
+㵤	shà diàn xiá
+㵥	mì bì
 㵦	suí
 㵧	gé yì
-㵨	pì bó
+㵨	pì bó bì
 㵩	yì
 㵪	xián yàn yán
-㵫	nì
+㵫	nì nǐ yì
 㵬	yíng
 㵭	zhǔ
-㵮	chún
+㵮	chún wěn
 㵯	féng
 㵰	xù
 㵱	piǎo
 㵲	wǔ
-㵳	liáo
+㵳	liáo liú
 㵴	cáng
 㵵	zòu jù
 㵶	zuō
 㵷	biàn
-㵸	yào
+㵸	yào yuè
 㵹	huán mò
-㵺	pài
-㵻	xiū
-㵽	lěi
+㵺	pài pái
+㵻	xiū sòu
+㵽	lěi duì
 㵾	qìng jìng
-㵿	xiào
+㵿	xiào xí
 㶀	jiāo
 㶁	guó huò
 㶄	yán
 㶅	xué
 㶆	zhū chú
 㶇	héng
-㶈	yíng
+㶈	yíng yìng
 㶉	xī
 㶌	lián
 㶍	xiǎn
@@ -2064,20 +2064,20 @@
 㶞	nǎng
 㶟	lěi
 㶠	yì
-㶡	dài huǒ
+㶡	dài huǒ zuó
 㶣	chán yín
 㶤	chǎo
 㶥	gān
 㶦	jìn
 㶧	nèn
-㶫	liǎo
-㶬	mò
-㶭	yǒu
+㶫	liǎo liào
+㶬	mò méi
+㶭	yǒu jiù
 㶯	liù
 㶰	hán
 㶲	yòng
 㶳	jìn
-㶴	chǐ
+㶴	chǐ shǐ
 㶵	rèn
 㶶	nóng
 㶹	hòng
@@ -2088,17 +2088,17 @@
 㶿	bó
 㷀	qióng
 㷂	shù
-㷃	chuǐ
-㷄	huǐ
-㷅	chǎo
-㷆	fù
-㷇	huī guài
+㷃	chuǐ cuǐ
+㷄	huǐ huì
+㷅	chǎo miǎo
+㷆	fù dòu
+㷇	huī guài kuí
 㷈	è
-㷉	wèi
+㷉	wèi yù yùn
 㷊	fén
-㷋	tán
+㷋	tán tǎn
 㷍	lún
-㷎	hè
+㷎	hè hóng xié
 㷏	yǒng
 㷐	huǐ
 㷒	yú
@@ -2113,9 +2113,9 @@
 㷡	jiǒng
 㷢	zhǎ
 㷣	xīng
-㷤	hù xuè
+㷤	hù xuè hè
 㷦	xù
-㷪	cuì
+㷪	cuì zuǎn
 㷫	qǐng
 㷬	mò
 㷭	fēng
@@ -2123,25 +2123,25 @@
 㷯	bèng
 㷰	chī lí
 㷳	yàn
-㷴	gé
+㷴	gé lì
 㷵	mò
-㷶	bèi
+㷶	bèi bì
 㷷	juǎn
-㷸	dié
+㷸	dié yè
 㷹	zhào shào
 㷻	wú
 㷼	yàn
 㷾	jué
 㷿	xiān
 㸀	tái
-㸁	hǎn
+㸁	hǎn hàn
 㸃	diǎn
-㸄	jì
+㸄	jì jié
 㸅	jié jí
 㸆	kào
 㸇	zuǎn
 㸉	xiè
-㸊	lài là
+㸊	lài là liè
 㸋	fán
 㸌	huò
 㸍	xì
@@ -2157,32 +2157,32 @@
 㸘	wàn
 㸙	zhē
 㸚	lǐ lì
-㸛	sháo
+㸛	sháo shuò
 㸜	kòng
 㸝	xiān kǎn
-㸞	zhé
+㸞	zhé bǎn
 㸟	zhī
 㸠	tiǎo
 㸡	shū
 㸢	bèi
-㸣	yè
+㸣	yè yì
 㸤	piàn
-㸥	chàn
+㸥	chàn chán
 㸦	hù jià
-㸧	kèn
+㸧	kèn yín
 㸨	jiū
-㸩	ān
+㸩	ān àn
 㸪	chún
 㸫	qián
-㸬	bèi
+㸬	bèi fèi pèi
 㸭	bā
 㸮	fén
 㸯	kē
 㸰	tuó
 㸱	tuó
-㸲	zuó
+㸲	zuó zuò
 㸳	líng
-㸵	guǐ
+㸵	guǐ wěi
 㸶	yān
 㸷	shì
 㸸	hǒu ǒu kǒu
@@ -2194,66 +2194,66 @@
 㸿	dú
 㹀	bó
 㹁	liáng
-㹂	qiǎn
-㹃	fèi
-㹄	jì
+㹂	qiǎn cì
+㹃	fèi bì
+㹄	jì qì
 㹅	zǒng
 㹆	huī
 㹇	hé jiān
-㹈	lí
+㹈	lí máo
 㹉	yuán wán
 㹊	yuè
 㹋	xiū
 㹌	chǎn shèng
-㹍	dí
+㹍	dí dú
 㹎	léi
 㹏	jǐn
-㹐	chóng
-㹑	sì
+㹐	chóng zhòu
+㹑	sì yí
 㹒	pǔ
-㹓	yǎo
+㹓	yǎo yì
 㹔	jiāng
 㹕	huān
 㹖	huàn
-㹗	tāo
-㹘	rù
-㹙	wěng
+㹗	tāo táo
+㹘	rù rú ruí
+㹙	wěng yíng
 㹚	yíng
-㹛	ráo
+㹛	ráo rǎo
 㹜	yín
 㹝	shì
 㹞	yín yǐn yá
 㹟	jué kuài
 㹠	tún
-㹡	xuán
+㹡	xuán xuàn
 㹢	jiā gā
 㹣	zhōng
-㹤	qiè
+㹤	qiè què
 㹥	zhù
 㹦	diāo
 㹨	yòu
-㹫	yí
+㹫	yí xì
 㹬	shǐ
 㹭	yì
 㹮	mò
-㹱	què
+㹱	què hú rǎn
 㹲	xiāo xiào
 㹳	wú
 㹴	gēng
-㹵	yǐng
+㹵	yǐng jìng
 㹶	tíng
-㹷	shǐ
+㹷	shǐ xìn
 㹸	ní
 㹹	gēng
 㹺	tà
 㹻	wō wēi
-㹼	jú
-㹽	chǎn
+㹼	jú chǔ yù
+㹽	chǎn shàn
 㹾	piǎo jiào
-㹿	zhuó zhào
+㹿	zhuó zhào diǎo
 㺀	hū náo
 㺁	nǎo
-㺂	yán gǎn
+㺂	yán gǎn jiàn
 㺃	gǒu
 㺄	yǔ yú
 㺅	hóu
@@ -2266,30 +2266,30 @@
 㺍	pín
 㺎	róng
 㺏	lóu
-㺐	lǎo sāo
-㺑	shān shàn sāo shǎn
-㺒	xiāo nǎo qiāo xiào
-㺓	zé
-㺔	hài huī
+㺐	lǎo sāo zhǎo
+㺑	shān shàn sāo shǎn cán
+㺒	xiāo nǎo qiāo xiào liào yáo
+㺓	zé piào
+㺔	hài huī wèi
 㺕	fán biàn
 㺖	hǎn
-㺗	chān
+㺗	chān dàn yán
 㺘	zhàn
 㺚	tǎ
 㺛	zhù
-㺜	nóng
-㺝	hàn
+㺜	nóng bǎn wàn
+㺝	hàn jiàn
 㺞	yú
 㺟	zhuó
-㺠	yòu
+㺠	yòu yù
 㺡	lì
 㺢	huò huō
 㺣	xī
 㺤	xiān
-㺥	chán
+㺥	chán tán
 㺦	lián
 㺨	sī
-㺩	jiù qiú
+㺩	jiù qiú sè
 㺪	pú
 㺫	qiú
 㺬	gǒng
@@ -2305,93 +2305,93 @@
 㺹	biàn
 㺺	mào
 㺿	yí
-㻀	yú
+㻀	yú yóu
 㻂	píng
 㻃	qū
 㻄	bǎo
-㻅	huì
+㻅	huì kuài
 㻉	bù
-㻊	máng
-㻋	là
+㻊	máng mén mèng
+㻋	là lèi
 㻌	tú
 㻍	wú
-㻎	lì
-㻏	líng
+㻎	lì sè
+㻏	líng lǐng
 㻑	jì
 㻒	jùn
 㻓	zōu
-㻔	duǒ
+㻔	duǒ ruì
 㻕	jué
 㻖	dài
 㻗	bèi
 㻝	là
-㻞	bīn bān
+㻞	bīn bān biàn fèn pìn
 㻟	suí
 㻠	tú
-㻡	xuē dié
-㻧	duò
+㻡	xuē dié jué
+㻧	duò hé
 㻪	suì
 㻫	bì
-㻬	tū
-㻭	sè
+㻬	tū tú
+㻭	sè zé
 㻮	càn
 㻯	tú
-㻰	miǎn
+㻰	miǎn rè wèi yù
 㻱	jīn
 㻲	lǚ
 㻵	zhàn
-㻶	bǐ
+㻶	bǐ bì
 㻷	jí
-㻸	zēn
+㻸	zēn cén jìn xín
 㻹	xuān
-㻺	lì
+㻺	lì liè
 㻽	suì xuán
 㻾	yōng
 㻿	shǔ
-㼂	é
+㼂	é wèn yuǎn
 㼆	yíng
 㼇	qióng
 㼈	luó
-㼉	zhèn
+㼉	zhèn yìn
 㼊	tún
-㼋	gū rǔ
+㼋	gū rǔ gǔ jiǔ móu
 㼌	yǔ
 㼍	lěi
-㼎	bó
+㼎	bó bèi kě
 㼏	něi
 㼐	pián
-㼑	liàn
-㼒	tǎng
-㼓	lián
+㼑	liàn luán
+㼒	tǎng qiǔ
+㼓	lián liǎn
 㼔	wēn
 㼕	dāng
 㼖	lì
-㼗	tíng
+㼗	tíng dǐng
 㼘	wǎ
 㼙	zhòu
 㼚	gāng
 㼛	xíng
-㼜	àng
-㼝	fàn
+㼜	àng póu
+㼝	fàn wǎn
 㼞	pèng bèng
-㼟	bó
+㼟	bó bái
 㼠	tuó
 㼡	shū
-㼢	yí
-㼣	bó
-㼤	qiè
-㼥	tǒu kǎo
+㼢	yí ě
+㼣	bó bǎi
+㼤	qiè qì yà
+㼥	tǒu kǎo chú
 㼦	gǒng
 㼧	tóng
 㼨	hán
 㼩	chéng shèng
-㼪	jié
+㼪	jié jiá
 㼫	huàn huà
 㼬	xìng
-㼭	diàn
-㼮	chāi qì
+㼭	diàn niǎo
+㼮	chāi qì mái
 㼯	dòng
-㼰	pí
+㼰	pí é
 㼱	ruǎn jùn
 㼲	liè
 㼳	shěng
@@ -2413,13 +2413,13 @@
 㽃	pān
 㽄	sī
 㽆	dāng
-㽇	hú
+㽇	hú guài huí méng sè
 㽈	yì
-㽉	xiàn
+㽉	xiàn hǎn jiàn
 㽊	xiè
-㽋	luó
+㽋	luó luò
 㽌	liù
-㽎	tán xīn
+㽎	tán xīn dǎn
 㽏	gàn
 㽑	tán
 㽕	yóu
@@ -2427,34 +2427,34 @@
 㽘	gǎng
 㽙	jùn
 㽚	chì
-㽛	gōu qú
+㽛	gōu qú kòu
 㽜	wǎn
 㽝	lì
 㽞	liú
 㽟	liè
 㽠	xiá
 㽡	bēi
-㽢	ǎn
+㽢	ǎn yè
 㽣	yù
 㽤	jú
 㽥	róu
 㽦	xún
 㽧	zī
 㽨	cuó
-㽩	càn
-㽪	zěng
-㽫	yōng
+㽩	càn cào
+㽪	zěng zhǎ
+㽫	yōng yǒng
 㽬	fù pì
 㽭	ruǎn
 㽯	xí
 㽰	shù
 㽱	jiǎo jiū niú
 㽲	jiǎo xiǔ
-㽳	xū
+㽳	xū hàn xiè xǔ yú
 㽴	zhàng
 㽷	shuì
 㽸	chén
-㽹	fǎn fàn
+㽹	fǎn fàn wǎn
 㽺	jí
 㽻	zhī
 㽽	gù
@@ -2464,8 +2464,8 @@
 㾂	hāi
 㾃	tuó
 㾄	dú chóu
-㾅	zǐ
-㾆	rán
+㾅	zǐ sì zhì
+㾆	rán shǎn
 㾇	mù
 㾈	fù
 㾉	líng
@@ -2477,55 +2477,55 @@
 㾏	jiè yá
 㾐	lì
 㾑	dá hè da
-㾒	rú rù
-㾓	yuān
+㾒	rú rù jì
+㾓	yuān yùn
 㾔	lǚ
 㾕	shěn
-㾖	lǐ
-㾗	liàng
+㾖	lǐ luó
+㾗	liàng lǎng
 㾘	gěng
-㾙	xìn xì
+㾙	xìn xì yǐn
 㾚	xiē
 㾛	qǐn
 㾜	qiè
 㾝	chè
-㾞	yóu
+㾞	yóu yǒu
 㾟	bù
-㾠	kuáng
+㾠	kuáng huáng kuì
 㾡	què
-㾢	ài
+㾢	ài lài
 㾣	qīn
 㾤	qiāng
-㾥	chù
-㾦	pèi pēi
-㾧	kuò luǒ
-㾨	yī qǐ ǎi
+㾥	chù xù
+㾦	pèi pēi bàng pén
+㾧	kuò luǒ kè
+㾨	yī qǐ ǎi yǐ
 㾩	guāi
 㾪	shěng
 㾫	piān
 㾭	zhòu
 㾮	huáng
-㾯	huī tuí
+㾯	huī tuí wěi
 㾰	hú
-㾱	bèi
+㾱	bèi fàn fèi fú
 㾴	zhā
 㾵	jì
 㾶	gǔ
 㾷	xī
 㾸	gǎo
 㾹	chái zhài chí
-㾺	mà
+㾺	mà mò
 㾻	zhù chú
 㾼	tuǐ
 㾽	zhuì tuí
 㾾	xiān lián
-㾿	láng
+㾿	láng lǎng
 㿃	zhì dài
 㿄	ài
-㿅	xiǎn
+㿅	xiǎn xuǎn
 㿆	guō
 㿇	xí xì
-㿉	tuǐ
+㿉	tuǐ tuí
 㿊	cǎn
 㿋	sào
 㿌	xiān
@@ -2542,15 +2542,15 @@
 㿘	yíng
 㿙	pì
 㿚	luò
-㿛	lì
+㿛	lì lí
 㿜	biě
 㿞	mào
-㿟	bái
+㿟	bái jiǎo
 㿠	huàng
-㿢	yào
-㿣	hē
+㿢	yào zhuì
+㿣	hē hé xiá
 㿤	chǔn
-㿥	hé
+㿥	hé hú
 㿦	nìng
 㿧	chóu
 㿨	lì
@@ -2567,7 +2567,7 @@
 㿴	dā
 㿵	rǎn
 㿶	bāng
-㿷	cuó cāo
+㿷	cuó cāo zào
 㿸	wǎn mán
 㿹	tà
 㿺	báo
@@ -2576,139 +2576,139 @@
 㿽	xī
 㿾	zhù
 㿿	yǎ
-䀀	fàn
+䀀	fàn fán
 䀁	yòu
 䀂	ān
 䀃	tuí
 䀄	méng
-䀅	shè
+䀅	shè zhé
 䀆	jìn
-䀇	gǔ
-䀈	jì
-䀉	qiáo
+䀇	gǔ què
+䀈	jì qì
+䀉	qiáo shà
 䀊	jiǎo
 䀋	yán
 䀌	xì
 䀍	kàn
 䀎	miǎn
-䀏	xuàn xún
-䀐	shān
-䀑	wò
+䀏	xuàn xún xiàn
+䀐	shān sǎn
+䀑	wò nà nì
 䀒	qiān
 䀓	huàn
-䀔	rèn
-䀕	zhèn
+䀔	rèn niú
+䀕	zhèn chèng
 䀖	tiān
 䀗	jué xuè
-䀘	xié jī
+䀘	xié jī xí
 䀙	qì
 䀚	áng
 䀛	mèi wù mà
-䀜	gǔ
+䀜	gǔ mèi xué
 䀞	tāo
-䀟	fán
-䀠	jù
+䀟	fán fèi fèn
+䀠	jù qú
 䀡	chàn diān tàn
 䀢	shùn
-䀣	bì mà
+䀣	bì mà mì
 䀤	mào
 䀥	shuò
 䀦	gǔ
 䀧	hǒng
-䀨	huà guā
+䀨	huà guā huàn
 䀩	luò
 䀪	háng
 䀫	jiá tǔn
 䀬	quán
 䀭	gāi
-䀮	huāng
+䀮	huāng máng
 䀯	bǔ
-䀰	gǔ
+䀰	gǔ yíng
 䀱	fēng
 䀲	mù
-䀳	ài
+䀳	ài là lài
 䀴	yǐng yà kēng
 䀵	shùn
 䀶	liàng lǎng
 䀷	jié
-䀸	chì
+䀸	chì dì zhì
 䀹	jié zhǎ shè jiá yà
 䀺	chōu tāo
-䀻	pìng
-䀼	chēn rèn
+䀻	pìng pìn
+䀼	chēn rèn zhěn
 䀽	yán
 䀾	dǔ
 䀿	dì
-䁁	liàng
+䁁	liàng lǎng
 䁂	xiàn
 䁃	biāo
 䁄	xìng
-䁅	měng mèng
-䁆	yè
+䁅	měng mèng bèi bì
+䁆	yè ǎn yì
 䁇	mì
 䁈	qì
 䁉	qì
 䁊	wò
-䁋	xiè zhé
+䁋	xiè zhé shé
 䁌	yù
-䁍	qià kān
+䁍	qià kān jià kè
 䁎	chéng tíng chēng
 䁏	yǎo
 䁐	yīng yìng
 䁑	yáng
 䁒	jí zí
 䁓	zōng zǒng jiè
-䁔	xuān hàn
+䁔	xuān hàn huǎn
 䁕	mín
 䁖	lōu
 䁗	kǎi
 䁘	yǎo
-䁙	yǎn
+䁙	yǎn yàn
 䁚	sǔn qióng
-䁛	guì
+䁛	guì guǐ kuì
 䁜	huàng huǎng
 䁝	yíng yǐng
 䁞	shěng
-䁟	chá
+䁟	chá duó
 䁠	lián
 䁢	xuán
 䁣	chuán
-䁤	chè zhé huǐ
+䁤	chè zhé huǐ chèng
 䁥	nì
 䁦	qù
 䁧	miáo
 䁨	huò
 䁩	yú
-䁪	zhǎn
+䁪	zhǎn nǎn
 䁫	hú méng
 䁬	céng
 䁭	biāo
 䁮	qián
-䁯	xī xié
+䁯	xī xié shè
 䁰	jiǎng
-䁱	kōu
+䁱	kōu ào
 䁲	mái
 䁳	mǎng
 䁴	zhǎn shǎn
 䁵	biǎn huán
 䁶	jī jiǎo
-䁷	jué wù
-䁸	náng nǒng
+䁷	jué wù wò
+䁸	náng nǒng nóng
 䁹	bì
 䁺	shì yì
 䁻	shuò lì
-䁼	mò
+䁼	mò mù
 䁽	liè
 䁾	miè
 䁿	mò
 䂀	xī
 䂁	chán
 䂂	qú
-䂃	jiào
-䂄	huò
+䂃	jiào jié
+䂄	huò kuàng
 䂅	xiān
 䂆	xù
-䂇	niǔ
+䂇	niǔ náng nǒng páng
 䂈	tóng
 䂉	hóu
 䂊	yù
@@ -2716,54 +2716,54 @@
 䂍	bó
 䂎	zuǎn cuān
 䂏	diāo
-䂐	zhuō
+䂐	zhuō chuò
 䂑	jī
-䂒	qià
+䂒	qià jié yà
 䂔	xìng
 䂕	huì
-䂖	shí
+䂖	shí sì
 䂗	kū
 䂙	duī
-䂚	yáo
+䂚	yáo yóu
 䂛	yú
-䂜	bàng
-䂝	jié
+䂜	bàng péi
+䂝	jié zé zhé
 䂞	zhè
 䂟	jiā
-䂠	shǐ
-䂡	dǐ
+䂠	shǐ shé
+䂡	dǐ zhǐ
 䂢	dǒng
 䂣	cí
-䂤	fù
+䂤	fù hái
 䂥	mín
 䂦	zhēn zhěn
 䂧	zhěn
 䂩	yàn qìng
-䂪	qiǎo diào
+䂪	qiǎo diào tiǎo
 䂫	hāng hóng
 䂬	gǒng
 䂭	qiāo
 䂮	lüè
-䂯	guài
+䂯	guài guàn
 䂰	là
-䂱	ruì
+䂱	ruì cuì
 䂲	fǎ
 䂳	cuǒ chǎ
 䂴	yán
 䂵	gōng
 䂶	jié
 䂷	guāi
-䂸	guó
+䂸	guó xù
 䂹	suǒ
-䂺	wǒ kē
+䂺	wǒ kē wǎn
 䂻	zhèng
 䂼	niè
-䂽	diào
+䂽	diào yì
 䂾	lǎi
-䂿	tà
-䃀	cuì
+䂿	tà tiè
+䃀	cuì xùn
 䃁	yā
-䃂	gǔn
+䃂	gǔn gùn
 䃅	dī
 䃇	mián
 䃈	jiē
@@ -2771,8 +2771,8 @@
 䃊	jǔ
 䃋	yú
 䃌	zhēn yīn
-䃍	zhào
-䃎	zhà zhǎ
+䃍	zhào zhuì
+䃎	zhà zhǎ zé
 䃏	xīng
 䃑	bān pán
 䃒	hé
@@ -2780,16 +2780,16 @@
 䃔	hóng qióng
 䃕	láo luò
 䃖	wù
-䃗	bō zhuó
+䃗	bō zhuó chuò
 䃘	kēng
 䃙	lù
 䃚	cù zú
-䃛	lián
+䃛	lián qiàn
 䃜	yī
 䃝	qiào
-䃞	shú
+䃞	shú yì
 䃠	xuàn
-䃡	jīn qín
+䃡	jīn qín cén
 䃢	qīn
 䃣	huǐ
 䃤	sù
@@ -2805,17 +2805,17 @@
 䃯	lì
 䃰	cā
 䃱	xiàn
-䃲	pán
+䃲	pán pàn
 䃳	là liè
 䃴	zhū
 䃵	niǎo
 䃶	huái guī guài
 䃷	yíng
 䃸	xiàn jīn
-䃹	làn
-䃺	mó
-䃻	bà
-䃽	guǐ zhī fú
+䃹	làn lǎng
+䃺	mó mò
+䃻	bà pái
+䃽	guǐ zhī fú sì
 䃾	bǐ
 䃿	fū
 䄀	huò
@@ -2824,56 +2824,56 @@
 䄃	yāng
 䄄	yīn
 䄅	juàn
-䄆	huó huàn
+䄆	huó huàn kuò
 䄇	chéng
 䄈	dòu xiáng
 䄉	é
 䄋	yǎn yàn
 䄌	zhuì chuò
-䄍	zhà
+䄍	zhà dù duó
 䄎	qǐ
-䄏	yú
+䄏	yú yāo
 䄐	quàn
-䄑	huó
-䄒	niè
-䄓	huáng
+䄑	huó kuò
+䄒	niè rěn
+䄓	huáng héng
 䄔	jǔ
-䄕	shè
+䄕	shè shèn tiǎn
 䄘	péng
 䄙	míng
 䄚	cáo
 䄛	lóu
 䄜	lí chī
-䄝	chuāng
-䄟	cuī
+䄝	chuāng chǔn
+䄟	cuī cuì
 䄠	shàn
 䄡	dān
 䄢	qí
 䄤	lài lǎn
 䄥	líng
 䄦	liǎo
-䄧	réng
-䄨	yú
-䄩	yì
-䄪	diǎo
+䄧	réng rǒng
+䄨	yú yǔ
+䄩	yì náo
+䄪	diǎo chuò
 䄫	qǐ
 䄬	yí
 䄭	nián
 䄮	fū
-䄯	jiǎn
-䄰	yá
+䄯	jiǎn xiàn
+䄰	yá zhá
 䄱	fāng
-䄲	ruì
+䄲	ruì chuí
 䄳	xiān
 䄶	bì bó
-䄷	shí
+䄷	shí dàn diǎo
 䄸	pò
-䄹	nián
+䄹	nián tiǎn
 䄺	zhì tí
-䄻	táo cháo tiāo
+䄻	táo cháo tiāo zhào
 䄼	tiǎn
 䄽	tiǎn
-䄾	rù rǒng
+䄾	rù rǒng ròu
 䄿	yì
 䅀	liè
 䅁	àn
@@ -2885,27 +2885,27 @@
 䅇	sù
 䅈	yuàn
 䅉	yà
-䅊	chá
+䅊	chá dù
 䅋	wǎn
 䅌	juān
-䅍	tǐng
+䅍	tǐng dòng
 䅎	yǒu
-䅏	huì
-䅐	jiǎn
-䅑	ruí
+䅏	huì wèi
+䅐	jiǎn qián
+䅑	ruí suí
 䅒	máng
-䅓	jǔ
+䅓	jǔ qù
 䅔	zī
 䅕	jū
 䅖	ān ǎn yān yǎn yè
 䅗	suì
 䅘	lái
 䅙	hùn
-䅚	quǎn
+䅚	quǎn qiǎng zé
 䅛	chāng
 䅜	duò chuí tuǒ
 䅝	kōng
-䅞	nè
+䅞	nè nà nài
 䅟	cǎn
 䅠	tí
 䅡	xǔ
@@ -2914,10 +2914,10 @@
 䅤	qì
 䅥	jié gé
 䅦	máo
-䅧	yān yìn
+䅧	yān yìn yàn
 䅩	zhǐ qí
 䅪	tuí
-䅬	ài
+䅬	ài yǎn yè
 䅭	páng
 䅮	càng
 䅯	táng
@@ -2927,22 +2927,22 @@
 䅳	chú zōu
 䅴	suǒ
 䅵	zhuó
-䅶	nòu
+䅶	nòu wǔ
 䅷	tú chú
 䅸	shēn zú
-䅹	lǒu
+䅹	lǒu lóu
 䅺	biāo miǎo
 䅻	lí
 䅼	mán màn
 䅽	xīn gǔ
-䅾	cén qián
+䅾	cén qián qín
 䅿	huá huáng
 䆀	měi
 䆁	gāo
-䆂	lián
-䆃	dào
-䆄	zhǎn
-䆅	zī
+䆂	lián qiàn
+䆃	dào dǎo
+䆄	zhǎn shàn
+䆅	zī cí jǐ
 䆈	zhì
 䆉	bà
 䆊	cuì mèi
@@ -2955,59 +2955,59 @@
 䆒	jiù
 䆓	è ruǎn
 䆔	chōng
-䆕	yuè
+䆕	yuè jué
 䆖	hóng
-䆗	yǎo
-䆘	yā zā
+䆗	yǎo jiào
+䆘	yā zā cuán
 䆙	yáo
 䆚	tóng dòng
-䆛	zhà
+䆛	zhà chá zhé
 䆜	yòu
-䆝	xuè zhú
+䆝	xuè zhú shù
 䆞	yǎo
-䆟	kè āo
+䆟	kè āo gé
 䆠	huàn
-䆡	láng
-䆢	yuè
+䆡	láng làng
+䆢	yuè jué
 䆣	chén
 䆦	shèn
-䆨	níng
+䆨	níng míng
 䆩	míng
 䆪	hōng
 䆫	chuāng
 䆬	yǔn
 䆭	xuān
 䆮	jìn
-䆯	zhuó
+䆯	zhuó chuò
 䆰	yū
-䆱	tān
+䆱	tān tǎn
 䆲	kāng
-䆳	qióng
+䆳	qióng suì
 䆵	chéng
 䆶	jiū
-䆷	xuè
-䆸	zhēng
+䆷	xuè yù
+䆸	zhēng chéng
 䆹	chōng tǒng
 䆺	pān
 䆻	qiào
-䆽	qú
+䆽	qú jù qún
 䆾	lán làn
 䆿	yì
-䇀	róng
+䇀	róng rǒng
 䇁	sī
 䇂	qiān
-䇃	sì
+䇃	sì xiào
 䇅	fá
 䇇	méng
-䇈	huà
-䇋	hài
+䇈	huà guì
+䇋	hài rǎn xiè
 䇌	qiào
-䇍	chù qì
+䇍	chù qì chuò
 䇎	què
 䇏	duì
 䇐	lì
 䇑	bà pī
-䇒	jiè
+䇒	jiè qín xiàn
 䇓	xū
 䇔	luò nuò
 䇖	yǔn
@@ -3015,18 +3015,18 @@
 䇘	hù
 䇙	yǐn
 䇚	pū
-䇛	zhǐ
-䇜	qiǎn qiàn
+䇛	zhǐ zhì
+䇜	qiǎn qiàn liǎn
 䇞	gān gǎn
 䇟	jiàn
-䇠	zhù
+䇠	zhù zhòu
 䇡	zhù
 䇢	kǔ gù
-䇣	niè
-䇤	ruì
-䇥	zé
-䇦	ǎng yīng
-䇧	zhì jī
+䇣	niè nà nèi yǐ
+䇤	ruì duì sù
+䇥	zé zuó
+䇦	ǎng yīng yǎng
+䇧	zhì jī zhù
 䇨	gòng xiáng
 䇩	yì yè
 䇪	chī
@@ -3040,17 +3040,17 @@
 䇲	cè jiā
 䇵	yí
 䇶	jué wò
-䇷	bié
-䇸	chéng tīng
+䇷	bié bǐ
+䇸	chéng tīng shèng zèng
 䇹	jùn
-䇺	dòu
-䇻	wěi
-䇼	yì
+䇺	dòu chóu
+䇻	wěi huì kuì
+䇼	yì chì
 䇽	zhé zhì
 䇾	yán
 䈀	sān
-䈁	lún
-䈂	píng
+䈁	lún luò
+䈂	píng bìng
 䈃	zhǎo
 䈄	hán
 䈅	yù
@@ -3064,11 +3064,11 @@
 䈍	máng méng
 䈎	yè
 䈏	báo fú
-䈐	guì
-䈑	guǎ
+䈐	guì kuì
+䈑	guǎ jué
 䈒	nǎn lǎn
 䈓	gé qià
-䈕	shí tí jī yí
+䈕	shí tí jī yí chí shi
 䈖	kē
 䈗	suǒ
 䈘	cí
@@ -3091,13 +3091,13 @@
 䈫	nà
 䈬	pú
 䈭	sōu huái
-䈮	jù
+䈮	jù jǔ wǎn
 䈯	zhēn
 䈰	shāo
 䈱	tāo
 䈲	bān pán
 䈳	tà
-䈴	qiàn
+䈴	qiàn zhǎn
 䈵	wēng
 䈶	róng
 䈷	luò
@@ -3108,7 +3108,7 @@
 䈼	miè mì
 䈽	jīn
 䈾	shāo shuò
-䈿	mì
+䈿	mì mài
 䉀	shù
 䉁	líng
 䉂	lěi
@@ -3118,16 +3118,16 @@
 䉆	diǎo
 䉈	sǎn
 䉉	gū hú
-䉊	fàn
+䉊	fàn fáng
 䉋	mèi
 䉌	suì
 䉍	jiǎn
 䉎	táng
 䉏	xiè
 䉐	kū
-䉑	wú
+䉑	wú mó
 䉒	fán
-䉓	luò
+䉓	luò léi
 䉔	cān
 䉕	céng
 䉖	líng
@@ -3137,7 +3137,7 @@
 䉚	méng
 䉛	yù ǎo
 䉜	zhì
-䉝	yǐ
+䉝	yǐ qǐ
 䉞	dǎn
 䉟	huò
 䉠	wéi
@@ -3155,22 +3155,22 @@
 䉭	liè
 䉮	lìn
 䉯	xiàn
-䉰	xiào jiǎo
+䉰	xiào jiǎo yáo
 䉱	ōu
-䉲	mí
+䉲	mí biè
 䉳	xiān xiǎn
-䉴	ráng
+䉴	ráng rǎng
 䉵	zhuàn zuǎn
 䉶	shuāng
-䉷	yán
+䉷	yán dàn jìn
 䉸	biàn
-䉹	líng
+䉹	líng liǔ
 䉺	hóng
 䉻	qí
 䉼	liào
 䉽	bǎn
-䉾	bì
-䉿	hú
+䉾	bì mì
+䉿	hú luò
 䊀	hú
 䊂	cè sè
 䊃	pèi
@@ -3180,19 +3180,19 @@
 䊇	bù
 䊈	méi
 䊉	sǎn
-䊊	wèi
+䊊	wèi mèi
 䊍	lí
 䊎	quǎn qún
-䊐	hún
+䊐	hún èn huá huàn
 䊑	xiǎng
 䊓	shì
 䊔	yíng
-䊖	nǎn
-䊗	huáng
+䊖	nǎn lǎn
+䊗	huáng huǎng
 䊘	jiù
-䊙	yān
+䊙	yān yán
 䊚	duī
-䊛	sà
+䊛	sà sǎ
 䊜	tuán
 䊝	xiè
 䊞	zhé chè
@@ -3202,58 +3202,58 @@
 䊣	huáng
 䊤	tán dàn
 䊥	xiào
-䊦	yè
+䊦	yè yá
 䊧	bì
 䊨	luó
-䊩	fán
+䊩	fán fàn
 䊪	lì
-䊫	cuǐ
-䊬	chuā
+䊫	cuǐ mí
+䊬	chuā chà
 䊭	dào chóu
-䊮	dí
+䊮	dí zhé zhè
 䊯	kuàng
-䊰	chú
+䊰	chú chǔ
 䊱	xiān
 䊲	chàn chǎn
 䊳	mí mó
 䊴	qiàn
 䊵	qiú
 䊶	zhèn
-䊺	hù
-䊻	gān
+䊺	hù gǔ
+䊻	gān yǎn
 䊼	chǐ
 䊽	guài jué
 䊾	mù
-䊿	bó
-䋀	huà
+䊿	bó kù
+䋀	huà kuà
 䋁	gěng
 䋂	yáo
 䋃	mào
 䋄	wǎng
 䋈	rú nǎ
-䋉	xué
+䋉	xué jué kě
 䋊	zhēng
 䋋	mín
 䋌	jiǎng
 䋎	zhàn
-䋏	zuó zhà
+䋏	zuó zhà zuò
 䋐	yuè
-䋑	liè
+䋑	liè bǐng
 䋓	zhòu
 䋔	bì
 䋕	rèn
 䋖	yù
-䋘	chuò
+䋘	chuò zhuì
 䋙	ěr
 䋚	yì
-䋛	mǐ
+䋛	mǐ mí
 䋜	qìng
 䋞	wǎng
 䋟	jì
 䋠	bǔ
-䋢	biē
-䋣	fán pó
-䋤	yuè
+䋢	biē biè
+䋣	fán pó pán
+䋤	yuè yào
 䋥	lí
 䋦	fán
 䋧	qú
@@ -3262,22 +3262,22 @@
 䋪	ē
 䋫	zhēng
 䋬	tiān
-䋭	yù
-䋮	jìn
-䋯	qǐ
+䋭	yù huò
+䋮	jìn qián
+䋯	qǐ qìng
 䋰	jú
 䋱	lái
-䋲	chě
-䋳	bèi běi
-䋴	niù
+䋲	chě shéng xǐng zhè
+䋳	bèi běi mì
+䋴	niù rǒng róu rǔ
 䋵	yì yè
-䋶	xǔ xié
-䋷	móu
+䋶	xǔ xié xù
+䋷	móu liú
 䋸	xún
-䋹	fú
+䋹	fú fù
 䋻	nín
-䋼	tīng yíng
-䋽	běng
+䋼	tīng yíng tǐng
+䋽	běng pěng
 䋾	zhǎ nà
 䋿	wēi
 䌀	kē
@@ -3287,51 +3287,51 @@
 䌄	gěng
 䌅	táng
 䌆	guì
-䌇	huì
+䌇	huì suǒ
 䌈	tā tà
-䌊	yáo
+䌊	yáo yóu
 䌋	dā
-䌌	qì
-䌍	jǐn
+䌌	qì qiè qǔ
+䌍	jǐn hàn
 䌎	lüè
-䌏	mì
+䌏	mì miàn
 䌐	mì
 䌑	jiān
 䌒	lù
 䌓	fán
-䌔	ōu
-䌕	mí
+䌔	ōu òu
+䌕	mí mó
 䌖	jié
 䌗	fǔ
-䌘	biè bì
-䌙	huàng
-䌚	sū
+䌘	biè bì mí
+䌙	huàng huǎng
+䌚	sū sù
 䌛	yáo
 䌜	niè
 䌝	jīn jìn
 䌞	liǎn
 䌟	bó bì
-䌠	jiān
+䌠	jiān qìng yǎn yìn
 䌡	tǐ
 䌢	líng
 䌣	zuǎn
 䌤	shī zhǐ
 䌥	yǐn
-䌦	dào
+䌦	dào dǎo
 䌧	chóu
 䌨	cā cài
-䌩	miè
-䌪	yǎn
+䌩	miè mì
+䌪	yǎn yán
 䌫	lǎn
 䌬	chóng
 䌭	jiāo
 䌮	shuāng
 䌯	quān quán guàn
-䌰	niè
+䌰	niè shè
 䌱	luò
 䌳	shī
 䌴	luò
-䌵	zhú
+䌵	zhú zhǔ
 䌷	chōu chóu
 䌸	juàn
 䌹	jiǒng
@@ -3344,77 +3344,77 @@
 䍀	lán
 䍁	suì
 䍂	yú
-䍃	yóu
+䍃	yóu yáo
 䍄	diǎn
 䍅	líng
 䍆	zhù
 䍇	tà
 䍈	píng
-䍉	zhǎi
-䍊	jiāo
+䍉	zhǎi qián
+䍊	jiāo jué
 䍋	chuí
-䍌	bù
-䍍	kòu
+䍌	bù fú
+䍍	kòu gǔ gù guàng
 䍎	cùn xiǎn
-䍐	hǎn
+䍐	hǎn hàn
 䍑	hǎn
 䍒	mǒu
-䍓	hù
-䍔	gōng
+䍓	hù yá
+䍔	gōng hóng
 䍕	dī dǐ
-䍖	fú
+䍖	fú fù hài xiè
 䍗	xuàn
 䍘	mí
 䍙	méi mǒu
 䍚	làng
 䍛	gù
 䍜	zhào
-䍝	tà
+䍝	tà zǎn
 䍞	yù
 䍟	zòng
 䍠	lí
-䍡	lù
-䍢	wú
+䍡	lù liào
+䍢	wú wǔ
 䍣	léi
 䍤	jǐ
-䍥	lì
+䍥	lì lèi
 䍦	lí
-䍨	pō fèi
-䍩	yǎng
-䍪	wà
+䍨	pō fèi bó
+䍩	yǎng ǎng
+䍪	wà kuì
 䍫	tuó
 䍬	pēng
 䍮	zhào
-䍯	guǐ
+䍯	guǐ jì
 䍱	xú
-䍲	nái
+䍲	nái ní nì
 䍳	què jué chuò
-䍴	wěi
+䍴	wěi duò ruí wèi
 䍵	zhēng
-䍶	dōng
-䍷	wěi
+䍶	dōng dòng
+䍷	wěi guì huì
 䍸	bó
-䍺	huàn
-䍻	xuàn
+䍺	huàn huán
+䍻	xuàn xuǎn
 䍼	zān cán
 䍽	lì
-䍾	yǎn
+䍾	yǎn tuí
 䍿	huáng
-䎀	xuè
+䎀	xuè yuè
 䎁	hú
 䎂	bǎo
 䎃	rǎn
 䎄	xiāo tiáo
-䎅	pò
+䎅	pò fù luò
 䎆	liào
 䎇	zhōu
 䎈	yì
-䎉	xù
+䎉	xù shù yù
 䎊	luò pò
-䎋	kào
-䎌	chù
+䎋	kào hè
+䎌	chù cù
 䎎	nà
-䎏	hán
+䎏	hán àn
 䎐	chǎo
 䎑	lù
 䎒	zhǎn
@@ -3425,48 +3425,48 @@
 䎗	qiáo
 䎘	sù
 䎙	pīn
-䎚	guàn
+䎚	guàn huì
 䎜	hūn
-䎝	chú
-䎟	ér
-䎠	ér nuò
-䎡	ruǎn
+䎝	chú zhù
+䎟	ér nuò
+䎠	ér nuò nuó
+䎡	ruǎn nuǎn
 䎢	qǐ
-䎣	sì
-䎤	jú
+䎣	sì xìn
+䎤	jú chú
 䎦	yǎn
 䎧	bàng póu
 䎨	yè àn
 䎩	zī
 䎪	nè
-䎫	chuàng
-䎬	bà
+䎫	chuàng zǒng
+䎬	bà pá
 䎭	cāo
 䎮	tì
 䎯	hàn hǎn
 䎰	zuó
-䎱	bà bēi
-䎲	yì
-䎳	wà
+䎱	bà bēi pá
+䎲	yì zhé
+䎳	wà yuè
 䎴	gēng shèng
 䎵	bì
 䎶	èr
 䎷	zhù
 䎸	wù
 䎹	wén
-䎺	zhì
-䎻	zhòu
+䎺	zhì zhǐ
+䎻	zhòu zhǒu
 䎼	lù
-䎽	wén
+䎽	wén wèn
 䎾	gǔn
-䎿	qiú
+䎿	qiú xiòng
 䏀	là
 䏁	zǎi
 䏂	sǒu
 䏃	mián míng
 䏄	dǐ zhì
 䏅	qì
-䏆	cáo
+䏆	cáo chuà qiáo
 䏇	piào
 䏈	lián luán
 䏉	shī
@@ -3474,43 +3474,43 @@
 䏋	sù
 䏌	qì yì
 䏍	yuàn yuān
-䏎	féng
+䏎	féng hàn
 䏏	xū
-䏐	jué
-䏑	dì
+䏐	jué zhuò
+䏑	dì zhì
 䏒	piàn pàn
 䏓	guǎn
 䏔	niǔ zhǒu ròu nǜ
-䏕	rèn
+䏕	rèn rěn rùn
 䏖	zhèn yǐn
-䏗	gài
-䏘	pì
+䏗	gài kuì
+䏘	pì pǐ
 䏙	tǎn dàn zhuàn
 䏚	chǎo miǎo
 䏛	chǔn
 䏜	hē
-䏝	zhuān
+䏝	zhuān chún zhuǎn
 䏞	mò
-䏟	bié bì
+䏟	bié bì biè
 䏠	qì lā
 䏡	shì
 䏢	bǐ
-䏣	jué
+䏣	jué qù qū
 䏤	sì
-䏦	guā tián
+䏦	guā tián huá wǎn
 䏧	nà ná chǐ
 䏨	huǐ duī
 䏩	xī
 䏪	èr
 䏫	xiū
 䏬	móu
-䏮	xí
+䏮	xí xié
 䏯	zhì
-䏰	rùn
+䏰	rùn rěn chǔn
 䏱	jú
 䏲	dié tī
 䏳	zhè
-䏴	shào
+䏴	shào shè
 䏵	měng mǎng máng
 䏶	bì
 䏷	hàn
@@ -3522,48 +3522,48 @@
 䏽	bù péi
 䏿	qǐ
 䐀	jì
-䐁	zhuó dū
+䐁	zhuó dū niǎo
 䐂	lù
-䐃	jùn zhūn
-䐄	xiàn hàn
-䐅	xī
-䐆	cǎi
+䐃	jùn zhūn jiǒng
+䐄	xiàn hàn liǎn
+䐅	xī yí
+䐆	cǎi cài
 䐇	wěn chún
 䐈	zhí
 䐉	zì nǎo
-䐊	kūn hún hùn
+䐊	kūn hún hùn dá
 䐋	cōng
-䐌	tiǎn
-䐍	chù
+䐌	tiǎn zhòu
+䐍	chù zhòu
 䐎	dī
 䐏	chǔn shǔn
 䐐	qiū
 䐑	zhé
 䐒	zhā
-䐓	róu
-䐔	bǐn biàn
+䐓	róu rù
+䐔	bǐn biàn bìn
 䐕	jí
-䐖	xī
+䐖	xī yí
 䐗	zhū dǔ
 䐘	jué
-䐙	gé
-䐚	jī
+䐙	gé yì
+䐚	jī jí jì
 䐛	dā
 䐜	chēn
-䐝	suò
+䐝	suò suǒ
 䐞	ruò
-䐟	xiǎng gōu
+䐟	xiǎng gōu xiàng
 䐠	huǎng
 䐡	qí
 䐢	zhù zhòu chù
-䐣	sǔn
-䐤	chāi cuó
+䐣	sǔn cuò
+䐤	chāi cuó chí qì zhàn
 䐥	wěng
 䐦	kē
 䐧	kào hè
 䐨	gǔ què
 䐩	gāi guī kǎi
-䐪	fàn
+䐪	fàn juǎn
 䐫	cōng
 䐬	cáo
 䐭	zhì dì
@@ -3584,10 +3584,10 @@
 䐼	xì
 䐽	mán
 䐾	duó
-䐿	ào ǎo
+䐿	ào ǎo áo bì
 䑀	pì pǐ
 䑁	wù
-䑂	ǎi
+䑂	ǎi xì
 䑃	méng
 䑄	pì yì
 䑅	méng
@@ -3596,28 +3596,28 @@
 䑈	bó
 䑉	yíng
 䑊	wéi wèi
-䑋	rǎng
+䑋	rǎng náo
 䑌	lán làn
 䑍	yān yàn yǐng
 䑎	chǎn
 䑏	quán huān
 䑐	zhěn
 䑑	pú
-䑓	tái
+䑓	tái tǎi
 䑔	fèi
 䑕	shǔ
 䑗	dàng
-䑘	cuó
+䑘	cuó chá
 䑙	tān rán tiàn
 䑚	tián
-䑛	chǐ
+䑛	chǐ shì yì
 䑜	tà tiè
 䑝	jiǎ
 䑞	shùn
 䑟	huáng
 䑠	liǎo
 䑣	chēn
-䑤	jìn
+䑤	jìn jìng
 䑥	è sà
 䑦	gōu
 䑧	fú
@@ -3625,30 +3625,30 @@
 䑪	è
 䑫	bēng
 䑬	tāo yào tiāo
-䑭	dì
+䑭	dì zhì
 䑯	dì
 䑰	bù
-䑱	wǎn
-䑲	zhào
+䑱	wǎn mán
+䑲	zhào chè zhái
 䑳	lún
 䑴	qí
 䑵	mù
-䑶	qiàn
+䑶	qiàn cán
 䑸	zōng
 䑹	sōu sāo
 䑻	yóu
 䑼	zhōu
-䑽	tà
+䑽	tà dá
 䑿	sù
-䒀	bù
-䒁	xí
-䒂	jiǎng
-䒃	cào
-䒄	fù
+䒀	bù fú
+䒁	xí jì xiào yà
+䒂	jiǎng xiǎng
+䒃	cào zào
+䒄	fù bó
 䒅	téng
 䒆	chè
 䒇	fù
-䒈	fèi
+䒈	fèi bǔ
 䒉	wǔ
 䒊	xī
 䒋	yǎng
@@ -3658,28 +3658,28 @@
 䒏	sēng
 䒐	méng mèng
 䒑	cǎo
-䒒	tiáo
+䒒	tiáo yǎo yóu
 䒓	kǎi
 䒔	bài
 䒕	xiǎo
 䒖	xìn
 䒗	qì
 䒚	shǎo
-䒛	huàn
+䒛	huàn héng
 䒜	niú
 䒝	xiáo
 䒞	chén yín
 䒟	dān
 䒠	fēng xiá
 䒡	yǐn
-䒢	áng
+䒢	áng yìng
 䒣	rǎn
 䒤	rì
-䒥	mán
+䒥	mán fà liǔ
 䒦	fàn
 䒧	qū qù
 䒨	shǐ sì
-䒩	hé
+䒩	hé xiá
 䒪	biàn
 䒫	dài
 䒬	mò
@@ -3690,12 +3690,12 @@
 䒴	yǒu
 䒵	hào
 䒷	guā
-䒸	xuè
+䒸	xuè xián yuè
 䒹	lèi
 䒺	jǐn
 䒻	qǐ
 䒼	qū
-䒽	wǎng
+䒽	wǎng méi
 䒾	yī
 䒿	liáo
 䓂	yán
@@ -3706,25 +3706,25 @@
 䓇	xì hè kè
 䓈	yì
 䓉	yé yē
-䓊	wú yú
+䓊	wú yú è
 䓋	zhī
 䓌	zhì
 䓍	hǎn
 䓎	chuò
 䓏	fū
 䓐	chún
-䓑	píng
+䓑	píng bǐng
 䓒	kuǎi
 䓓	chóu
-䓕	tuǒ
+䓕	tuǒ wěi
 䓖	qióng
 䓗	cōng
 䓘	gāo jiù
 䓙	kuā guāi
 䓚	qū cú
-䓛	qū
+䓛	qū fǔ gǔ
 䓜	zhī
-䓝	mèng
+䓝	mèng méng
 䓞	lì
 䓟	zhōu liè
 䓠	tà
@@ -3734,36 +3734,36 @@
 䓤	hū
 䓥	là
 䓦	diǎn
-䓧	cì
+䓧	cì jí
 䓨	yīng
-䓫	qí
+䓫	qí jì
 䓬	zhuó
 䓭	chà
 䓮	mào
 䓯	dú
 䓰	yīn
-䓱	chái zuī
-䓲	ruì
+䓱	chái zuī zhài
+䓲	ruì sà
 䓳	hěn xié
-䓴	ruǎn
+䓴	ruǎn ruán
 䓵	fū
 䓶	lài
 䓷	xìng
 䓸	jiān
 䓹	yì
-䓺	měi
+䓺	měi wèi
 䓼	máng hè
 䓽	jì
 䓾	suō
-䓿	hàn
+䓿	hàn hǎn
 䔁	lì
 䔂	zǐ zǎi
 䔃	zǔ
 䔄	yáo yào
 䔅	gē
 䔆	lí
-䔇	qǐ ái
-䔈	gòng
+䔇	qǐ ái yǐ
+䔈	gòng gǎn nǒu
 䔉	lì suàn
 䔊	bīng
 䔋	suō
@@ -3774,7 +3774,7 @@
 䔑	xié yé tú
 䔒	bèi
 䔓	xǔ
-䔔	jìng
+䔔	jìng qiǎn qiú yǐng
 䔕	pú
 䔖	líng
 䔗	xiáng
@@ -3785,22 +3785,22 @@
 䔜	nán
 䔝	zhāi
 䔞	lǜ
-䔟	yí
+䔟	yí chí chǐ
 䔠	shǎo shāo shuò
 䔡	yú
-䔢	huá
+䔢	huá huà
 䔣	lí
 䔤	pā
-䔧	lí
-䔪	shuǎng
+䔧	lí lì
+䔪	shuǎng duì
 䔬	yì
-䔭	nìng
+䔭	nìng zhǒu
 䔮	sī
-䔯	kù
-䔰	fù
+䔯	kù hú huà
+䔰	fù fú
 䔱	yī
-䔲	dēng chéng
-䔳	rán
+䔲	dēng chéng zhuó
+䔳	rán nǎn
 䔴	cè cuì chuà
 䔶	tí tái
 䔷	qín
@@ -3810,8 +3810,8 @@
 䔻	dūn duī
 䔼	sè zé
 䔽	ài
-䔾	qì è
-䔿	zǔn
+䔾	qì è zè
+䔿	zǔn jiè
 䕀	kuǎn
 䕁	fěi
 䕃	yìn
@@ -3821,7 +3821,7 @@
 䕈	xiè
 䕉	zé
 䕊	tán
-䕋	táng
+䕋	táng chǎng
 䕌	zhì
 䕍	yì
 䕎	fú
@@ -3831,43 +3831,43 @@
 䕓	chá chuì
 䕔	xián
 䕕	màn
-䕗	bì
+䕗	bì pèi
 䕘	líng lǐng
 䕙	jié
 䕚	kuì
 䕛	jiá
 䕝	chēng
-䕞	làng
+䕞	làng liáo
 䕟	xīng
 䕠	fèi
 䕡	lǘ
 䕢	zhǎ
-䕣	hé
+䕣	hé kě shé
 䕤	jī
-䕥	nǐ
+䕥	nǐ yí
 䕦	yíng
 䕧	xiào jiǎo
 䕨	téng
-䕩	lǎo
+䕩	lǎo lào
 䕪	zé
 䕫	kuí
 䕬	jiāng
 䕭	qián xián
 䕮	jú qū
 䕯	piáo
-䕰	fán
-䕱	tóu
+䕰	fán bàn fàn
+䕱	tóu dǒu dòu
 䕲	lǐn
 䕳	mí
 䕴	zhuó
-䕵	xié
+䕵	xié xiè
 䕶	hù
 䕷	mí
 䕸	jiē
 䕹	zá
 䕺	cóng
-䕻	lì
-䕼	rán
+䕻	lì gé lí
+䕼	rán nán nàn
 䕽	zhú
 䕾	yín yán
 䕿	hàn
@@ -3879,43 +3879,43 @@
 䖆	niàng
 䖇	yù
 䖈	nüè
-䖊	yì
+䖊	yì yí
 䖋	nüè
-䖌	yì
+䖌	yì qín yá
 䖍	qián
 䖎	xiá
 䖏	chǔ chù
-䖐	yín
+䖐	yín jìn
 䖑	mì
 䖒	xī
 䖓	nà
 䖔	kǎn hàn
 䖕	zǔ
 䖖	xiá
-䖗	yán
+䖗	yán yàn
 䖘	tú
 䖙	tī
 䖚	wū
 䖛	suǒ
-䖜	yín
+䖜	yín yìn
 䖝	chóng
 䖞	zhǒu
-䖟	mǎng
+䖟	mǎng méng
 䖠	yuán
 䖡	nǜ
 䖢	miáo
-䖣	zǎo
-䖤	wǎn
-䖥	lí
+䖣	zǎo sào yè
+䖤	wǎn yuán
+䖥	lí máo
 䖦	qū zhuō
 䖧	nà
 䖨	shí zhì
-䖩	bì
-䖪	zī cī
+䖩	bì pì
+䖪	zī cī cí
 䖫	bàng
 䖭	juàn juān
 䖮	xiǎng
-䖯	kuí wā
+䖯	kuí wā guì
 䖰	pài
 䖱	kuāng
 䖲	xún zōng
@@ -3926,22 +3926,22 @@
 䖷	xī
 䖸	é
 䖹	yáng mǐ
-䖺	tiáo
+䖺	tiáo zhào
 䖻	yóu
-䖼	jué
+䖼	jué xuè
 䖽	lí
 䖿	lí
 䗀	chēng
 䗁	jì qī
 䗂	hǔ
 䗃	zhàn
-䗄	fǔ
+䗄	fǔ pì
 䗅	cháng
-䗆	guǎn guān
-䗇	jú qū
+䗆	guǎn guān wěi
+䗇	jú qū qú
 䗈	méng
 䗉	chāng
-䗊	tàn
+䗊	tàn chéng
 䗋	móu
 䗌	xīng
 䗍	lǐ luó
@@ -3953,20 +3953,20 @@
 䗓	cōng
 䗔	hóu hòu
 䗕	wǎn
-䗖	dì
+䗖	dì chì tí zhè
 䗗	jī
-䗘	gé
+䗘	gé kè
 䗙	hán
 䗚	bó
 䗛	xiū
 䗜	liú
 䗝	cán
-䗞	cán
+䗞	cán chěn shǎn yǐn zàn zhàn
 䗟	yì
 䗠	xuán
 䗡	yán yān
-䗢	zǎo
-䗣	hàn
+䗢	zǎo suǒ
+䗣	hàn gǎo
 䗤	yóng
 䗥	zōng
 䗧	kāng
@@ -3981,7 +3981,7 @@
 䗲	lìn
 䗴	tíng
 䗵	jiāng
-䗶	là
+䗶	là lì
 䗷	yì
 䗸	yōng
 䗹	cì
@@ -3992,12 +3992,12 @@
 䗾	xiǎn
 䗿	níng nǐng
 䘀	fù
-䘁	gé
+䘁	gé jié kě
 䘃	mò
-䘄	zhù
-䘅	nái
+䘄	zhù fù
+䘅	nái nài něng
 䘆	xiǎn
-䘇	wén
+䘇	wén wèn
 䘈	lì
 䘉	cán
 䘊	miè
@@ -4007,9 +4007,9 @@
 䘎	wān
 䘏	xù
 䘐	nǜ
-䘑	mài
+䘑	mài mò
 䘒	zuī
-䘓	kàn
+䘓	kàn kào
 䘔	kā
 䘕	háng
 䘘	yù sù
@@ -4017,7 +4017,7 @@
 䘚	zhú
 䘝	yì
 䘟	diāo
-䘠	fú
+䘠	fú pò
 䘡	bǐ
 䘢	zhǔ
 䘣	zǐ zhì
@@ -4027,101 +4027,101 @@
 䘨	jiǎo
 䘩	xún xuàn
 䘪	chōng
-䘫	nòu
+䘫	nòu rú
 䘬	róng
-䘭	zhì
-䘮	sāng sàng
+䘭	zhì dié
+䘮	sāng sàng sà xì
 䘰	shān
 䘱	yù
 䘳	jīn
 䘵	lù
-䘶	hān hàn
+䘶	hān hàn yǎn
 䘷	biē
 䘸	yì
 䘹	zuì cuì
 䘺	zhàn
-䘻	yù
+䘻	yù sù
 䘼	wǎn
-䘽	ní
+䘽	ní nǐ nì
 䘾	guǎn guàn
 䘿	jué
 䙀	běng
 䙁	cán
-䙃	duò
+䙃	duò kuò pán ruán
 䙄	qì zhǎ
 䙅	yāo yào
-䙆	kuì
+䙆	kuì guì
 䙇	ruán nuǎn
 䙈	hóu
-䙉	xún
+䙉	xún zǎn
 䙊	xiè
-䙌	kuì
+䙌	kuì huì
 䙎	xié xì
 䙏	bó
 䙐	kè
 䙑	cuī
 䙒	xù
-䙓	bǎi
-䙔	ōu
-䙕	zǒng
+䙓	bǎi hè
+䙔	ōu yǔ
+䙕	zǒng chù
 䙗	tì
 䙘	chǔ zú
 䙙	chí
 䙚	niǎo
-䙛	guàn
+䙛	guàn gǔn
 䙜	féng
-䙝	xiè
+䙝	xiè dié
 䙞	dēng
-䙟	wéi
-䙠	jué
+䙟	wéi duò
+䙠	jué wò
 䙡	kuì huì
 䙢	zèng
 䙣	sà
-䙤	duǒ
+䙤	duǒ duò
 䙥	líng
 䙦	méng
-䙨	guǒ
+䙨	guǒ luǒ
 䙩	méng
-䙪	lóng
+䙪	lóng màng pàn
 䙬	yìng
 䙮	guàn
-䙯	cù
+䙯	cù zhuó
 䙰	lí
-䙱	dú
+䙱	dú shǔ
 䙳	biāo è
 䙴	qiān
 䙵	xī
-䙷	dé
-䙸	dé
-䙹	xiàn
-䙺	lián
+䙷	dé zhé
+䙸	dé de
+䙹	xiàn jiǎng nǎo xiǎng
+䙺	lián liǎn qiǎn
 䙼	shào jiāo
-䙽	xié
+䙽	xié xì
 䙾	shī
 䙿	wèi
 䚀	chēn
-䚂	hè
+䚂	hè xì
 䚃	yóu
 䚄	lù
 䚅	lài lái
-䚆	yǐng
-䚇	shěng
-䚈	juàn
-䚉	qì
+䚆	yǐng ǒu yǎo
+䚇	shěng zhì
+䚈	juàn wù zhuàn
+䚉	qì xì
 䚊	jiǎn
 䚋	yùn
 䚍	qì
 䚎	chuāng
-䚏	lìn
+䚏	lìn lèng lì
 䚐	jí
 䚑	mái
 䚒	chuáng zhuàng
-䚓	niǎn
-䚔	bīn
-䚕	lì
+䚓	niǎn shěn
+䚔	bīn bìn
+䚕	lì luán
 䚖	líng
 䚗	gāng
-䚘	chéng
+䚘	chéng chén
 䚙	xuān xī
 䚚	xiǎn
 䚛	hú
@@ -4132,7 +4132,7 @@
 䚠	hùn hún
 䚡	sāi
 䚢	chè
-䚣	tí
+䚣	tí tì
 䚥	nuò ruò
 䚦	zhì
 䚧	liú
@@ -4143,15 +4143,15 @@
 䚬	lín
 䚭	xuān
 䚮	réng
-䚯	tǎo xuān
+䚯	tǎo xuān zhèn
 䚰	pǐ é
 䚱	xìn
 䚲	shàn
-䚳	zhì
+䚳	zhì xiè
 䚴	wà
-䚵	tǒu
+䚵	tǒu tǎo
 䚶	tiān
-䚷	yī yǐ xì
+䚷	yī yǐ xì yì
 䚸	xiè
 䚹	pǐ
 䚺	yáo
@@ -4162,19 +4162,19 @@
 䚿	yìn xī
 䛀	fǎn fàn bàn
 䛁	nán
-䛂	yāo
-䛃	wàn
+䛂	yāo chí chǐ
+䛃	wàn wàng
 䛄	yuǎn
 䛅	xiá
 䛆	zhòu
 䛇	yuǎn
 䛈	shì
-䛉	miàn
+䛉	miàn mì
 䛊	xī zhī
-䛋	jì
+䛋	jì gé
 䛌	táo páo
 䛍	fèi
-䛎	xuè
+䛎	xuè hù yù
 䛏	ní nǐ nì
 䛐	cí
 䛑	mì
@@ -4182,17 +4182,17 @@
 䛓	jiān
 䛔	ná
 䛕	yù
-䛖	è
+䛖	è yì
 䛗	zhǐ
 䛘	rén nín
 䛙	xù
 䛚	lüè
-䛛	huì
+䛛	huì qì
 䛜	xùn
 䛝	náo
-䛞	hàn
+䛞	hàn hǎn
 䛟	jiá
-䛠	dòu
+䛠	dòu xiáng
 䛡	huà
 䛢	tū
 䛣	pīng chōu
@@ -4202,21 +4202,21 @@
 䛧	mí
 䛨	xìn
 䛩	wù qià è
-䛪	qióng
+䛪	qióng wěi
 䛫	zhāng zhèng
-䛬	táo
+䛬	táo chóu
 䛭	xìng
 䛮	jiù
 䛯	jù
-䛰	hùn
+䛰	hùn hún
 䛱	tí
-䛲	mán
-䛳	yàn yān
+䛲	mán màn
+䛳	yàn yān jiǎn
 䛴	jī qǐ
 䛵	shòu
 䛶	lěi
 䛷	wǎn
-䛸	chè
+䛸	chè shǎn
 䛹	càn xuàn
 䛺	jiè
 䛻	yòu
@@ -4229,20 +4229,20 @@
 䜃	duī
 䜄	chí
 䜅	wéi chuī
-䜆	zhé niè mò
+䜆	zhé niè mò nèi shé suì
 䜇	gǔn gùn
 䜈	chāo zhāo
 䜉	chī
-䜊	zāo zào
+䜊	zāo zào zuò
 䜋	huì
 䜌	luán
 䜍	liáo
 䜎	láo lào
 䜏	tuō
 䜐	huī
-䜑	wù
+䜑	wù qià
 䜒	ào
-䜓	shè
+䜓	shè niè
 䜔	suí
 䜕	mài hài
 䜖	tàn
@@ -4250,20 +4250,20 @@
 䜘	jǐng
 䜙	án è
 䜚	tà
-䜛	chán
+䜛	chán chàn
 䜜	wèi
 䜝	tuǎn
 䜞	jì
-䜟	chén
-䜠	chè
-䜡	yù
+䜟	chén chèn
+䜠	chè zhì
+䜡	yù xù xuè
 䜢	xiǎn
-䜣	xīn
+䜣	xīn xī yín
 䜧	nǎo
 䜩	yàn
 䜪	qiú
 䜫	jiāng hóng
-䜬	sǒng
+䜬	sǒng xiù
 䜭	jùn ruì
 䜮	liáo láo
 䜯	jú
@@ -4271,13 +4271,13 @@
 䜱	mǎn
 䜲	liè
 䜴	chù shì
-䜵	chǐ
+䜵	chǐ shì
 䜶	xiáng
 䜷	qīn
 䜸	měi méi
 䜹	shù
 䜺	chǎi cè
-䜻	chǐ
+䜻	chǐ shì
 䜼	gú móu
 䜽	yú
 䜾	yīn
@@ -4290,14 +4290,14 @@
 䝈	è
 䝊	shà
 䝋	zòng
-䝌	jué
+䝌	jué jùn
 䝍	jùn jūn
 䝎	tuān
-䝏	lóu
+䝏	lóu lǒu
 䝐	wéi duò
 䝑	chōng
 䝒	zhù
-䝓	liè
+䝓	liè là
 䝕	zhé
 䝖	zhǎo
 䝘	yì
@@ -4307,24 +4307,24 @@
 䝜	suān
 䝝	yǐ
 䝞	hào
-䝟	yà
-䝠	huán
+䝟	yà yè
+䝠	huán yuán
 䝡	màn
-䝢	màn
+䝢	màn méng
 䝣	qú
 䝤	lǎo liáo
 䝥	háo
 䝦	zhōng
-䝧	mín
+䝧	mín mén
 䝨	xián
 䝩	zhèn
-䝪	shǔ
+䝪	shǔ shú
 䝫	zuó
 䝬	zhù
 䝭	gòu
 䝮	xuàn
 䝯	yì
-䝰	zhì
+䝰	zhì tí
 䝱	xié
 䝲	jìn
 䝳	cán hài
@@ -4332,33 +4332,33 @@
 䝶	liáng
 䝷	zhī zhì
 䝸	jì
-䝹	wǎn
+䝹	wǎn yuàn
 䝺	guàn
 䝻	jū
 䝼	jìng qíng
 䝽	ài
 䝾	fù
 䝿	guì
-䞀	hòu
-䞁	yàn
+䞀	hòu gòu mǐn
+䞁	yàn xiàn yǎng yàng
 䞂	ruǎn
 䞃	zhì
 䞄	biào
 䞅	yí
 䞆	suǒ
-䞇	dié
-䞈	guì
+䞇	dié zhì
+䞈	guì guǐ
 䞉	shèng
 䞊	xùn
 䞋	chèn
 䞌	shé
 䞍	qíng
-䞐	chǔn
+䞐	chǔn shǔn
 䞑	hóng
 䞒	dòng
 䞓	chēng
 䞔	wěi
-䞕	rú yú
+䞕	rú yú dié nǎ niè xiè
 䞖	shǔ
 䞗	cāi chāi
 䞘	jí
@@ -4366,57 +4366,57 @@
 䞚	qí kuí
 䞛	yān
 䞜	fù
-䞝	yù
+䞝	yù ǎo
 䞞	fú
 䞟	pò
 䞠	zhī
 䞡	tǎn
-䞢	zuó
+䞢	zuó zhà
 䞣	chě chè qiè
 䞤	qú fǔ qǔ
 䞥	yòu
-䞦	hé
+䞦	hé jié
 䞧	hòu
-䞨	guǐ
-䞩	è xiá
+䞨	guǐ kuǐ
+䞩	è xiá ruí
 䞪	jiàng
 䞫	yǔn
 䞬	tòu
-䞭	cūn qiǔ
+䞭	cūn qiǔ qūn
 䞮	tū
 䞯	fù fú
 䞰	zuó
 䞱	hú
-䞳	bó
+䞳	bó fèi
 䞴	zhāo
 䞵	juě zhuò
-䞶	tāng tì
+䞶	tāng tì dì
 䞷	jué
 䞸	fù
 䞹	huáng
 䞺	chūn
 䞻	yǒng
-䞼	chuǐ
+䞼	chuǐ cuàn jiàn mèi
 䞽	suǒ
 䞾	chí dì
 䞿	qiān
 䟀	cāi
 䟁	xiāo chāo
 䟂	mán
-䟃	cān cà
+䟃	cān cà zàn
 䟄	qì zuó zè
 䟅	jiàn zàn
-䟆	bì
+䟆	bì bó
 䟇	jī xī
 䟈	zhí
 䟉	zhú shǔ
 䟊	qú
-䟋	zhǎn
-䟌	jí
+䟋	zhǎn zhàn
+䟌	jí jié
 䟍	biān dián
 䟏	lì
 䟐	lì
-䟑	yuè
+䟑	yuè lǎ
 䟒	quán
 䟓	chēng zhēng dīng
 䟔	fù bó
@@ -4433,11 +4433,11 @@
 䟟	cù
 䟠	yuè
 䟡	zhī dì
-䟢	chén
+䟢	chén jiàn niǎn
 䟣	chù
 䟤	bì bié
-䟥	méng
-䟦	bá
+䟥	méng máng
+䟦	bá bó yuán
 䟧	tián
 䟨	mín mǐn
 䟩	liě què
@@ -4454,85 +4454,85 @@
 䟶	zuò cuò
 䟷	chì qì
 䟸	kuí guī
-䟹	liè
-䟺	bèi pèi
+䟹	liè lìn
+䟺	bèi pèi bǎng
 䟻	dù zhà
 䟼	wǔ
 䟾	zhuó juě
 䟿	lù
 䠀	tāng chǎng tàng
-䠂	chú
+䠂	chú chǔ
 䠃	liǎng
 䠄	tiǎn
-䠅	kǔn
+䠅	kǔn tà
 䠆	cháng
 䠇	jué
 䠈	tú
-䠉	huàn
+䠉	huàn huà huǐ
 䠊	fèi
-䠋	bì bǐ bāi
+䠋	bì bǐ bāi mà
 䠍	xiā qiá qié
 䠎	wò
 䠏	jì kuí
 䠐	qù
 䠑	kuǐ kuí wěi
 䠒	hú
-䠓	qiū cù
+䠓	qiū cù jiù qù
 䠔	suì
 䠕	cāi
 䠗	qiù xiòng
 䠘	pì
-䠙	páng
+䠙	páng bèi páo
 䠚	wà wǎ
-䠛	yáo
+䠛	yáo jiǎo xiào
 䠜	róng rǒng
 䠝	xūn
-䠞	cù
-䠟	dié
+䠞	cù qí
+䠟	dié shè
 䠠	chì dài
 䠡	cuó chá
 䠢	mèng
-䠣	xuǎn
+䠣	xuǎn xuàn
 䠤	duǒ duò
 䠥	bié
-䠦	zhè
+䠦	zhè zhì
 䠧	chú
-䠨	chàn
+䠨	chàn mà
 䠩	guì
 䠪	duàn
 䠫	zòu
 䠬	dèng
-䠭	lái
+䠭	lái lài
 䠮	téng
 䠯	yuè
 䠰	quán
-䠱	zhú
+䠱	zhú shǔ
 䠲	líng
 䠳	chēn
-䠴	zhěn
+䠴	zhěn qǐn yǐn
 䠵	fù
 䠶	shè
 䠷	tiǎo
 䠸	kuā
-䠹	ái
+䠹	ái hái
 䠻	qióng
-䠼	shù
+䠼	shù diào xuè zhú
 䠽	hái kǎi
-䠾	shǎn
+䠾	shǎn shàn
 䠿	wài kuì
 䡀	zhǎn zhàn
 䡁	lǒng
 䡂	jiū jiù
 䡃	lì
-䡅	chūn xún
-䡆	róng
+䡅	chūn xún mǐn xiǎn zhèn zuǎn
+䡆	róng rǒng
 䡇	yuè
 䡈	jué jiào
 䡉	kǎng
-䡊	fǎn
+䡊	fǎn fán pèi
 䡋	qí
 䡌	hóng
-䡍	fú
+䡍	fú fǔ
 䡎	lú
 䡏	hóng
 䡐	tuó
@@ -4541,7 +4541,7 @@
 䡓	juàn xuān
 䡔	qǐ
 䡕	zhěng
-䡖	qìng
+䡖	qìng jìng
 䡗	gǒng gòng
 䡘	tián
 䡙	láng
@@ -4553,95 +4553,95 @@
 䡟	pì
 䡡	xié
 䡢	biàn
-䡣	hūn xuān
+䡣	hūn xuān hún
 䡤	zhū
 䡥	róng
 䡦	sǎng
 䡧	wū wǔ
-䡨	chà
-䡩	kēng zhěn
-䡪	shàn
+䡨	chà chái yín
+䡩	kēng zhěn gǔ hòu tǒu
+䡪	shàn chán
 䡫	péng
 䡬	màn
 䡭	xiū
-䡯	cōng zǒng
+䡯	cōng zǒng shuàng
 䡰	kēng kěng gǔ
 䡱	zhuǎn
 䡲	chán dān
 䡳	sī
-䡴	chōng
+䡴	chōng chuáng
 䡵	suì
-䡶	pì
+䡶	pì bèi
 䡷	kài kě
 䡹	zhì
 䡺	wèi
 䡻	mín
 䡼	líng
 䡽	zuān
-䡾	niè yè yǐ
+䡾	niè yè yǐ nèi
 䡿	líng
 䢀	qì
 䢁	yuè
 䢃	yì
 䢄	xǐ
 䢅	chén
-䢇	rǒng
-䢈	chén huì
+䢇	rǒng rǒu
+䢈	chén huì qín
 䢉	nóng
 䢊	yóu
 䢋	jì
 䢌	bó
-䢍	fǎng
+䢍	fǎng fèn
 䢐	cú
 䢑	dǐ dì
 䢒	jiāo
 䢓	yú
-䢔	hé
+䢔	hé gé jiá
 䢕	xù
 䢖	yù lǜ
-䢗	qū
+䢗	qū hé qǔ
 䢙	bài
-䢚	gēng háng
+䢚	gēng háng gòng
 䢛	jiǒng
 䢝	yà
-䢞	shù
+䢞	shù nù
 䢟	yóu
 䢠	sòng
 䢡	yè xiè zhuì
 䢢	càng
 䢣	yáo
 䢤	shù
-䢥	yán
+䢥	yán yàn
 䢦	shuài
-䢧	liào
+䢧	liào lǐn què
 䢨	cōng zōng
 䢩	yù
-䢪	bó
+䢪	bó cuì jiǎo nǔ qián
 䢫	suí
 䢭	yàn xiàn
 䢮	lèi
 䢯	lín
-䢰	tī
-䢱	dú
+䢰	tī tái tì
+䢱	dú zhà
 䢲	yuè
-䢳	jǐ
+䢳	jǐ jì
 䢵	yún
 䢸	jū
 䢹	jǔ qú
 䢺	chū
-䢻	chén
+䢻	chén jìn tán
 䢼	gōng
 䢽	xiàng
 䢾	xiǎn
 䢿	ān
 䣀	guǐ qī wéi
 䣁	yǔ
-䣂	lěi
+䣂	lěi lèi
 䣄	tú
 䣅	chén
 䣆	xíng
 䣇	qiú
-䣈	hàng
+䣈	hàng liáo xiàng
 䣊	dǎng
 䣋	cǎi
 䣌	dǐ
@@ -4650,23 +4650,23 @@
 䣐	yīng
 䣑	chán
 䣓	lí lì
-䣔	suǒ
-䣕	mǎ
+䣔	suǒ suò
+䣕	mǎ mà
 䣖	mǎ
 䣘	táng
 䣙	péi pěng bēi
-䣚	lóu
+䣚	lóu lú
 䣛	qī xī
 䣜	cuó
 䣝	tú
 䣞	è
 䣟	cán cǎn tì
 䣠	jié tì zá
-䣡	yí
+䣡	yí tí
 䣢	jí
-䣣	dǎng
-䣤	jué
-䣥	bǐ
+䣣	dǎng dào
+䣤	jué jiào
+䣥	bǐ mì
 䣦	lèi
 䣧	yì
 䣨	chún
@@ -4677,8 +4677,8 @@
 䣭	tài
 䣮	pò
 䣯	cú tiǎn
-䣰	jù
-䣱	xù
+䣰	jù yuàn
+䣱	xù yì
 䣲	fàn
 䣴	xù
 䣵	èr
@@ -4692,13 +4692,13 @@
 䣽	zhī tǐ
 䣾	mì
 䣿	yū
-䤁	cén
+䤁	cén chè shè yín
 䤂	méi
 䤃	yīn ān yìn
-䤄	miǎn
+䤄	miǎn zhuàn
 䤅	tú
 䤆	kuí guì
-䤉	mì
+䤉	mì míng mò rú
 䤊	róng
 䤋	yù guó
 䤌	qiāng
@@ -4709,19 +4709,19 @@
 䤑	wàng
 䤒	jì jǐ
 䤓	méng
-䤔	jiàn
+䤔	jiàn niú xiàng
 䤕	xuè hù
 䤖	bào
 䤗	gǎn
 䤘	chǎn qiǎn
 䤙	lì
-䤚	lǐ
+䤚	lǐ lüè
 䤛	qiú
 䤜	dùn
 䤝	yìng
 䤞	yǔn
 䤟	chén
-䤠	zhǐ
+䤠	zhǐ jī
 䤡	rǎn
 䤣	lüè
 䤤	kāi
@@ -4733,17 +4733,17 @@
 䤪	duǒ
 䤫	chán
 䤬	shā
-䤭	shì
+䤭	shì kuàn suì yí
 䤮	shè
 䤯	xíng
-䤰	yíng
+䤰	yíng wěng
 䤱	shì
 䤲	chì
 䤳	yè
 䤴	hán
 䤵	fèi pī fēi
 䤶	yè ān
-䤷	yǎn
+䤷	yǎn yán
 䤸	zuàn
 䤹	sōu
 䤺	jīn yǐn
@@ -4756,9 +4756,9 @@
 䥁	hán
 䥂	mèng
 䥃	yuè
-䥄	cù
-䥅	qiàn
-䥆	jǐn
+䥄	cù zǎn zàn
+䥅	qiàn qín
+䥆	jǐn qín ròu wèi
 䥇	shàn
 䥈	mǔ
 䥉	yuān
@@ -4769,25 +4769,25 @@
 䥏	yǔ
 䥐	móu
 䥑	mài wàn
-䥒	jiàng
+䥒	jiàng chóu
 䥓	qī
 䥔	sù
 䥕	piě
 䥖	tián
 䥗	kuǎn
-䥘	cù
+䥘	cù cuò
 䥙	suì
 䥛	jiē jié qì
 䥜	jiàn
-䥝	áo
+䥝	áo āo
 䥞	jiǎo
 䥟	yè
 䥡	yè
 䥢	lóng qī
 䥣	záo
-䥤	báo
+䥤	báo fú
 䥥	lián
-䥧	huán
+䥧	huán xuán
 䥨	lǜ lú
 䥩	wéi
 䥪	xiǎn
@@ -4795,8 +4795,8 @@
 䥬	bó
 䥭	zhèng
 䥮	zhú
-䥯	bēi bà
-䥰	méng
+䥯	bēi bà bài
+䥰	méng mèng
 䥱	xiě
 䥲	ōu
 䥳	yōu
@@ -4810,40 +4810,40 @@
 䥾	xiě
 䦂	shàn
 䦃	zhuō
-䦅	shàn
+䦅	shàn zhǎn
 䦆	jué
 䦇	jì
-䦈	jiē zuǒ
+䦈	jiē zuǒ fǎng hǎn jí mǒu zá
 䦊	niǎo
 䦋	áo
-䦌	chù
+䦌	chù pò ruì
 䦍	wù
 䦎	guǎn kàng
 䦏	xiè
 䦐	tǐng
-䦑	xuè
+䦑	xuè xiè
 䦒	dàng qiāo
 䦓	zhān chān
 䦔	tǎn dǎn
 䦕	pēng
 䦖	xié xiá
 䦗	xù
-䦘	xiàn
+䦘	xiàn bì xiǎn
 䦙	sì shì
-䦚	kuà
-䦛	zhèng
-䦜	wú
+䦚	kuà huò kuǎ
+䦛	zhèng zhì
+䦜	wú wù
 䦝	huō
 䦞	rùn
 䦟	chuài wěn
-䦠	dū
+䦠	dū shǐ
 䦡	huán
 䦢	kuò
 䦣	fù
-䦤	chuài
+䦤	chuài wěn
 䦥	xián
 䦦	qín
-䦧	qié
+䦧	qié xì yǎn
 䦨	lán
 䦩	wén
 䦪	yà
@@ -4852,26 +4852,26 @@
 䦭	hāng
 䦮	chǔn
 䦯	zhì
-䦱	wěi kuā
+䦱	wěi kuā kuǐ
 䦲	yán qiàn chàn
-䦳	xiàng
+䦳	xiàng hàng
 䦴	yì
 䦵	nǐ
 䦶	zhèng
-䦷	chuài
+䦷	chuài wěn
 䦹	shí
 䦺	dīng
-䦻	zǐ
+䦻	zǐ cì
 䦼	jué pì
 䦽	xù
-䦾	yuán
-䧁	xǔ
-䧂	dào
-䧃	tián
+䦾	yuán yǔn
+䧁	xǔ chù
+䧂	dào tiǎo zhào
+䧃	tián diàn
 䧄	gè
-䧅	yí
-䧆	hóng
-䧇	yī yǐ
+䧅	yí tì yà
+䧆	hóng kǒu qióng
+䧇	yī yǐ nǐ
 䧉	lǐ
 䧊	kū
 䧋	xiǎn xiàn
@@ -4879,38 +4879,38 @@
 䧍	xì
 䧎	xuàn
 䧑	dī
-䧒	lái
+䧒	lái lǎn
 䧓	zhōu
-䧔	niàn
-䧕	chéng
+䧔	niàn mù
+䧕	chéng yù
 䧖	jiàn
 䧗	bì
-䧘	zhuàn
+䧘	zhuàn qí
 䧙	líng
 䧚	hào
 䧛	bàng péng
 䧜	táng
-䧝	chī zhì
+䧝	chī zhì dì yí
 䧞	mà fù
-䧟	xiàn
+䧟	xiàn xuàn
 䧠	shuàn
 䧡	yōng
 䧢	qū ōu
 䧤	pú
 䧥	huì
-䧦	wéi
+䧦	wéi huī
 䧧	yǐ
 䧨	yè
-䧪	chè
+䧪	chè zhé
 䧫	háo
 䧬	bīn
 䧮	xiàn xiǎn
 䧯	chán zhàn
 䧰	hùn
 䧲	hàn
-䧳	cí zhuī
+䧳	cí zhuī cǐ
 䧴	zhī
-䧵	qí
+䧵	qí shěn zhèn
 䧶	kuí
 䧷	róu
 䧹	yīng
@@ -4918,28 +4918,28 @@
 䧼	hú
 䧽	cuǐ
 䧿	què xī
-䨀	dí
-䨁	wù
+䨀	dí dì
+䨁	wù chè yù
 䨂	qiū
-䨄	yàn
+䨄	yàn ān
 䨅	liáo
-䨆	bì
+䨆	bì bí xù
 䨈	bīn
 䨊	yuān
 䨋	nüè
-䨌	báo
+䨌	báo bó
 䨍	yǐng
 䨎	hóng
 䨏	cí
-䨐	qià
+䨐	qià xiá
 䨑	tí
 䨒	yù
-䨓	léi
+䨓	léi lèi
 䨔	báo
 䨖	jì
 䨗	fú
 䨘	xiàn
-䨙	cén
+䨙	cén yà yín
 䨚	hū
 䨛	sè xī
 䨜	bēng
@@ -4948,15 +4948,15 @@
 䨟	wā
 䨠	ǎi
 䨡	hán
-䨢	dàn
-䨣	gé
+䨢	dàn dí gào tán
+䨣	gé gèng
 䨤	dí
-䨥	huò shuāng
-䨦	pāng
+䨥	huò shuāng hù
+䨦	pāng páng
 䨨	zhuī
 䨩	líng
 䨪	mái
-䨫	mài
+䨫	mài màn
 䨬	lián
 䨭	xiāo
 䨮	xuě
@@ -4965,7 +4965,7 @@
 䨱	fù
 䨲	nóu wàn
 䨳	xì xī
-䨴	duì
+䨴	duì wèng
 䨵	dàn
 䨶	yǔn
 䨷	xiàn
@@ -4975,21 +4975,21 @@
 䨻	bèng
 䨼	hù
 䨽	fěi
-䨾	fèi
-䨿	zá
+䨾	fèi fěi
+䨿	zá qián
 䩀	bèi
 䩁	fēi
 䩂	xiān
 䩃	shì
 䩄	miǎn tiǎn
 䩅	zhǎn nǎn
-䩆	zhǎn
+䩆	zhǎn jiǎn
 䩇	zhān diān
-䩈	huì
+䩈	huì wèi xuě
 䩉	fǔ
 䩊	wǎn wò
 䩋	mǒ
-䩌	qiáo
+䩌	qiáo jiāo
 䩍	liǎo
 䩏	miè
 䩐	hū jí gé
@@ -5001,18 +5001,18 @@
 䩗	bà
 䩘	dì
 䩙	xuàn xiǎn
-䩚	dì dī
+䩚	dì dī diàn
 䩛	bì pèi
 䩜	zhòu
 䩝	páo
-䩞	tié diē
+䩞	tié diē nián tiǎn wěi
 䩟	yí tì
 䩡	jiá gé
 䩢	zhì dá
-䩣	tú
-䩤	xié
+䩣	tú duǒ tuì
+䩤	xié xì
 䩥	dàn chān
-䩦	tiáo
+䩦	tiáo zuò
 䩧	xiè
 䩨	chàng zhāng
 䩩	yuǎn
@@ -5024,10 +5024,10 @@
 䩰	xuàn
 䩱	shù yú shū
 䩲	dū
-䩳	sōu
+䩳	sōu shǔ sù
 䩴	hú
 䩵	yùn
-䩶	chǎn
+䩶	chǎn chěng
 䩷	bāng
 䩸	róng rǒng
 䩹	é kuò
@@ -5037,7 +5037,7 @@
 䩽	yū
 䩾	zhè
 䩿	fén
-䪀	guǎn
+䪀	guǎn ruǎn
 䪁	bǔ
 䪂	gé
 䪃	dūn
@@ -5045,17 +5045,17 @@
 䪅	dú
 䪆	tǐ
 䪇	bó
-䪈	qiàn
-䪉	liè
+䪈	qiàn qiǎn
+䪉	liè là
 䪊	lóng
 䪋	wèi
 䪌	zhàn shān
-䪍	lán
+䪍	lán làn
 䪎	suī
 䪏	nà dā
-䪐	bì
+䪐	bì pì
 䪑	tuó
-䪒	zhù
+䪒	zhù jiào zhì
 䪓	diē
 䪔	bǔ fù
 䪕	jú
@@ -5063,23 +5063,23 @@
 䪗	xiá
 䪘	wěi dī
 䪙	pò fú fù
-䪚	dā tà
+䪚	dā tà hè
 䪛	fān fán
 䪜	chān chàn yán
 䪝	hù
 䪞	zá
 䪢	jī
 䪤	fán
-䪥	xiè
+䪥	xiè dié
 䪦	hóng
 䪧	chí
-䪨	báo
+䪨	báo qú
 䪩	yín
 䪫	jīng
-䪬	bó
+䪬	bó pú
 䪭	ruǎn
 䪮	chǒu
-䪯	yīng
+䪯	yīng yíng
 䪰	yī
 䪱	gǎi hái
 䪲	kūn
@@ -5094,19 +5094,19 @@
 䪻	biàn fàn
 䪼	zhuō
 䪽	hào
-䪾	zhěn
-䪿	shěng
+䪾	zhěn mí
+䪿	shěng xìn
 䫀	gěn
 䫁	bì
 䫂	duǒ
 䫃	chún zhèn
 䫄	chuà
 䫅	sàn
-䫆	chéng
+䫆	chéng zhèng
 䫇	rán
 䫈	chěn zèn cén
 䫉	mào
-䫊	péi
+䫊	péi bó
 䫋	wēi tuí
 䫌	pǐ
 䫍	fǔ
@@ -5116,88 +5116,88 @@
 䫑	yī qī
 䫒	mén
 䫓	wú
-䫔	qì qiè yà kuí
-䫕	dié
-䫖	chěn shèn
-䫗	xiá
+䫔	qì qiè yà kuí xì
+䫕	dié zhì
+䫖	chěn shèn huǐ nòu tíng yà zhù
+䫗	xiá xià
 䫘	hé jié kě
 䫙	sǎng
 䫚	guā
 䫛	hóu
 䫜	āo
-䫝	fǔ
-䫞	qiāo fén
+䫝	fǔ fù
+䫞	qiāo fén ráo
 䫟	hùn
-䫠	pī
+䫠	pī péi
 䫡	yán qiàn qiān jiàn
 䫢	sī
 䫣	xí
 䫤	míng
-䫥	kuǐ
+䫥	kuǐ wěi
 䫦	gé kài
 䫨	ào
 䫩	sǎn
 䫪	shuǎng
-䫫	lóu
+䫫	lóu lòu
 䫬	zhěn qǐn
 䫭	huì
-䫮	chán
-䫰	lìn
-䫱	ná
+䫮	chán cán cǎn tì
+䫰	lìn lǐn
+䫱	ná rú
 䫲	hàn kǎn
 䫳	dú
 䫴	jìn
 䫵	mián
 䫶	fán
 䫷	è
-䫸	chāo
+䫸	chāo náo
 䫹	hóng
-䫺	hóng
-䫻	yù
+䫺	hóng hòu
+䫻	yù xué
 䫼	xuè
 䫽	pāo
 䫾	bī bì
 䫿	chāo
 䬀	yǒu
 䬁	yí
-䬂	xuè
+䬂	xuè yuè
 䬃	sà
-䬄	xù
+䬄	xù yù
 䬅	lì liè xié
 䬆	lì
 䬇	yuàn
 䬈	duì
-䬉	huò
-䬊	shà
+䬉	huò hào
+䬊	shà qiè
 䬋	léng
 䬌	pōu
 䬍	hū
 䬎	guó xù
 䬏	bù fǒu
-䬐	ruí
+䬐	ruí wěi
 䬑	wèi yù
 䬒	sōu xiāo
-䬓	àn
-䬔	yú
+䬓	àn ǎng
+䬔	yú xù
 䬕	xiāng shǎng
 䬖	héng
 䬗	yáng
 䬘	xiāo
 䬙	yáo
-䬛	bì
-䬝	héng
+䬛	bì yù
+䬝	héng hòng
 䬞	táo
 䬟	liú liǔ
 䬡	zhù
 䬣	xì qì gē
-䬤	zàn zhān
+䬤	zàn zhān cháo zuò
 䬥	yì
 䬦	dòu shè
 䬧	yuán
-䬨	jiù
-䬪	bó
-䬫	tí
-䬬	yǐng
+䬨	jiù cù zú
+䬪	bó fù
+䬫	tí cǎn
+䬬	yǐng yǎng
 䬮	yí
 䬯	nián tiǎn
 䬰	shào
@@ -5210,7 +5210,7 @@
 䬷	shě
 䬹	zhì
 䬺	yàng
-䬻	jiàn
+䬻	jiàn kǎn
 䬼	yuàn
 䬽	shuì duì
 䬾	tí
@@ -5229,49 +5229,49 @@
 䭋	bǎo
 䭌	hú
 䭍	hú
-䭎	yè
+䭎	yè xié
 䭐	yàng
 䭑	lián qiàn xiàn
 䭒	xī
-䭓	èn
+䭓	èn wèn
 䭔	duī
-䭕	zǎn jiǎn
+䭕	zǎn jiǎn jiàn
 䭖	zhù
 䭗	yǐng
-䭘	yǐng
+䭘	yǐng yàn
 䭙	jǐn jiàn
-䭚	chuáng
+䭚	chuáng nè
 䭛	dàn
 䭝	kuài
 䭞	yì
 䭟	yè
-䭠	jiǎn
-䭡	èn
+䭠	jiǎn qiàn
+䭡	èn wèn
 䭢	níng
 䭣	cí
 䭤	qiǎn
-䭥	xuè
-䭦	bō
+䭥	xuè yàng yào zhòu
+䭦	bō bó
 䭧	mǐ
 䭨	shuì
-䭩	mó
+䭩	mó mì
 䭪	liáng
 䭫	qǐ
 䭬	qǐ
-䭭	shǒu
-䭮	fú
+䭭	shǒu shú shù tù
+䭮	fú bì
 䭯	bó
-䭰	bèng
+䭰	bèng běng
 䭱	bié
-䭲	yǐ
+䭲	yǐ nǐ
 䭳	wèi
-䭴	huán
+䭴	huán yuàn
 䭵	fán
 䭶	qí
-䭷	máo
+䭷	máo liú
 䭸	fù
-䭹	áng
-䭺	ǎng
+䭹	áng àng
+䭺	ǎng áng
 䭻	fēn fù
 䭼	qí
 䭽	qún
@@ -5279,59 +5279,59 @@
 䭿	yì
 䮀	bó
 䮁	pián
-䮂	bá
+䮂	bá bó
 䮄	xuán
 䮇	yù
 䮈	chí
 䮉	lú
 䮊	yí
-䮋	lì
-䮍	niǎo
+䮋	lì liè
+䮍	niǎo xìng
 䮎	xì
 䮏	wú
 䮑	lèi luò
 䮒	pū
-䮓	zhuō chào
-䮔	zuī
-䮕	zhuó
+䮓	zhuō chào zhào
+䮔	zuī zuǐ
+䮕	zhuó chuò
 䮖	chāng
-䮗	àn yàn
-䮘	ér
+䮗	àn yàn niù
+䮘	ér ní pài pó
 䮙	yù
 䮚	lèng líng
 䮛	fù
-䮜	zhá yè
-䮝	hún
-䮞	chǔn
+䮜	zhá yè shà
+䮝	hún huán huǎn
+䮞	chǔn chù
 䮟	sōu sǒu
 䮠	bī
 䮡	bì bó
-䮢	zhá
-䮤	hé
+䮢	zhá dié
+䮤	hé dí hè
 䮥	lì
 䮧	hàn hán
 䮨	zǎi
-䮩	gú
+䮩	gú gǔ
 䮪	chéng
 䮫	lóu lǘ
 䮬	mò
 䮭	mì
 䮮	mài
 䮯	ào
-䮰	zhé
+䮰	zhé dǎn dàn
 䮱	zhú
 䮲	huáng
 䮳	fán
 䮴	dèng tēng
-䮵	tóng
+䮵	tóng yǒng
 䮷	dú
-䮸	wò
+䮸	wò hú mú
 䮹	wèi guì
 䮺	jì
-䮻	chì
+䮻	chì dǎo dào děi
 䮼	lín
 䮽	biāo
-䮾	lóng lòng
+䮾	lóng lòng páng
 䮿	jiǎn
 䯀	niè
 䯁	luó
@@ -5341,47 +5341,47 @@
 䯆	yì
 䯇	kū
 䯈	wán
-䯉	wā
+䯉	wā yà
 䯊	qià kē
 䯋	bó fèi
 䯌	kāo
 䯍	líng
 䯎	gàn
-䯏	guā huá
+䯏	guā huá huó
 䯐	hái
 䯑	kuāng
 䯒	héng
-䯓	kuī
-䯔	zé
+䯓	kuī kuí
+䯔	zé cén
 䯕	tīng
 䯖	láng
 䯗	bì
 䯘	huàn
 䯙	pò
-䯚	yǎo
-䯛	wàn
+䯚	yǎo ǒu
+䯛	wàn jiǎn
 䯜	tì xī
 䯝	suǐ
 䯞	kuā
 䯟	duì xiá
-䯠	ǎo
-䯡	jiàn
+䯠	ǎo ào
+䯡	jiàn jiǎn qiàn
 䯢	mó mǒ
 䯣	kuì guì
 䯤	kuài
 䯥	àn qì
 䯦	mà
 䯧	qǐng qìng
-䯨	qiāo hè
+䯨	qiāo hè fén
 䯪	kǎo kào
-䯫	hào
+䯫	hào shà
 䯬	duǒ
 䯭	xiān
 䯮	nái
 䯯	suō
 䯰	jiè
 䯱	pī pēi fù
-䯲	pā bà
+䯲	pā bà pá
 䯳	sōng
 䯴	cháng
 䯵	niè
@@ -5391,9 +5391,9 @@
 䯹	xiān
 䯺	kuò
 䯼	dí
-䯽	póu pǒu bǎo
+䯽	póu pǒu bǎo fǔ
 䯾	tiáo diāo
-䯿	zú suì zuì
+䯿	zú suì zuì zuó
 䰀	wǒ
 䰁	fèi
 䰂	cài
@@ -5401,20 +5401,20 @@
 䰄	sāi shì
 䰆	róu
 䰇	qí
-䰈	cuó
-䰉	pán bān
+䰈	cuó chǎ cuǒ
+䰉	pán bān pàn
 䰊	bó
 䰋	mán
 䰌	zǒng cōng
-䰍	cì
-䰎	kuì
+䰍	cì qī xiū
+䰎	kuì guì huǐ
 䰏	jì
 䰐	lán
 䰒	méng
 䰓	mián
 䰔	pán
 䰕	lú
-䰖	zuǎn
+䰖	zuǎn cuán
 䰗	jiū
 䰘	liú jiǎo
 䰙	yǐ
@@ -5424,74 +5424,74 @@
 䰝	zèng
 䰞	zhǔ
 䰟	hún
-䰠	shén
+䰠	shén shēn
 䰡	chì
 䰢	xìng
 䰣	wǎng
 䰤	dōng
-䰥	huò yù
-䰦	pǐ
+䰥	huò yù jì shè
+䰦	pǐ pì
 䰧	hū
 䰨	mèi
-䰩	chě dū
+䰩	chě dū chǐ
 䰪	mèi
 䰫	chāo cháo zhào
 䰬	jú
-䰭	nòu
-䰯	yì
+䰭	nòu rú
+䰯	yì nǐ rán
 䰰	rú
 䰱	líng lóng
 䰲	yà
-䰴	qì
+䰴	qì zhì
 䰵	zī
-䰷	bàng
+䰷	bàng bó
 䰸	gōng
 䰹	zé
 䰺	jiè
 䰻	yú
-䰼	qín yín shèn
+䰼	qín yín shèn xín
 䰽	bèi
 䰾	bā bà
 䰿	tuó
 䱀	yāng
 䱁	qiáo
 䱂	yǒu
-䱃	zhì
+䱃	zhì dǐ
 䱄	jiè
 䱅	mò
 䱆	shéng
-䱇	shàn
-䱈	qí
+䱇	shàn táo
+䱈	qí yì
 䱉	shàn
 䱊	mǐ
-䱋	gǒng
+䱋	gǒng dǎn
 䱌	yí
 䱍	gèng
 䱎	gèng
 䱏	tǒu
 䱐	fū
 䱑	xué
-䱒	yè
+䱒	yè yì
 䱓	tíng tǐng
 䱔	tiáo chóu
 䱕	móu méi
-䱖	liú
+䱖	liú liǔ
 䱗	cān
 䱘	lí
 䱙	shū
 䱚	lù
 䱛	huò xù yì
-䱜	cuò
-䱝	pái bēi
-䱞	liú
+䱜	cuò què
+䱝	pái bēi bà
+䱞	liú nài wěi
 䱟	jù jū
 䱠	zhàn
 䱡	jú
 䱢	zhēng
 䱣	zú
 䱤	xiàn
-䱥	zhì jì
-䱨	là
+䱥	zhì jì zhí
+䱨	là zhì
 䱫	là
 䱬	xū
 䱭	gèng
@@ -5499,29 +5499,29 @@
 䱯	mú
 䱰	zhòng
 䱱	tí dì
-䱲	yuán
+䱲	yuán yán
 䱳	zhān
 䱴	gèng
 䱵	wēng
 䱶	láng
 䱷	yú
 䱸	sōu qiū
-䱹	zhǎ
+䱹	zhǎ nà
 䱺	hái
 䱻	huá
 䱼	zhǎn
 䱽	chāng
-䱾	lóu
+䱾	lóu yú
 䱿	chàn
-䲀	zhì
+䲀	zhì dié suì zòu
 䲁	wèi
 䲂	xuán
 䲃	zǎo suǒ cháo
-䲄	mín
+䲄	mín mǐn
 䲅	guī
 䲆	sū
 䲉	sī
-䲊	duò wěi tuò
+䲊	duò wěi tuò tuǒ
 䲋	cén
 䲌	kuǎn
 䲍	téng
@@ -5531,24 +5531,24 @@
 䲑	yí
 䲒	xiè
 䲓	yǎn yán
-䲔	qíng
-䲕	pū
+䲔	qíng qìng jīng
+䲕	pū pǔ pù
 䲖	chóu
 䲗	xián
-䲘	guǎn
+䲘	guǎn kàng wéi
 䲙	jié
-䲚	lài
+䲚	lài làn
 䲛	méng
 䲜	yè
 䲝	chāng
-䲞	lì
+䲞	lì luǒ
 䲟	yìn
 䲠	chūn
 䲡	qiū
 䲢	téng
 䲣	yú
-䲦	dài
-䲧	dù
+䲦	dài chá dì tuǒ
+䲧	dù shuì
 䲨	hóng
 䲪	xì
 䲬	qí
@@ -5559,17 +5559,17 @@
 䲲	gōng sōng
 䲳	háng
 䲴	zhèn
-䲵	què
+䲵	què hù
 䲸	jiè
-䲹	pí
+䲹	pí péi
 䲺	gàn
-䲻	xuán yuān
+䲻	xuán yuān yuán
 䲼	shēng
-䲽	shí diǎo
+䲽	shí diǎo dǎo
 䲾	qiǎo
 䲿	cí
 䳀	dié yì
-䳁	bó
+䳁	bó bá bǐn yuán
 䳂	diāo chāo tiáo xiāo
 䳃	wǎn
 䳄	cí
@@ -5579,27 +5579,27 @@
 䳈	bǎo
 䳉	dōng dàn
 䳊	bá
-䳋	tóng tōng xiāo
+䳋	tóng tōng xiāo zhòng
 䳍	gōng
 䳎	jiù
 䳏	guì jué
 䳐	cì
-䳑	yǒu
+䳑	yǒu yù
 䳒	yuán
 䳓	lǎo
 䳔	jú jiù
-䳕	fú
-䳖	niè
+䳕	fú fóu
+䳖	niè nèi yè
 䳗	é
 䳘	é
 䳙	xǐng
-䳚	kàn hé
+䳚	kàn hé kǎn
 䳛	yàn
 䳜	tú
-䳝	pǒu bù
+䳝	pǒu bù diào fǔ
 䳞	běng
-䳟	míng
-䳠	shuì zhù
+䳟	míng kòu mǒ
+䳠	shuì zhù chuí ruì
 䳡	yàn zhuī
 䳢	qí
 䳣	yuán
@@ -5608,9 +5608,9 @@
 䳧	hóu
 䳨	huáng
 䳩	yāo
-䳪	juàn
+䳪	juàn tuán
 䳫	kuí
-䳬	è
+䳬	è yǎo yì
 䳭	jí
 䳮	mò
 䳯	chóng chǒng
@@ -5622,19 +5622,19 @@
 䳵	chì
 䳶	xī qī jī
 䳷	cóng
-䳸	má
+䳸	má mái
 䳹	kòu
 䳺	yàn
-䳻	cán zhàn
+䳻	cán zhàn chán dié
 䳼	ōu
 䳽	hè
 䳾	dēng
-䳿	rán
+䳿	rán lán
 䴀	tóng
 䴁	yù yú
-䴂	xiàng
+䴂	xiàng hàng
 䴃	náo
-䴄	shùn
+䴄	shùn lì
 䴅	fén
 䴆	pú pū
 䴇	líng
@@ -5657,18 +5657,18 @@
 䴘	tī
 䴙	pì
 䴚	gǎng
-䴛	xiāo
-䴜	wāi
-䴝	chuài
+䴛	xiāo jiǎo tú xì xiào yín
+䴜	wāi huái
+䴝	chuài bù
 䴞	dí
-䴟	huán
+䴟	huán huàn
 䴠	yǎo
 䴡	lì
 䴢	mí
 䴣	hū
 䴤	shēng
 䴥	jiā
-䴦	yín
+䴦	yín rén
 䴧	wēi
 䴩	piáo
 䴪	lù
@@ -5680,24 +5680,24 @@
 䴰	shú yì
 䴱	tuō
 䴲	mò
-䴳	huá
+䴳	huá hè
 䴴	tiè nián
-䴵	bǐng
+䴵	bǐng zhuó
 䴶	péng
 䴷	hún huàn
 䴸	fū
 䴹	guǒ luǒ hún
-䴺	bù
+䴺	bù cǎi chàn
 䴻	lí
-䴼	chàn
-䴽	pí
-䴾	cuó
+䴼	chàn chǎn
+䴽	pí bài
+䴾	cuó cuò yè zhěn zǐ
 䴿	méng
 䵀	suǒ suò
 䵁	qiàng
 䵂	zhí
 䵃	kuàng huáng
-䵄	fēng
+䵄	fēng bí bó fèng pěng
 䵅	áo
 䵆	méng
 䵇	xiàn
@@ -5708,28 +5708,28 @@
 䵌	xiān
 䵎	tuān
 䵏	lǎo
-䵐	chǎn
+䵐	chǎn chàn
 䵑	nì
 䵒	nì
 䵓	lí
 䵔	dǒng
 䵕	jù
-䵖	qiàn qīn
-䵗	bó bí
-䵘	shài
+䵖	qiàn qīn jiàn xiàn
+䵗	bó bí fú
+䵘	shài shà
 䵙	zhā zhǎ
 䵚	tǎo
-䵛	qiàn
+䵛	qiàn jiàn xiàn
 䵜	nǒng
 䵝	yì yà
-䵞	jìng
+䵞	jìng qíng
 䵟	gǎn
 䵠	dí zhuó
 䵡	jiǎn
-䵢	mèi
-䵣	dá
+䵢	mèi wèi
+䵣	dá zhǎn
 䵤	jiǎn xiàn
-䵥	yù
+䵥	yù shè wán yìng
 䵦	xiè wū
 䵧	zài
 䵨	máng
@@ -5741,16 +5741,16 @@
 䵮	yàng
 䵯	tuǎn
 䵰	shāng
-䵱	xì xī
-䵲	qiāo
+䵱	xì xī hè
+䵲	qiāo diào
 䵳	wèi
 䵴	yìng zèng yùn
-䵵	chuā zhuó
+䵵	chuā zhuó zhá
 䵶	qú gōu
 䵷	wā
 䵹	zhī
 䵺	tǐng dǐng tiǎn
-䵻	huì gǔ
+䵻	huì gǔ hú
 䵼	shāng
 䵽	cà
 䵾	fú fǔ
@@ -5768,27 +5768,27 @@
 䶊	nǜ
 䶋	xī
 䶌	pào
-䶍	dì
-䶎	hē
+䶍	dì tì
+䶎	hē shà
 䶏	tì tǐ
-䶐	wài huì
+䶐	wài huì kuài
 䶑	tì
 䶒	qí
-䶓	jì
-䶔	chí
-䶕	bà bā
-䶖	jìn
-䶗	kè qiā qiǎ
+䶓	jì qì
+䶔	chí mín
+䶕	bà bā pá
+䶖	jìn qín
+䶗	kè qiā qiǎ qiè
 䶘	lì
 䶙	jù
 䶚	qǔ
-䶛	là
-䶜	gǔ
-䶝	qià
+䶛	là liè
+䶜	gǔ gù
+䶝	qià xiá
 䶞	qí
 䶟	xiàn
-䶠	jiǎn
-䶡	shí zé
+䶠	jiǎn xián
+䶡	shí zé zhì
 䶢	jiān xián
 䶣	ái gāi
 䶤	huá
@@ -5797,16 +5797,16 @@
 䶧	yǎo
 䶨	zhān
 䶩	jì
-䶪	chà
-䶫	yàn yán
+䶪	chà chá
+䶫	yàn yán kǎn
 䶬	jiān
-䶮	yǎn
+䶮	yǎn yán
 䶰	jiāo
 䶱	tóng
-䶲	nán
+䶲	nán nàn rán
 䶳	yuè
 䶴	chuī
-䶵	chí
+䶵	chí shǐ
 䶷	jiào
 䶸	yāo
 䶹	zuǒ
@@ -5816,7 +5816,7 @@
 七	qī qí
 丄	shàng
 丅	xià
-丆	hǎn
+丆	hǎn mo ye ne
 万	wàn mò
 丈	zhàng
 三	sān
@@ -5854,7 +5854,7 @@
 丩	jiū
 个	gè gě gàn
 丫	yā
-丬	qiáng
+丬	qiáng pán
 中	zhōng zhòng
 丮	jǐ
 丯	jiè
@@ -5878,13 +5878,13 @@
 乁	yí jí
 乂	yì ài
 乃	nǎi ǎi
-乄	wǔ
+乄	wǔ shī mē
 久	jiǔ
 乆	jiǔ
 乇	tuō zhé
 么	me yāo mó ma
 义	yì
-乊	yī
+乊	yī ho
 之	zhī zhū zhì
 乌	wū wù
 乍	zhà zuò
@@ -5897,10 +5897,10 @@
 乔	qiáo
 乕	hǔ
 乖	guāi
-乗	chéng
+乗	chéng shèng
 乘	chéng shèng
 乙	yǐ yì jué
-乚	yǐn
+乚	yǐn háo yǐ
 乛	yǐ
 乜	miē niè
 九	jiǔ jiū
@@ -5910,42 +5910,42 @@
 乡	xiāng
 乢	gài
 乣	jiǔ
-乤	xià
-乥	hù
+乤	xià ri
+乥	hù ho lo
 书	shū
 乧	dǒu
 乨	shǐ
 乩	jī
 乪	náng
-乫	jiā
-乬	jù
-乭	shí
-乮	mǎo
-乯	hū
+乫	jiā ri
+乬	jù ge ri
+乭	shí ri
+乮	mǎo mo ri
+乯	hū lo
 买	mǎi
 乱	luàn
-乲	zī
+乲	zī lo
 乳	rǔ
 乴	xué
 乵	yǎn
-乶	fǔ
-乷	shā
+乶	fǔ po ri
+乷	shā lo
 乸	nǎ
-乹	gān
-乺	suǒ
-乻	yú
-乼	zhù
-乽	zhě
+乹	gān qián
+乺	suǒ ri
+乻	yú ēr
+乼	zhù zu ri
+乽	zhě ri
 乾	qián gān
 乿	zhì luàn
 亀	guī
-亁	gān
+亁	gān qián
 亂	luàn
 亃	lǐn lìn
 亄	yì
 亅	jué
 了	le liǎo liào
-亇	gè
+亇	gè mā
 予	yǔ yú zhù
 争	zhēng
 亊	shì
@@ -6018,7 +6018,7 @@
 仍	réng
 从	cóng zòng
 仏	fó
-仐	sǎn
+仐	sǎn jīn
 仑	lún
 仒	bīng
 仓	cāng
@@ -6041,7 +6041,7 @@
 令	lìng líng lǐng lián
 以	yǐ sì
 仦	chào
-仧	cháng
+仧	cháng zhǎng
 仨	sā
 仩	cháng
 仪	yí
@@ -6072,7 +6072,7 @@
 伃	yú yǔ xù
 伄	diào
 伅	dùn
-伆	wù
+伆	wù wěn
 伇	yì
 伈	xǐn lǐn
 伉	kàng gāng kǎng
@@ -6099,7 +6099,7 @@
 伞	sǎn
 伟	wěi
 传	chuán zhuàn
-伡	chē
+伡	chē jū
 伢	yá
 伣	qiàn
 伤	shāng
@@ -6111,8 +6111,8 @@
 伪	wěi
 伫	zhù
 伬	chǐ
-伭	xián
-伮	nǔ
+伭	xián xuán
+伮	nǔ nú
 伯	bó bǎi mò bà
 估	gū gù
 伱	nǐ
@@ -6125,11 +6125,11 @@
 伸	shēn
 伹	qū zù
 伺	cì sì
-伻	bēng
+伻	bēng pēng
 似	shì sì
 伽	gā jiā qié
 伾	pī
-伿	yì
+伿	yì zhì
 佀	sì
 佁	yǐ ǎi sì chì
 佂	zhēng
@@ -6151,7 +6151,7 @@
 佒	yǎng yāng
 体	tǐ tī bèn cuì
 佔	zhàn chān diān
-何	hé hè
+何	hé hè hē
 佖	bì
 佗	tuó tuō tuò yí
 佘	shé
@@ -6168,7 +6168,7 @@
 佣	yōng yòng
 佤	wǎ
 佥	qiān
-佦	yòu
+佦	yòu shí
 佧	kǎ
 佨	bāo
 佩	pèi
@@ -6182,7 +6182,7 @@
 佱	fǎ
 佲	mǐng
 佳	jiā
-佴	èr nài
+佴	èr nài ěr
 併	bìng
 佶	jí
 佷	hěn héng
@@ -6204,7 +6204,7 @@
 侇	yí
 侈	chǐ
 侉	kuǎ huá è wú
-侊	guāng
+侊	guāng gōng
 例	lì liè
 侌	yīn
 侍	shì
@@ -6219,7 +6219,7 @@
 侖	lún lùn
 侗	dòng tōng tóng tǒng
 侘	chà
-侙	chī
+侙	chī chì
 侚	xùn xún
 供	gōng gòng
 侜	zhōu
@@ -6246,14 +6246,14 @@
 侱	chěng tǐng
 侲	zhèn zhēn chēn
 侳	zuò
-侴	chǒu
+侴	chǒu hào
 侵	qīn qǐn
 侶	lǚ
 侷	jú
 侸	shù dōu
 侹	tǐng
 侺	shèn
-侻	tuì tuō
+侻	tuì tuō tuó
 侼	bó
 侽	nán
 侾	xiāo
@@ -6267,7 +6267,7 @@
 俆	xú shū
 俇	guàng
 俈	kù
-俉	wǔ wú
+俉	wǔ wú wù
 俊	jùn shùn dūn
 俋	yì
 俌	fǔ
@@ -6288,7 +6288,7 @@
 俛	fǔ miǎn
 俜	pīng
 保	bǎo
-俞	yú shù
+俞	yú shù yù
 俟	qí sì
 俠	xiá
 信	xìn shēn
@@ -6332,7 +6332,7 @@
 倇	wǎn
 倈	lái lài liē
 倉	cāng chuàng
-倊	zòng
+倊	zòng zǒng
 個	gè gě
 倌	guān
 倍	bèi péi
@@ -6341,7 +6341,7 @@
 倐	shū
 們	mén mèn
 倒	dào dǎo
-倓	tán dàn tàn
+倓	tán dàn tàn tǎn
 倔	jué juè
 倕	chuí zhuì
 倖	xìng
@@ -6387,7 +6387,7 @@
 倾	qīng
 倿	nìng
 偀	yīng
-偁	chēng
+偁	chēng chèn
 偂	qián
 偃	yǎn
 偄	ruǎn rú
@@ -6396,7 +6396,7 @@
 假	jiǎ jià jie xià xiá gé
 偈	jì jié qì
 偉	wěi
-偊	yǔ
+偊	yǔ yú
 偋	bìng bǐng
 偌	ruò rè
 偍	tí
@@ -6421,7 +6421,7 @@
 偠	yǎo
 偡	zhàn
 偢	chǒu qiào zōu
-偣	yān
+偣	yān ān
 偤	yóu
 健	jiàn
 偦	xǔ xū
@@ -6469,7 +6469,7 @@
 傐	hào
 傑	jié
 傒	xī xì
-傓	shàn
+傓	shàn shān
 傔	qiàn jiān
 傕	jué què
 傖	cāng chéng chen
@@ -6504,7 +6504,7 @@
 傳	chuán zhuàn
 傴	yǔ
 債	zhài
-傶	zú qī
+傶	zú qī còu
 傷	shāng
 傸	chuǎng
 傹	jìng
@@ -6543,7 +6543,7 @@
 僚	liáo liǎo lǎo
 僛	qī
 僜	chēng dèng dēng téng
-僝	chán zhuàn
+僝	chán zhuàn zhàn
 僞	wěi
 僟	jī
 僠	bō
@@ -6557,7 +6557,7 @@
 僨	fèn
 僩	xiàn
 僪	jú yù
-僫	è
+僫	è wù wū
 僬	jiāo jiào jiǎo
 僭	jiàn zèn
 僮	tóng zhuàng chòng
@@ -6640,7 +6640,7 @@
 儻	tǎng tàng chǎng
 儼	yǎn
 儽	léi lěi luǒ
-儾	nàng
+儾	nàng nāng
 儿	ér er rén
 兀	wù wū
 允	yǔn yuán
@@ -6652,16 +6652,16 @@
 兇	xiōng
 先	xiān
 光	guāng guàng
-兊	duì
+兊	duì ruì yuè
 克	kè
-兌	duì
+兌	duì ruì yuè
 免	miǎn wèn wǎn
 兎	tù
-兏	cháng
+兏	cháng zhǎng
 児	ér
-兑	duì ruì duó
-兒	ér ní
-兓	jīn zàn
+兑	duì ruì duó yuè
+兒	ér ní er
+兓	jīn zàn qīn
 兔	tù tú chān
 兕	sì
 兖	yǎn
@@ -6669,14 +6669,14 @@
 兘	shǐ
 兙	shíkě
 党	dǎng
-兛	qiān
+兛	qiān qiānkè
 兜	dōu
-兝	fēn
-兞	máo
+兝	fēn gōngfēn
+兞	máo háokè
 兟	shēn
 兠	dōu
 兢	jīng
-兣	lǐ
+兣	lǐ gōnglǐ
 兤	huǎng
 入	rù
 兦	wáng
@@ -6699,7 +6699,7 @@
 具	jù
 典	diǎn tiǎn
 兹	zī cí
-兺	fēn
+兺	fēn būn
 养	yǎng
 兼	jiān
 兽	shòu
@@ -6725,7 +6725,7 @@
 冑	zhòu
 冒	mào mò
 冓	gòu gōu
-冔	xǔ
+冔	xǔ xú
 冕	miǎn
 冖	mì
 冗	rǒng
@@ -6738,9 +6738,9 @@
 冞	mí
 冟	shì
 冠	guān guàn
-冡	méng
+冡	méng měng
 冢	zhǒng
-冣	jù
+冣	jù zuì
 冤	yuān
 冥	míng mián miàn
 冦	kòu
@@ -6757,12 +6757,12 @@
 冱	hù
 冲	chōng chòng
 决	jué
-冴	hù
+冴	hù yà
 况	kuàng
 冶	yě
 冷	lěng líng lǐng
 冸	pàn
-冹	fú
+冹	fú fā
 冺	mǐn
 冻	dòng
 冼	xiǎn shěng
@@ -6777,7 +6777,7 @@
 凅	gù
 准	zhǔn
 凇	sōng
-凈	jìng
+凈	jìng chēng
 凉	liáng liàng
 凊	qìng
 凋	diāo
@@ -6808,10 +6808,10 @@
 凤	fèng
 凥	jū
 処	chǔ chù
-凧	zhēng
+凧	zhēng yi no bo li ko
 凨	fēng
-凩	mù
-凪	zhǐ
+凩	mù kō gā lā xī
+凪	zhǐ nā gī
 凫	fú
 凬	fēng
 凭	píng
@@ -6870,7 +6870,7 @@
 刢	líng
 刣	zhōng
 判	pàn
-別	bié
+別	bié biè
 刦	jié
 刧	jié
 刨	páo bào
@@ -6911,7 +6911,7 @@
 剋	kè kēi
 剌	lá là
 前	qián jiǎn
-剎	shā
+剎	shā chà
 剏	chuàng
 剐	guǎ
 剑	jiàn
@@ -6926,7 +6926,7 @@
 剚	zì
 剛	gāng
 剜	wān
-剝	bō
+剝	bō bāo
 剞	jī
 剟	duō chì
 剠	qíng lüè
@@ -6951,12 +6951,12 @@
 剳	dá zhá
 剴	kǎi āi
 創	chuàng chuāng qiāng
-剶	chuān
+剶	chuān chuán
 剷	chǎn
 剸	tuán zhuān zhuàn
 剹	lù jiū
 剺	lí
-剻	pěng
+剻	pěng pēng
 剼	shān
 剽	piāo piào piáo biǎo biāo
 剾	kōu
@@ -6997,7 +6997,7 @@
 务	wù
 劢	mài
 劣	liè
-劤	jìn
+劤	jìn jìng
 劥	kēng
 劦	xié liè
 劧	zhǐ
@@ -7008,8 +7008,8 @@
 劬	qú
 劭	shào
 劮	yì
-劯	zhū
-劰	mò
+劯	zhū zhǔ
+劰	mò miǎo
 励	lì
 劲	jìn jìng
 劳	láo
@@ -7028,7 +7028,7 @@
 勀	kè
 勁	jìn jìng
 勂	gào
-勃	bó
+勃	bó bèi
 勄	mǐn
 勅	chì
 勆	láng
@@ -7058,16 +7058,16 @@
 勞	láo lào liáo
 募	mù bó
 勠	lù
-勡	piào
+勡	piào piāo
 勢	shì
-勣	jī
+勣	jī jì
 勤	qín qí
 勥	jiàng qiǎng jiǎng
 勦	chāo jiǎo cháo
 勧	quàn
 勨	xiàng
 勩	yì
-勪	jué
+勪	jué qiāo
 勫	fān
 勬	juān
 勭	tóng dòng
@@ -7090,7 +7090,7 @@
 勾	gōu gòu
 勿	wù mò
 匀	yún jūn yùn
-匁	wén
+匁	wén mo ne me
 匂	xiōng
 匃	gài
 匄	gài
@@ -7149,7 +7149,7 @@
 匹	pǐ
 区	qū ōu
 医	yī yì
-匼	kē ē ǎn
+匼	kē ē ǎn qià
 匽	yǎn yàn
 匾	biǎn
 匿	nì tè
@@ -7180,7 +7180,7 @@
 単	dān
 卙	jí chì
 博	bó
-卛	shuài
+卛	shuài lǜ
 卜	bo bǔ pū
 卝	kuàng guàn
 卞	biàn pán
@@ -7219,13 +7219,13 @@
 卿	qīng
 厀	xī
 厁	sān
-厂	chǎng hǎn yán ān
-厃	wěi yán
+厂	chǎng hǎn yán ān hàn
+厃	wěi yán wēi
 厄	è ě
 厅	tīng
 历	lì
 厇	zhé zhái
-厈	hǎn àn
+厈	hǎn àn hàn
 厉	lì
 厊	yǎ
 压	yā yà
@@ -7234,7 +7234,7 @@
 厎	dǐ zhǐ
 厏	zhǎ zhǎi
 厐	páng
-厑	yá
+厑	yá si
 厒	qiè
 厓	yá ái
 厔	zhì shī
@@ -7273,21 +7273,21 @@
 厵	yuán
 厶	sī mǒu
 厷	gōng hóng
-厸	lín min
+厸	lín min miǎo
 厹	róu qiú
 厺	qù
 去	qù qū
-厼	ěr
+厼	ěr ke wu mu
 厽	lěi
 厾	dū dǔ
-县	xiàn
+县	xiàn xuán
 叀	zhuān huì
 叁	sān
-参	cān cēn shēn
+参	cān cēn shēn sān
 參	cān shēn sān cēn càn sǎn
-叄	cān
-叅	cān
-叆	ài
+叄	cān shēn cēn sān
+叅	cān shēn cēn sān
+叆	ài yǐ
 叇	dài
 又	yòu
 叉	chā chá chǎ chà
@@ -7296,7 +7296,7 @@
 双	shuāng
 反	fǎn fàn
 収	shōu
-叏	guài
+叏	guài guái
 叐	bá
 发	fā fà
 叒	ruò
@@ -7311,7 +7311,7 @@
 叛	pàn
 叜	sǒu
 叝	jí
-叞	wèi
+叞	wèi yù
 叟	sǒu sōu xiāo
 叠	dié
 叡	ruì
@@ -7343,7 +7343,7 @@
 叻	lè lì
 叼	diāo
 叽	jī jiào
-叾	liǎo
+叾	liǎo du ge
 叿	hōng hóng
 吀	miē
 吁	xū yū yù
@@ -7399,7 +7399,7 @@
 吳	wú yú
 吴	wú tūn
 吵	chǎo chāo miǎo chào
-吶	nà
+吶	nà nè
 吷	xuè chuò jué
 吸	xī
 吹	chuī chuì
@@ -7407,7 +7407,7 @@
 吻	wěn
 吼	hǒu
 吽	hōng ōu hǒu
-吾	wú yú yá
+吾	wú yú yá yù
 吿	gào
 呀	ya yā xiā
 呁	jùn
@@ -7426,16 +7426,16 @@
 呎	chǐ yīng
 呏	shēng
 呐	nà nè na nuò ne
-呑	tūn
-呒	wǔ ḿ
+呑	tūn tiān
+呒	wǔ ḿ fǔ
 呓	yì
 呔	dāi tǎi
 呕	ǒu ōu òu
 呖	lì
 呗	bei bài
 员	yuán yùn yún
-呙	guō
-呚	qì
+呙	guō wāi hé wǒ wā guǎ
+呚	qì huá
 呛	qiāng qiàng
 呜	wū
 呝	è
@@ -7472,9 +7472,9 @@
 呼	hū xiāo xū hè xià
 命	mìng
 呾	dá yà tǎ dàn
-呿	qù kā
+呿	qù kā qū
 咀	jǔ zuǐ
-咁	gàn hán xián
+咁	gàn hán xián gān
 咂	zā
 咃	tuō
 咄	duō
@@ -7483,7 +7483,7 @@
 咇	bié bì
 咈	fú
 咉	yāng yǎng
-咊	hé
+咊	hé hè
 咋	zǎ zé zhā zhà
 和	hé hè hú huó huò huo
 咍	hāi tāi
@@ -7526,14 +7526,14 @@
 咲	xiào
 咳	ké hāi hái gāi
 咴	huī hái
-咵	kuǎ
+咵	kuǎ kuā
 咶	huài shì guō guā huà
 咷	táo tiào
 咸	xián jiǎn jiān
 咹	è àn ń
 咺	xuǎn xuān
 咻	xiū xǔ xiāo xù
-咼	guō wāi hé wǒ wō guǎ
+咼	guō wāi hé wǒ wō guǎ wā
 咽	yàn yān yè yuān
 咾	lǎo
 咿	yī
@@ -7564,8 +7564,8 @@
 哘	xíng
 哙	kuài
 哚	duǒ
-哛	fēn
-哜	jì
+哛	fēn po pu ni
+哜	jì jiē zhāi
 哝	nóng
 哞	mōu
 哟	yō yo
@@ -7581,7 +7581,7 @@
 哩	lī li lì lǐ mái yīng
 哪	nǎ na né nuó nǎi nà niè něi
 哫	zú
-哬	hé
+哬	hé hè
 哭	kū
 哮	xiāo xiào xuē
 哯	xiàn
@@ -7599,20 +7599,20 @@
 哻	hān
 哼	hēng hng
 哽	gěng yǐng yìng ńg ń
-哾	shuō yuè
-哿	gě
+哾	shuō yuè chuò
+哿	gě jiā
 唀	yòu
 唁	yàn
 唂	gū
-唃	gǔ
+唃	gǔ gū
 唄	bei bài
-唅	hán
+唅	hán hàn
 唆	suō shuà
 唇	chún zhēn zhèn
 唈	yì
 唉	āi ài ǎi
 唊	jiá qiǎn
-唋	tū
+唋	tū tǔ tù
 唌	xián yán dàn
 唍	wǎn
 唎	lì
@@ -7629,10 +7629,10 @@
 唙	dí
 唚	qìn qīn
 唛	mà mài
-唜	mò
-唝	gòng hǒng
-唞	dǒu
-唟	qù
+唜	mò si
+唝	gòng hǒng gǒng
+唞	dǒu dóu
+唟	qù ge xi
 唠	láo lào
 唡	liǎng yīng
 唢	suǒ
@@ -7655,7 +7655,7 @@
 唳	lì
 唴	qiàng
 唵	ǎn ān
-唶	zé jiè
+唶	zé jiè jí
 唷	yō yù
 唸	niàn diàn
 唹	yū
@@ -7666,13 +7666,13 @@
 唾	tuò
 唿	hū
 啀	ái
-啁	zhāo zhōu dāo tiáo diào
-啂	nǒu
+啁	zhāo zhōu dāo tiáo diào tiào
+啂	nǒu gòu
 啃	kěn
 啄	zhuó zhòu
 啅	zhuó zhào
 商	shāng
-啇	dì shì zhāi
+啇	dì shì zhāi dí
 啈	hēng hèng è zá
 啉	lín lán lèn
 啊	a ā á ǎ à è
@@ -7681,7 +7681,7 @@
 啍	tūn zhūn xiāng tuī duǐ
 啎	wǔ
 問	wèn
-啐	cuì zú zá è chuài
+啐	cuì zú zá è chuài qi
 啑	shà zā jié dié tì
 啒	gǔ
 啓	qǐ
@@ -7689,8 +7689,8 @@
 啕	táo
 啖	dàn
 啗	dàn
-啘	yè wā
-啙	zǐ cī
+啘	yè wā yuē
+啙	zǐ cī cǐ
 啚	bǐ tú
 啛	cuì
 啜	chuài chuò zhuó
@@ -7703,12 +7703,12 @@
 啣	xián
 啤	pí
 啥	shá shà
-啦	la lā
+啦	la lā lá
 啧	zé
 啨	yīng qíng
 啩	guà
 啪	pā
-啫	zhě
+啫	zhě zé shì
 啬	sè
 啭	zhuàn
 啮	niè
@@ -7717,7 +7717,7 @@
 啱	yán
 啲	dī
 啳	quán jué
-啴	chǎn tān
+啴	chǎn tān tuō
 啵	bō bo
 啶	dìng
 啷	lāng
@@ -7745,7 +7745,7 @@
 喍	chái
 喎	wāi
 喏	nuò rě
-喐	yù
+喐	yù huò guó xù
 喑	yīn yǐn yìn
 喒	zá zǎn zán zà zan
 喓	yāo
@@ -7761,19 +7761,19 @@
 喝	hē hè yè kài
 喞	jī
 喟	kuì huài
-喠	zhǒng chǒng
+喠	zhǒng chǒng chuáng
 喡	wéi wèi
 喢	shà chè
 喣	xǔ
 喤	huáng
 喥	duó zhà
-喦	niè yì
+喦	niè yì yán
 喧	xuān xuǎn
 喨	liàng
 喩	yù
 喪	sàng sāng
 喫	chī kài
-喬	qiáo jiǎo
+喬	qiáo jiǎo jiāo
 喭	yàn yǎn
 單	dān dǎn chán shàn chǎn dàn zhàn tán
 喯	pèn bēn
@@ -7785,7 +7785,7 @@
 喵	miāo
 営	yíng
 喷	pēn pèn
-喸	bǔ
+喸	bǔ xi
 喹	kuí
 喺	xí
 喻	yù yú
@@ -7816,7 +7816,7 @@
 嗔	chēn tián
 嗕	rù
 嗖	sōu sù sòu
-嗗	wā gū
+嗗	wā gū gǔ
 嗘	jī
 嗙	pǎng bēng bàng
 嗚	wū wù
@@ -7838,8 +7838,8 @@
 嗪	qín
 嗫	niè
 嗬	hē
-嗭	zhí
-嗮	sài
+嗭	zhí zi
+嗮	sài sǎi
 嗯	ń ńg ňg ǹg ň ǹ
 嗰	gě
 嗱	ná
@@ -7862,7 +7862,7 @@
 嘂	jiào
 嘃	chōng
 嘄	jiāo jiào dǎo
-嘅	kǎi kài gé
+嘅	kǎi kài gé gě
 嘆	tàn
 嘇	shān càn shěn
 嘈	cáo
@@ -7889,7 +7889,7 @@
 嘝	hú
 嘞	lei lē
 嘟	dū
-嘠	gā
+嘠	gā gá gǎ
 嘡	tāng
 嘢	yě
 嘣	bēng
@@ -7923,7 +7923,7 @@
 嘿	hēi mò mù
 噀	xùn
 噁	ě wù wò
-噂	zǔn
+噂	zǔn zūn
 噃	fān bo
 噄	chī
 噅	huī
@@ -7931,7 +7931,7 @@
 噇	chuáng
 噈	cù zā hé
 噉	dàn
-噊	yù
+噊	yù jué
 噋	tūn kuò
 噌	cēng chēng
 噍	jiào jiāo jiū
@@ -7940,7 +7940,7 @@
 噐	qì
 噑	háo
 噒	lián
-噓	xū
+噓	xū shī
 噔	dēng
 噕	huī
 噖	yín
@@ -7952,7 +7952,7 @@
 噜	lū
 噝	sī
 噞	yǎn
-噟	yìng
+噟	yìng yīng
 噠	dā dá
 噡	zhān dān
 噢	ō yǔ yù ào
@@ -7976,10 +7976,10 @@
 噴	pēn pèn fèn
 噵	dào
 噶	gá gé
-噷	xīn hēn hm
+噷	xīn hēn hm hěn hèn
 噸	dūn
 噹	dāng
-噺	xīn
+噺	xīn xi
 噻	sāi
 噼	pī
 噽	pǐ
@@ -7993,7 +7993,7 @@
 嚅	rú
 嚆	hāo
 嚇	xià hè
-嚈	yè
+嚈	yè yàn
 嚉	duō
 嚊	pì xì xiù
 嚋	chóu zhōu
@@ -8018,30 +8018,30 @@
 嚞	zhé
 嚟	lí
 嚠	liú
-嚡	hái
+嚡	hái xié
 嚢	náng
 嚣	xiāo áo
-嚤	mó
+嚤	mó mō
 嚥	yàn
 嚦	lì
 嚧	lú
 嚨	lóng
-嚩	mó
+嚩	mó pó
 嚪	dàn
 嚫	chèn
 嚬	pín
 嚭	pǐ
 嚮	xiàng xiǎng
 嚯	huò xuè
-嚰	mó
-嚱	xì
+嚰	mó mè
+嚱	xì xī
 嚲	duǒ
 嚳	kù
 嚴	yán yǎn
 嚵	chán chān
 嚶	yīng
 嚷	rǎng rāng
-嚸	diǎn
+嚸	diǎn di mi
 嚹	lá la
 嚺	tà
 嚻	xiāo
@@ -8052,7 +8052,7 @@
 囀	zhuàn
 囁	niè zhé
 囂	xiāo áo
-囃	cà zhā zǎ
+囃	cà zhā zǎ zá
 囄	lí
 囅	chǎn
 囆	chài
@@ -8070,8 +8070,8 @@
 囒	lán
 囓	niè
 囔	nāng nang
-囕	lǎn
-囖	luō
+囕	lǎn mo
+囖	luō luó luo
 囗	wéi guó
 囘	huí
 囙	yīn
@@ -8099,7 +8099,7 @@
 囯	guó
 困	kùn
 囱	cōng chuāng
-囲	tōng
+囲	tōng wéi
 図	tú
 围	wéi
 囵	lún
@@ -8128,13 +8128,13 @@
 圌	chuán chuí
 圍	wéi
 圎	yuán
-圏	quān
+圏	quān juàn juān
 圐	kū
 圑	pǔ
 園	yuán
 圓	yuán
 圔	yà
-圕	tú
+圕	tú tuān
 圖	tú
 圗	tú
 團	tuán chuán
@@ -8192,7 +8192,7 @@
 坌	bèn
 坍	tān
 坎	kǎn kàn
-坏	huài pī péi
+坏	huài pī péi pēi
 坐	zuò
 坑	kēng kàng
 坒	bì
@@ -8216,7 +8216,7 @@
 坤	kūn
 坥	qū jù
 坦	tǎn
-坧	zhī
+坧	zhī zhǐ
 坨	tuó yí
 坩	gān
 坪	píng
@@ -8235,7 +8235,7 @@
 坷	kě kē jiōng
 坸	gòu
 坹	xuè
-坺	bá
+坺	bá fá
 坻	chí dǐ
 坼	chè
 坽	líng
@@ -8286,7 +8286,7 @@
 垪	bìng
 垫	diàn
 垬	hóng
-垭	yā
+垭	yā yà
 垮	kuǎ
 垯	da dá
 垰	kǎ
@@ -8306,7 +8306,7 @@
 垾	hàn àn
 垿	xù
 埀	chuí
-埁	qín
+埁	qín cén
 埂	gěng
 埃	āi zhì
 埄	běng fēng
@@ -8376,7 +8376,7 @@
 堄	nì
 堅	jiān
 堆	duī zuī
-堇	jǐn qín jìn
+堇	jǐn qín jìn jīn
 堈	gāng
 堉	yù
 堊	è yà
@@ -8384,9 +8384,9 @@
 堌	gù
 堍	tù
 堎	lèng
-堏	fáng
+堏	fáng fāng
 堐	yá
-堑	qiàn
+堑	qiàn zàn jiàn
 堒	kūn
 堓	àn
 堔	shēn
@@ -8395,7 +8395,7 @@
 堗	tū
 堘	chéng
 堙	yīn
-堚	hún
+堚	hún huán
 堛	bì
 堜	liàn
 堝	guō wō
@@ -8429,9 +8429,9 @@
 堹	zhòng
 堺	jiè
 堻	jīn
-堼	hèng
+堼	hèng fēng
 堽	gāng
-堾	chūn
+堾	chūn chuǎn
 堿	jiǎn kǎn xián
 塀	píng
 塁	lěi
@@ -8475,10 +8475,10 @@
 塧	ài
 塨	gōng
 塩	yán
-塪	kǎn
+塪	kǎn xiàn
 填	tián tiǎn chén zhèn
 塬	yuán
-塭	wēn
+塭	wēn wen
 塮	xiè
 塯	liù
 塰	hǎi
@@ -8489,8 +8489,8 @@
 塵	chén
 塶	lù
 塷	lǔ
-塸	ōu
-塹	qiàn jiàn
+塸	ōu qiū
+塹	qiàn jiàn zàn
 塺	méi
 塻	mò
 塼	zhuān tuán
@@ -8501,7 +8501,7 @@
 墁	màn
 墂	biāo
 境	jìng
-墄	cè
+墄	cè qī
 墅	shù yě
 墆	zhì dì
 墇	zhàng
@@ -8509,7 +8509,7 @@
 墉	yōng
 墊	diàn
 墋	chěn
-墌	zhí zhuó
+墌	zhí zhuó zhǐ
 墍	xì
 墎	guō
 墏	qiǎng
@@ -8531,7 +8531,7 @@
 墟	xū
 墠	shàn chǎn
 墡	shàn
-墢	bá fèi
+墢	bá fèi fá
 墣	pú
 墤	kuài tuí
 墥	dǒng tuǎn
@@ -8540,7 +8540,7 @@
 墨	mò mèi
 墩	dūn
 墪	dūn
-墫	zūn cūn
+墫	zūn cūn dūn
 墬	dì
 墭	shèng
 墮	duò huī huì
@@ -8590,18 +8590,18 @@
 壚	lú
 壛	yán
 壜	tán
-壝	wěi
+壝	wěi wéi
 壞	huài huì huái
 壟	lǒng
 壠	lǒng
-壡	ruì
+壡	ruì ruǐ
 壢	lì
 壣	lín
 壤	rǎng
 壥	chán
 壦	xūn
 壧	yán
-壨	léi
+壨	léi lěi
 壩	bà
 壪	wān
 士	shì
@@ -8624,14 +8624,14 @@
 壼	kǔn
 壽	shòu
 壾	mǎng
-壿	zūn
+壿	zūn cún
 夀	shòu
 夁	yī
 夂	zhǐ zhōng
 夃	gǔ yíng
 处	chù chǔ
-夅	jiàng
-夆	féng páng
+夅	jiàng xiáng
+夆	féng páng fēng
 备	bèi
 夈	zhāi
 変	biàn
@@ -8649,13 +8649,13 @@
 夕	xī yì
 外	wài
 夗	yuàn wǎn wān yuān
-夘	mǎo wān
+夘	mǎo wān wǎn
 夙	sù
 多	duō
 夛	duō
 夜	yè
 夝	qíng
-夞	wài
+夞	wài yi xi
 够	gòu
 夠	gòu
 夡	qì
@@ -8665,7 +8665,7 @@
 夥	huǒ
 夦	chěn
 大	dà dài tài
-夨	zè
+夨	zè cè
 天	tiān
 太	tài tā
 夫	fū fú
@@ -8682,7 +8682,7 @@
 夶	bǐ
 夷	yí
 夸	kuā kuà kuǎ
-夹	jiā gā jiá
+夹	jiā gā jiá xiá
 夺	duó
 夻	huà
 夼	kuǎng
@@ -8702,7 +8702,7 @@
 奊	xié liè xǐ pí
 奋	fèn kǎng
 奌	diǎn
-奍	quān
+奍	quān juàn
 奎	kuí kuǐ
 奏	zòu còu
 奐	huàn
@@ -8719,7 +8719,7 @@
 奛	huǎng
 奜	fěi fēi
 奝	diāo
-奞	xùn
+奞	xùn zhuì
 奟	bēng kēng
 奠	diàn tíng dìng zhèng zūn
 奡	ào xiào
@@ -8728,7 +8728,7 @@
 奤	hǎ pò tǎi
 奥	ào yù yōu
 奦	wù
-奧	ào
+奧	ào yù
 奨	jiǎng
 奩	lián
 奪	duó duì
@@ -8830,7 +8830,7 @@
 姊	zǐ
 始	shǐ
 姌	rǎn
-姍	shān xiān pān
+姍	shān xiān pān shàn
 姎	yāng
 姏	mán
 姐	jiě jù xù zū
@@ -8840,7 +8840,7 @@
 委	wěi wēi wèi
 姕	zī cǐ cī
 姖	jù
-姗	shān
+姗	shān shàn
 姘	pīn pín
 姙	rèn
 姚	yáo tiào táo yào
@@ -8853,7 +8853,7 @@
 姡	huá huó
 姢	juān
 姣	jiāo jiǎo xiáo
-姤	gòu
+姤	gòu dù
 姥	lǎo mǔ
 姦	jiān
 姧	jiān
@@ -8865,7 +8865,7 @@
 姭	xiàn
 姮	héng
 姯	guāng
-姰	jūn xūn xuàn xīn
+姰	jūn xūn xuàn xīn xún
 姱	kuā hù
 姲	yàn
 姳	mǐng
@@ -8895,7 +8895,7 @@
 娋	shào shāo
 娌	lǐ
 娍	chéng shèng
-娎	xiè
+娎	xiè xiē
 娏	máng
 娐	fū
 娑	suō suǒ suò
@@ -8921,7 +8921,7 @@
 娥	é
 娦	pín
 娧	tuì
-娨	xiàn
+娨	xiàn mǎn
 娩	miǎn wǎn wèn
 娪	wú wù yú
 娫	yán
@@ -8957,7 +8957,7 @@
 婉	wǎn
 婊	biǎo
 婋	xiāo
-婌	shú
+婌	shú shū
 婍	qǐ
 婎	huī
 婏	fàn fù
@@ -8977,7 +8977,7 @@
 婝	diàn
 婞	xìng
 婟	hù
-婠	wān guàn
+婠	wān guàn wà
 婡	lái lài
 婢	bì
 婣	yīn
@@ -9007,7 +9007,7 @@
 婻	nàn
 婼	chuò ruò
 婽	jiǎ
-婾	tōu
+婾	tōu yú
 婿	xù
 媀	yù yú
 媁	wéi wěi
@@ -9025,7 +9025,7 @@
 媍	fù
 媎	jiě
 媏	duān
-媐	yí xī
+媐	yí xī pèi
 媑	zhòng
 媒	méi mèi
 媓	huáng
@@ -9041,7 +9041,7 @@
 媝	qiū
 媞	shì tí zhī dài
 媟	xiè
-媠	tuǒ duò nuǒ
+媠	tuǒ duò nuǒ tuó
 媡	liàn
 媢	mào
 媣	rǎn
@@ -9051,7 +9051,7 @@
 媧	wā
 媨	cù
 媩	hú
-媪	ǎo yǔn wò
+媪	ǎo yǔn wò yùn
 媫	jié
 媬	bǎo
 媭	xū
@@ -9069,7 +9069,7 @@
 媹	liú
 媺	měi
 媻	pán
-媼	ǎo
+媼	ǎo yùn wò
 媽	mā
 媾	gòu
 媿	kuì chǒu
@@ -9090,12 +9090,12 @@
 嫎	páng bàng
 嫏	láng
 嫐	nǎo
-嫑	báo
+嫑	báo biáo
 嫒	ài
 嫓	pì
 嫔	pín
 嫕	yì
-嫖	piáo piào biāo
+嫖	piáo piào biāo piāo
 嫗	yù yǔ kōu
 嫘	léi
 嫙	xuán
@@ -9123,7 +9123,7 @@
 嫯	ào
 嫰	nèn
 嫱	qiáng
-嫲	mā
+嫲	mā má
 嫳	piè
 嫴	gū
 嫵	wǔ
@@ -9173,7 +9173,7 @@
 嬡	ài
 嬢	niáng
 嬣	níng
-嬤	mā
+嬤	mā mó
 嬥	tiǎo diào
 嬦	chóu
 嬧	jìn
@@ -9191,7 +9191,7 @@
 嬳	yuè
 嬴	yíng
 嬵	mián
-嬶	bí
+嬶	bí kā ā
 嬷	mā mó
 嬸	shěn
 嬹	xìng xīng
@@ -9209,7 +9209,7 @@
 孅	qiān xiān
 孆	yīng
 孇	shuāng
-孈	huì xié
+孈	huì xié huī
 孉	quán huān
 孊	mǐ
 孋	lí lì
@@ -9226,7 +9226,7 @@
 孖	mā zī
 字	zì
 存	cún
-孙	sūn
+孙	sūn xùn
 孚	fú
 孛	bèi bó
 孜	zī
@@ -9320,10 +9320,10 @@
 宴	yàn
 宵	xiāo
 家	jiā jia jià jie gū
-宷	shěn
+宷	shěn cài
 宸	chén
 容	róng yǒng
-宺	huǎng
+宺	huǎng huāng
 宻	mì
 宼	kòu
 宽	kuān
@@ -9342,7 +9342,7 @@
 寊	zhēn
 寋	jiàn
 富	fù
-寍	níng
+寍	níng nìng
 寎	bìng bǐng
 寏	huán
 寐	mèi
@@ -9350,14 +9350,14 @@
 寒	hán
 寓	yù
 寔	shí
-寕	níng
-寖	jìn
-寗	níng
+寕	níng nìng
+寖	jìn qǐn
+寗	níng nìng
 寘	zhì tián
 寙	yǔ
 寚	bǎo
 寛	kuān
-寜	níng
+寜	níng nìng
 寝	qǐn
 寞	mò
 察	chá cuì
@@ -9426,14 +9426,14 @@
 尞	liào liáo
 尟	xiǎn
 尠	xiǎn
-尡	kūn
+尡	kūn hùn
 尢	yóu wāng
 尣	wāng
 尤	yóu
 尥	liào niǎo
 尦	liào
 尧	yáo
-尨	máng méng páng
+尨	máng méng páng lóng
 尩	wāng
 尪	wāng
 尫	wāng
@@ -9476,15 +9476,15 @@
 屐	jī
 屑	xiè
 屒	zhěn
-屓	xiè
+屓	xiè xì
 屔	ní
 展	zhǎn
 屖	xī
-屗	wěi
+屗	wěi uu
 屘	mǎn
 屙	ē
 屚	lòu
-屛	píng
+屛	píng pǐng bǐng
 屜	tì
 屝	fèi
 属	shǔ zhǔ
@@ -9500,17 +9500,17 @@
 屨	jù
 屩	juē
 屪	liáo
-屫	jué
+屫	jué juē
 屬	shǔ zhǔ
 屭	xì
 屮	chè cǎo
 屯	tún zhūn
-屰	nì pò jí
+屰	nì pò jí jǐ
 山	shān
 屲	wā
 屳	xiān
 屴	lì
-屵	è yǎn
+屵	è yǎn àn
 屶	huì
 屷	huì
 屸	lóng hóng
@@ -9557,7 +9557,7 @@
 岡	gāng
 岢	kě
 岣	gǒu
-岤	xué
+岤	xué xuè
 岥	pō
 岦	lì
 岧	tiáo
@@ -9568,7 +9568,7 @@
 岬	jiǎ jiá
 岭	lǐng líng
 岮	tuó
-岯	pí
+岯	pí pī
 岰	ào
 岱	dài
 岲	kuàng
@@ -9579,11 +9579,11 @@
 岷	mín
 岸	àn
 岹	tiáo
-岺	líng
-岻	chí
+岺	líng lǐng
+岻	chí dī
 岼	píng
 岽	dōng
-岾	hàn
+岾	hàn zhān
 岿	kuī
 峀	xiù
 峁	mǎo
@@ -9594,7 +9594,7 @@
 峆	hé
 峇	bā kè
 峈	luò
-峉	è
+峉	è é
 峊	fù niè
 峋	xún
 峌	dié
@@ -9602,7 +9602,7 @@
 峎	ěn
 峏	ér
 峐	gāi
-峑	quān
+峑	quān quán
 峒	dòng tóng
 峓	yí
 峔	mǔ
@@ -9613,7 +9613,7 @@
 峙	zhì shì
 峚	mì
 峛	lǐ liè
-峜	jì
+峜	jì fǎ
 峝	tóng
 峞	wéi wěi
 峟	yòu
@@ -9631,12 +9631,12 @@
 峫	xié yé
 峬	bū
 峭	qiào
-峮	qūn
+峮	qūn qún
 峯	fēng
 峰	fēng
 峱	náo
 峲	lǐ
-峳	yóu
+峳	yóu yōu
 峴	xiàn
 峵	róng
 島	dǎo
@@ -9694,7 +9694,7 @@
 崪	zú
 崫	kū jué
 崬	dōng
-崭	zhǎn
+崭	zhǎn chán
 崮	gù
 崯	yín
 崰	zī
@@ -9708,7 +9708,7 @@
 崸	yáng
 崹	tí
 崺	yǐ
-崻	zhì
+崻	zhì shì
 崼	shì dié
 崽	zǎi
 崾	yǎo yào
@@ -9733,7 +9733,7 @@
 嵑	kě jié
 嵒	yán niè
 嵓	yán
-嵔	wěi
+嵔	wěi wēi
 嵕	zōng
 嵖	chá
 嵗	suì
@@ -9744,7 +9744,7 @@
 嵜	qí
 嵝	lǒu
 嵞	tú
-嵟	duī
+嵟	duī cuī
 嵠	xī
 嵡	wěng
 嵢	cāng
@@ -9761,7 +9761,7 @@
 嵭	bēng
 嵮	diān
 嵯	cuó cī
-嵰	qiǎn
+嵰	qiǎn qīn
 嵱	yǒng yóng
 嵲	niè
 嵳	cuó
@@ -9769,24 +9769,24 @@
 嵵	shí
 嵶	ruò
 嵷	sǒng
-嵸	zōng
+嵸	zōng zǒng
 嵹	jiàng
 嵺	liáo jiāo
 嵻	kāng
-嵼	chǎn
+嵼	chǎn yǎn
 嵽	dié dì
 嵾	cēn cān
 嵿	dǐng
 嶀	tū
 嶁	lǒu
 嶂	zhàng
-嶃	zhǎn
+嶃	zhǎn chán
 嶄	zhǎn chán
 嶅	áo ào
 嶆	cáo
 嶇	qū
 嶈	qiāng
-嶉	cuī zuǐ
+嶉	cuī zuǐ wěi
 嶊	zuǐ
 嶋	dǎo
 嶌	dǎo
@@ -9807,7 +9807,7 @@
 嶛	liáo
 嶜	jīn qín
 嶝	dèng
-嶞	duò
+嶞	duò tuò
 嶟	zūn
 嶠	jiào qiáo
 嶡	guì jué
@@ -9826,11 +9826,11 @@
 嶮	xiǎn yǎn
 嶯	jí
 嶰	xiè jiè
-嶱	kě
-嶲	xī
+嶱	kě jié
+嶲	xī guī juàn
 嶳	dì
 嶴	ào
-嶵	zuǐ
+嶵	zuǐ zuì
 嶶	wēi
 嶷	yí nì
 嶸	róng
@@ -9883,10 +9883,10 @@
 巧	qiǎo
 巨	jù qú
 巩	gǒng
-巪	jù
+巪	jù ge xi
 巫	wū
-巬	gū
-巭	gū
+巬	gū pu
+巭	gū bu
 差	chà chā chāi cī chài cuō jiē
 巯	qiú
 巰	qiú
@@ -9900,8 +9900,8 @@
 巸	yí
 巹	jǐn
 巺	xùn
-巻	juàn
-巼	bā
+巻	juàn juǎn
+巼	bā xi
 巽	xùn zhuàn
 巾	jīn
 巿	fú pó
@@ -9946,7 +9946,7 @@
 带	dài
 帧	zhēn zhèng
 帨	shuì
-帩	qiào
+帩	qiào qiāo
 帪	zhēn
 師	shī
 帬	qún
@@ -9967,10 +9967,10 @@
 帻	zé
 帼	guó
 帽	mào
-帾	dǔ
+帾	dǔ zhǔ
 帿	hóu
-幀	zhèng
-幁	xū
+幀	zhèng zhēn
+幁	xū zhèng
 幂	mì
 幃	wéi
 幄	wò
@@ -10038,7 +10038,7 @@
 庂	zè
 広	guǎng
 庄	zhuāng péng
-庅	mó
+庅	mó me
 庆	qìng
 庇	bì pí pǐ
 庈	qín
@@ -10077,15 +10077,15 @@
 庩	tú
 庪	guǐ
 庫	kù
-庬	máng méng
+庬	máng méng páng
 庭	tíng
 庮	yǒu yóu
 庯	bū
-庰	bìng bǐng
+庰	bìng bǐng píng
 庱	chěng
 庲	lái
-庳	bì pí
-庴	jí jī
+庳	bì pí bēi
+庴	jí jī cuò
 庵	ān yǎn è
 庶	shù zhù zhē
 康	kāng kàng
@@ -10142,7 +10142,7 @@
 廪	lǐn
 廫	liáo
 廬	lú lǘ
-廭	jì
+廭	jì ji
 廮	yǐng
 廯	xiān
 廰	tīng
@@ -10198,14 +10198,14 @@
 弢	tāo
 弣	fǔ
 弤	dǐ
-弥	mí
+弥	mí mǐ
 弦	xián
 弧	hú
 弨	chāo
 弩	nǔ
 弪	jìng
 弫	zhěn
-弬	yí
+弬	yí yi
 弭	mǐ
 弮	quān juàn
 弯	wān
@@ -10223,7 +10223,7 @@
 弻	bì
 弼	bì
 弽	shè
-弾	dàn
+弾	dàn tán
 弿	jiǎn
 彀	gòu kōu
 彁	gē
@@ -10241,7 +10241,7 @@
 彍	guō
 彎	wān
 彏	jué
-彐	jì
+彐	jì xuě
 彑	jì
 归	guī
 当	dāng dàng
@@ -10256,8 +10256,8 @@
 彜	yí
 彝	yí
 彞	yí
-彟	yuē
-彠	yuē
+彟	yuē huò
+彠	yuē huò
 彡	shān xiǎn
 形	xíng
 彣	wén
@@ -10283,12 +10283,12 @@
 彷	páng fǎng fáng
 彸	zhōng
 役	yì
-彺	wáng
+彺	wáng wǎng
 彻	chè
 彼	bǐ
 彽	dī
 彾	líng lǐng
-彿	fú
+彿	fú fù
 往	wǎng wàng
 征	zhēng
 徂	cú
@@ -10302,7 +10302,7 @@
 徊	huái huí
 律	lǜ
 後	hòu
-徍	wǎng wā
+徍	wǎng wā wàng jiā
 徎	chěng zhèng
 徏	zhì
 徐	xú
@@ -10341,13 +10341,13 @@
 徱	piào
 徲	tí chí
 徳	dé
-徴	zhēng
+徴	zhēng zhǐ
 徵	zhēng zhǐ chéng
 徶	bié
 德	dé
 徸	chōng zhōng zhǒng
 徹	chè
-徺	jiǎo
+徺	jiǎo yáo
 徻	huì
 徼	jiǎo jiào jiāo yāo
 徽	huī
@@ -10381,10 +10381,10 @@
 忙	máng
 忚	xī liě
 忛	fān
-応	yīng
+応	yīng yìng
 忝	tiǎn
-忞	mín wěn
-忟	wěn
+忞	mín wěn mǐn
+忟	wěn mǐn mín
 忠	zhōng
 忡	chōng
 忢	wù
@@ -10415,7 +10415,7 @@
 忻	xīn
 忼	kāng hāng hàng
 忽	hū
-忾	kài qì
+忾	kài qì xì
 忿	fèn
 怀	huái fù
 态	tài
@@ -10473,13 +10473,13 @@
 怵	chù xù
 怶	bì pī
 怷	shù
-怸	xī
+怸	xī shù
 怹	tān
 怺	yǒng
 总	zǒng
 怼	duì
 怽	mì
-怾	zhǐ
+怾	zhǐ gi
 怿	yì
 恀	shì
 恁	nèn rèn nín
@@ -10516,7 +10516,7 @@
 恠	guài
 恡	lìn
 恢	huī
-恣	zì
+恣	zì zī
 恤	xù
 恥	chǐ
 恦	shàng
@@ -10527,7 +10527,7 @@
 恫	dòng tōng
 恬	tián
 恭	gōng
-恮	quān zhuān
+恮	quān zhuān quán
 息	xī
 恰	qià
 恱	yuè
@@ -10582,7 +10582,7 @@
 悢	liàng lǎng
 患	huàn
 悤	cōng
-悥	yì
+悥	yì niàn
 悦	yuè
 悧	lì
 您	nín
@@ -10609,7 +10609,7 @@
 悽	qī qì
 悾	kōng kǒng
 悿	tiǎn
-惀	lún lùn
+惀	lún lùn lǔn
 惁	xī
 惂	kǎn
 惃	gǔn
@@ -10627,12 +10627,12 @@
 惏	lán lín
 惐	yù xù
 惑	huò
-惒	hé
+惒	hé hè
 惓	quán juàn
 惔	tán dàn
 惕	tì
 惖	tì
-惗	niè
+惗	niè niàn
 惘	wǎng
 惙	chuò chuì
 惚	hū
@@ -10655,7 +10655,7 @@
 惫	bèi
 惬	qiè
 惭	cán
-惮	dàn
+惮	dàn dá
 惯	guàn
 惰	duò tuó
 惱	nǎo
@@ -10706,7 +10706,7 @@
 愞	nuò
 感	gǎn hàn
 愠	yùn yǔn wěn
-愡	zǒng
+愡	zǒng còng sōng
 愢	sāi sī sǐ
 愣	lèng
 愤	fèn
@@ -10717,7 +10717,7 @@
 愩	gōng gòng hǒng
 愪	yún
 愫	sù
-愬	sù sè
+愬	sù sè shuò
 愭	qí
 愮	yáo yào
 愯	sǒng
@@ -10753,7 +10753,7 @@
 慍	yùn
 慎	shèn zhèn
 慏	mǐng
-慐	gōng
+慐	gōng gòng hǒng
 慑	shè
 慒	cóng cáo
 慓	piāo piào
@@ -10765,7 +10765,7 @@
 慙	cán
 慚	cán
 慛	cuī
-慜	mǐn
+慜	mǐn mín
 慝	tè nì
 慞	zhāng
 慟	tòng
@@ -10778,7 +10778,7 @@
 慦	jiù
 慧	huì
 慨	kǎi
-慩	lián
+慩	lián liǎn
 慪	òu ōu
 慫	sǒng
 慬	qín jìn jǐn
@@ -10805,7 +10805,7 @@
 憁	còng sōng
 憂	yōu
 憃	chōng
-憄	zhì
+憄	zhì zhī
 憅	tòng
 憆	chēng
 憇	qì
@@ -10864,7 +10864,7 @@
 憼	jǐng jìng
 憽	sōng
 憾	hàn dàn
-憿	jiǎo jī
+憿	jiǎo jī jǐ
 懀	wèi
 懁	xuān huān
 懂	dǒng
@@ -10887,14 +10887,14 @@
 懓	ài
 懔	lǐn lǎn
 懕	yān yàn yè
-懖	kuò
+懖	kuò guō
 懗	xià
 懘	chì
-懙	yǔ
+懙	yǔ yú
 懚	yìn
 懛	dāi
 懜	měng mèng méng
-懝	ài nì nǐ
+懝	ài nì nǐ yì
 懞	méng měng
 懟	duì
 懠	qí jì jī
@@ -10934,7 +10934,7 @@
 戂	mí mó
 戃	tǎng
 戄	jué
-戅	gàng
+戅	gàng zhuàng
 戆	gàng zhuàng
 戇	zhuàng gàng
 戈	gē
@@ -10978,7 +10978,7 @@
 戮	lù
 戯	hū xì
 戰	zhàn
-戱	xì
+戱	xì hū
 戲	xì hū xī huī suō yī
 戳	chuō
 戴	dài
@@ -11014,8 +11014,8 @@
 扒	bā pá bài bié
 打	dǎ dá
 扔	rēng rèng
-払	fǎn
-扖	rù
+払	fǎn fú
+扖	rù me ru
 扗	zài
 托	tuō
 扙	zhàng
@@ -11027,13 +11027,13 @@
 扟	shēn
 扠	chā chāi zhǎ
 扡	tuō yǐ chǐ
-扢	gǔ qì jié gē
+扢	gǔ qì jié gē xì
 扣	kòu
 扤	wù
 扥	dèn
 扦	qiān
 执	zhí
-扨	rèn
+扨	rèn te
 扩	kuò
 扪	mén
 扫	sǎo sào
@@ -11048,7 +11048,7 @@
 扴	jiá
 扵	yú
 扶	fú pú
-扷	ào
+扷	ào bā
 扸	xī zhé
 批	pī pí
 扺	zhǐ qí
@@ -11059,7 +11059,7 @@
 承	chéng zhěng zhèng
 技	jì qí
 抁	yǎn
-抂	kuáng wǎng
+抂	kuáng wǎng zài
 抃	biàn
 抄	chāo suō chào chǎo
 抅	jū
@@ -11082,16 +11082,16 @@
 抖	dǒu
 抗	kàng gāng
 折	zhé shé zhē tí
-抙	póu
+抙	póu pōu fū
 抚	fǔ
 抛	pāo
 抜	bá
 抝	ǎo ào niù
-択	zé
+択	zé ze
 抟	tuán
 抠	kōu
 抡	lūn lún
-抢	qiǎng qiāng
+抢	qiǎng qiāng chēng
 抣	yún
 护	hù
 报	bào
@@ -11121,7 +11121,7 @@
 抽	chōu
 抾	qū
 抿	mǐn
-拀	chù
+拀	chù zhù
 拁	jiā yá
 拂	fú bì pì fèi
 拃	zhǎ zhǎn zhà zhá
@@ -11133,7 +11133,7 @@
 拉	lā lá lǎ là la
 拊	fǔ fū bǔ
 拋	pāo
-拌	bàn pān
+拌	bàn pān pàn
 拍	pāi bó
 拎	līn līng
 拏	ná
@@ -11157,7 +11157,7 @@
 拡	kuò
 拢	lǒng
 拣	jiǎn
-拤	qiá
+拤	qiá qiǎ
 拥	yōng
 拦	lán
 拧	níng nǐng nìng
@@ -11191,7 +11191,7 @@
 挃	zhì dié
 挄	kuò guāng
 挅	duǒ duò
-挆	duǒ
+挆	duǒ duò
 指	zhǐ zhī zhí
 挈	qiè qì jiá qià shì
 按	àn
@@ -11209,11 +11209,11 @@
 挕	dié shè
 挖	wā
 挗	jué
-挘	liě
+挘	liě lie ri
 挙	jǔ
 挚	zhì
 挛	luán
-挜	yà
+挜	yà yǎ
 挝	wō zhuā
 挞	tà
 挟	xié jiā
@@ -11226,7 +11226,7 @@
 挦	xián
 挧	yǔ
 挨	āi ái
-挩	tuō
+挩	tuō shuì
 挪	nuó
 挫	cuò zuò
 挬	bó
@@ -11236,11 +11236,11 @@
 挰	chéng
 挱	sā shā suō
 挲	sā suō shā
-挳	kēng
+挳	kēng qiān
 挴	měi
 挵	nòng
-挶	jū
-挷	péng
+挶	jū jú
+挷	péng bàng
 挸	jiǎn
 挹	yì
 挺	tǐng tíng
@@ -11249,7 +11249,7 @@
 挽	wǎn
 挾	xié jiā
 挿	chā
-捀	féng
+捀	féng péng
 捁	jiǎo kù
 捂	wǔ wú
 捃	jùn
@@ -11318,7 +11318,7 @@
 掂	diān
 掃	sǎo sào
 掄	lūn lún
-掅	qìng
+掅	qìng qiàn
 掆	gāng gàng
 掇	duō duó zhuō
 授	shòu
@@ -11338,7 +11338,7 @@
 掖	yē yè
 掗	yà yǎ
 掘	jué kū
-掙	zhēng
+掙	zhēng zhèng
 掚	liǎng
 掛	guà
 掜	yì nǐ nái niè
@@ -11371,7 +11371,7 @@
 掷	zhì zhī
 掸	dǎn shàn
 掹	mēng
-掺	càn chān shǎn
+掺	càn chān shǎn xiān
 掻	sāo
 掼	guàn
 掽	pèng
@@ -11389,7 +11389,7 @@
 揉	róu
 揊	pì chè
 揋	wēi
-揌	sāi cāi
+揌	sāi cāi zǒng
 揍	zòu còu
 揎	xuān
 描	miáo mào
@@ -11402,7 +11402,7 @@
 揖	yī jí
 揗	xún
 揘	yóng huáng
-揙	biān biàn
+揙	biān biàn biǎn
 揚	yáng
 換	huàn
 揜	yǎn
@@ -11417,7 +11417,7 @@
 揥	tì dì
 揦	lá là
 揧	là
-揨	chén
+揨	chén chéng
 揩	kāi jiá
 揪	jiū
 揫	jiū
@@ -11482,7 +11482,7 @@
 搦	nuò
 搧	shān
 搨	tà dá
-搩	zhǎ jié
+搩	zhǎ jié zhé
 搪	táng
 搫	pán bān pó
 搬	bān sù
@@ -11500,7 +11500,7 @@
 搸	zhēn
 搹	è
 携	xié
-搻	nuò
+搻	nuò ná
 搼	quán
 搽	chá
 搾	zhà
@@ -11508,8 +11508,8 @@
 摀	wǔ
 摁	èn
 摂	shè
-摃	káng
-摄	shè
+摃	káng gāng
+摄	shè niè
 摅	shū
 摆	bǎi
 摇	yáo
@@ -11527,7 +11527,7 @@
 摓	féng pěng
 摔	shuāi
 摕	dì tú zhí
-摖	qì chá
+摖	qì chá jì
 摗	sōu sǒng
 摘	zhāi
 摙	liǎn liàn
@@ -11541,7 +11541,7 @@
 摡	gài xì
 摢	hù chū
 摣	zhā zhuā
-摤	chuǎng
+摤	chuǎng qiāng
 摥	tàng
 摦	huà
 摧	cuī zuì cuò
@@ -11551,20 +11551,20 @@
 摫	guī
 摬	yǐng
 摭	zhí
-摮	áo qiāo
+摮	áo qiāo qiáo
 摯	zhì
 摰	niè chè
 摱	màn mán
 摲	chàn cán
 摳	kōu ōu
 摴	chū chī
-摵	shè sù mí
+摵	shè sù mí sè
 摶	tuán zhuàn zhuān
 摷	jiǎo chāo
 摸	mō mó
 摹	mó mō
 摺	zhé lā xié
-摻	càn shǎn shān chān sēn
+摻	càn shǎn shān chān sēn xiān
 摼	kēng qiān
 摽	biāo biào piāo pāo
 摾	jiàng
@@ -11583,7 +11583,7 @@
 撋	ruán ruí rún ruó suī
 撌	guì
 撍	zǎn zān zēn qián
-撎	yì
+撎	yì yī
 撏	xián xún
 撐	chēng
 撑	chēng
@@ -11592,7 +11592,7 @@
 撔	hòng
 撕	sī xī
 撖	hàn qiǎn
-撗	guàng
+撗	guàng héng
 撘	dā
 撙	zǔn
 撚	niǎn
@@ -11641,7 +11641,7 @@
 擅	shàn
 擆	zhuó
 擇	zé zhái yì
-擈	pū
+擈	pū pǔ
 擉	chuò
 擊	jī jì xí
 擋	dǎng dàng
@@ -11659,7 +11659,7 @@
 擗	pǐ bò
 擘	bāi bò
 擙	ào
-據	jù
+據	jù jū
 擛	yè
 擜	è
 擝	mēng
@@ -11673,7 +11673,7 @@
 擥	lǎn
 擦	cā
 擧	jǔ
-擨	yé
+擨	yé yē
 擩	rǔ nǔ rù nòu ruán
 擪	yè
 擫	yè
@@ -11694,12 +11694,12 @@
 擺	bǎi
 擻	sǒu sòu
 擼	lǔ lū
-擽	lüè lì yuè
+擽	lüè lì yuè luò
 擾	rǎo
 擿	tī zhì zhāi
 攀	pān
 攁	yǎng
-攂	lèi
+攂	lèi léi
 攃	cā sǎ
 攄	shū lù
 攅	zǎn
@@ -11707,9 +11707,9 @@
 攇	xiǎn
 攈	jùn pèi
 攉	huō huò què
-攊	lì
+攊	lì luò
 攋	là lài
-攌	huǎn
+攌	huǎn huàn
 攍	yíng
 攎	lú luó
 攏	lǒng
@@ -11729,7 +11729,7 @@
 攝	shè zhé niè shà
 攞	luó luǒ
 攟	jùn
-攠	mí mó
+攠	mí mó mǐ
 攡	chī
 攢	zǎn cuán zuān zàn
 攣	luán liàn
@@ -11747,7 +11747,7 @@
 支	zhī zhì qí
 攰	guì
 攱	guǐ guì
-攲	qī jī
+攲	qī jī yǐ
 攳	xún
 攴	pū
 攵	pū
@@ -11772,22 +11772,22 @@
 效	xiào
 敉	mǐ
 敊	chù shōu
-敋	gé
+敋	gé guó è
 敌	dí huá
 敍	xù
-敎	jiào
+敎	jiào jiāo
 敏	mǐn
 敐	chén
 救	jiù jiū
 敒	shēn
-敓	duó
+敓	duó duì
 敔	yǔ yù
 敕	chì sōu
 敖	áo ào
 敗	bài
 敘	xù
 教	jiào jiāo
-敚	duó
+敚	duó duì
 敛	liǎn
 敜	niè
 敝	bì
@@ -11800,10 +11800,10 @@
 敤	kě
 敥	yàn jiǎo
 敦	dūn duī tuán diāo dùn dào zhǔn tūn duì tún
-敧	jī qǐ
+敧	jī qǐ qī yǐ
 敨	tǒu
 敩	xiào xué
-敪	duō
+敪	duō què
 敫	jiǎo qiāo jiào
 敬	jìng
 敭	yáng
@@ -11812,15 +11812,15 @@
 数	shù shǔ shuò
 敱	ái zhú
 敲	qiāo
-敳	ái
+敳	ái zhú
 整	zhěng
 敵	dí
-敶	zhèn
+敶	zhèn chén
 敷	fū
 數	shù shǔ shuò
 敹	liáo
 敺	qū ōu
-敻	xiòng
+敻	xiòng xuàn
 敼	yǐ
 敽	jiǎo
 敾	shàn
@@ -11838,16 +11838,16 @@
 斊	qí
 斋	zhāi
 斌	bīn
-斍	jué
+斍	jué jiào
 斎	zhāi
 斏	láng
-斐	fěi
+斐	fěi fēi
 斑	bān
 斒	bān
 斓	lán
-斔	yǔ
+斔	yǔ zhōng
 斕	lán
-斖	wěi
+斖	wěi mén
 斗	dòu dǒu zhǔ
 斘	shēng
 料	liào liáo
@@ -11910,7 +11910,7 @@
 旒	liú
 旓	shāo
 旔	jiàn
-旕	yú
+旕	yú si
 旖	yǐ
 旗	qí
 旘	zhì
@@ -11940,8 +11940,8 @@
 旰	gàn hàn
 旱	hàn
 旲	tái yīng
-旳	dì
-旴	xū
+旳	dì dí de
+旴	xū xù
 旵	chǎn
 时	shí
 旷	kuàng
@@ -12024,7 +12024,7 @@
 晄	huǎng
 晅	xuǎn xuān
 晆	kuí
-晇	xū kuā
+晇	xū kuā xù
 晈	jiǎo
 晉	jìn
 晊	zhì
@@ -12080,7 +12080,7 @@
 晼	wǎn
 晽	lín
 晾	liàng
-晿	chāng
+晿	chāng chēng
 暀	wǎng wàng
 暁	xiǎo
 暂	zàn
@@ -12102,7 +12102,7 @@
 暒	qíng
 暓	mào
 暔	nán
-暕	jiǎn lán
+暕	jiǎn lán jián
 暖	nuǎn xuān
 暗	àn
 暘	yáng
@@ -12128,7 +12128,7 @@
 暬	xiè
 暭	hào
 暮	mù
-暯	mò
+暯	mò mù
 暰	cōng
 暱	nì
 暲	zhāng
@@ -12179,7 +12179,7 @@
 曟	chén
 曠	kuàng
 曡	dié
-曢	liǎo
+曢	liǎo uu
 曣	yàn
 曤	huò
 曥	lú
@@ -12199,14 +12199,14 @@
 曳	yè
 更	gèng gēng
 曵	yè
-曶	hū
+曶	hū hù
 曷	hé è hè
 書	shū
 曹	cáo
 曺	cáo
 曻	shēng
 曼	màn
-曽	cēng
+曽	cēng zēng céng
 曾	céng zēng
 替	tì
 最	zuì cuō
@@ -12214,9 +12214,9 @@
 朂	xù
 會	huì kuài kuò
 朄	yǐn
-朅	qiè
+朅	qiè hé
 朆	fēn
-朇	pí
+朇	pí bì
 月	yuè rù
 有	yǒu yòu wěi
 朊	ruǎn wǎn
@@ -12227,7 +12227,7 @@
 朏	fěi kū
 朐	qú xū xù chǔn
 朑	tì
-朒	nǜ
+朒	nǜ gǎ
 朓	tiǎo tiào yóu
 朔	shuò
 朕	zhèn
@@ -12250,15 +12250,15 @@
 朦	méng mǎng
 朧	lóng lǒng
 木	mù
-朩	děng
+朩	děng tin
 未	wèi
 末	mò me
 本	běn bēn
 札	zhá yà
-朮	shù zhú
+朮	shù zhú shú
 术	shù zhú shú
-朰	mù
-朱	zhū shū
+朰	mù te wu le
+朱	zhū shū shú
 朲	rén
 朳	bā
 朴	pǔ piáo pò pū pō
@@ -12299,14 +12299,14 @@
 杗	máng
 杘	chì
 杙	yì
-杚	gài gé
+杚	gài gé gū
 杛	gōng
 杜	dù dǔ tú
-杝	lí zhì yí tuò duò
+杝	lí zhì yí tuò duò lì
 杞	qǐ
 束	shù
 杠	gāng gàng gōng
-条	tiáo
+条	tiáo tiāo
 杢	jié
 杣	mián shān
 杤	wàn
@@ -12314,10 +12314,10 @@
 杦	jiǔ
 杧	máng
 杨	yáng
-杩	mà
+杩	mà mǎ
 杪	miǎo
 杫	sì zhǐ xǐ
-杬	yuán yuàn
+杬	yuán yuàn wán
 杭	háng kàng kāng
 杮	fèi bèi
 杯	bēi
@@ -12345,18 +12345,18 @@
 枅	jī
 枆	máo
 枇	pí bǐ bì pī
-枈	bì pī
+枈	bì pī mì
 枉	wǎng kuáng
 枊	àng
-枋	fāng fǎng bǐng
+枋	fāng fǎng bǐng bìng
 枌	fén
 枍	yì
 枎	fú fū
 枏	nán
 析	xī sī
-枑	hù
+枑	hù dǐ
 枒	yā yē yá yà
-枓	dǒu zhǔ
+枓	dǒu zhǔ dōu
 枔	xín
 枕	zhěn chén
 枖	yāo yǎo
@@ -12373,12 +12373,12 @@
 枡	shēng
 枢	shū
 枣	zǎo
-枤	dì
+枤	dì duò
 枥	lì
 枦	lú
 枧	jiǎn
 枨	chéng
-枩	sōng
+枩	sōng ti su
 枪	qiāng
 枫	fēng
 枬	zhān
@@ -12414,7 +12414,7 @@
 柊	zhōng
 柋	dài
 柌	cí
-柍	yǎng yàng yīng
+柍	yǎng yàng yīng yāng
 柎	fū fǔ fù
 柏	bǎi bó bò
 某	mǒu méi
@@ -12460,7 +12460,7 @@
 柸	pēi bēi
 柹	shì fèi
 柺	guǎi
-査	zhā
+査	zhā chá
 柼	yǎo
 柽	chēng jué
 柾	jiù
@@ -12470,7 +12470,7 @@
 栂	méi
 栃	lì
 栄	róng
-栅	zhà shān cè
+栅	zhà shān cè shi
 栆	zǎo
 标	biāo
 栈	zhàn
@@ -12478,15 +12478,15 @@
 栊	lóng
 栋	dòng
 栌	lú
-栍	shēng
+栍	shēng ying
 栎	lì yuè
 栏	lán
 栐	yǒng
 树	shù
 栒	xún sǔn
 栓	shuān shuàn quán
-栔	qì
-栕	zhēn
+栔	qì qiè
+栕	zhēn chén
 栖	qī xī
 栗	lì liè
 栘	yí
@@ -12504,7 +12504,7 @@
 栤	bìng
 栥	zī
 栦	chóu
-栧	yì
+栧	yì xiè
 栨	cì
 栩	xǔ yǔ
 株	zhū
@@ -12553,16 +12553,16 @@
 桕	jiù
 桖	xuè
 桗	duò
-桘	zhuì
+桘	zhuì chuí
 桙	yú móu
-桚	zǎn
+桚	zǎn zā
 桛	sei
 桜	yīng
 桝	jié
 桞	liǔ
 桟	zhàn
 桠	yā
-桡	ráo
+桡	ráo náo
 桢	zhēn
 档	dàng
 桤	qī
@@ -12577,10 +12577,10 @@
 桭	zhēn chén zhèn
 桮	bēi
 桯	tīng yíng
-桰	kuò
+桰	kuò guā
 桱	jìng
 桲	po bó
-桳	bèn
+桳	bèn fàn
 桴	fú
 桵	ruí
 桶	tǒng
@@ -12614,7 +12614,7 @@
 梒	hán
 梓	zǐ
 梔	zhī
-梕	rèn
+梕	rèn ér
 梖	bèi
 梗	gěng
 梘	jiǎn xiàn jiàn
@@ -12629,7 +12629,7 @@
 梡	hún kuǎn
 梢	shāo shào xiāo sào
 梣	cén chén qín
-梤	fén
+梤	fén fēn
 梥	sōng
 梦	mèng
 梧	wú wù yǔ
@@ -12643,20 +12643,20 @@
 梯	tī tí
 械	xiè
 梱	kǔn hún
-梲	zhuó
+梲	zhuó zhuō
 梳	shū
-梴	chān
+梴	chān yán
 梵	fàn
 梶	wěi
 梷	jìng
 梸	lí
 梹	bīn bīng
 梺	xià
-梻	fó
-梼	táo
+梻	fó xi ki mi
+梼	táo chóu dǎo
 梽	zhì
 梾	lái
-梿	lián
+梿	lián liǎn
 检	jiǎn
 棁	zhuō tuō ruì
 棂	líng
@@ -12669,7 +12669,7 @@
 棉	mián
 棊	qí
 棋	qí jī
-棌	cài
+棌	cài cǎi
 棍	gùn hùn āo gǔn
 棎	chán
 棏	dé zhé
@@ -12693,7 +12693,7 @@
 棡	gāng
 棢	wǎng
 棣	dì tì dài
-棤	cuò
+棤	cuò què
 棥	fán
 棦	chēng
 棧	zhàn zhǎn chén
@@ -12720,7 +12720,7 @@
 棼	fén fèn fēn
 棽	shēn chēn
 棾	qíng
-棿	ní niè
+棿	ní niè nǐ
 椀	wǎn
 椁	guǒ
 椂	lù
@@ -12731,7 +12731,7 @@
 椇	jǔ
 椈	jú
 椉	chéng shèng
-椊	zuó cuì
+椊	zuó cuì zú
 椋	liáng
 椌	qiāng kōng
 植	zhí
@@ -12759,8 +12759,8 @@
 椣	diǎn
 椤	luó
 椥	zhī
-椦	quān
-椧	mìng
+椦	quān juàn quán
+椧	mìng mi eng
 椨	fǔ
 椩	gēng
 椪	pèng
@@ -12789,7 +12789,7 @@
 楁	hé
 楂	zhā chá
 楃	wò
-楄	pián
+楄	pián piān
 楅	bī
 楆	yāo
 楇	huò guō kuǎ
@@ -12810,7 +12810,7 @@
 楖	zhì jí
 楗	jiàn jiǎn
 楘	mù
-楙	mào
+楙	mào máo
 楚	chǔ
 楛	hù kǔ
 楜	hú
@@ -12824,33 +12824,33 @@
 楤	sǒng cōng
 楥	xuàn yuán
 楦	xuàn
-楧	yǎng
+楧	yǎng yàng yīng
 楨	zhēn
 楩	pián
 楪	yè dié
 楫	jí
-楬	jié qià
+楬	jié qià jiē
 業	yè
 楮	chǔ zhū
 楯	dùn shǔn chūn
 楰	yú
-楱	zòu cōu
+楱	zòu cōu còu
 楲	wēi
 楳	méi
-楴	tì dǐ shì
+楴	tì dǐ shì dì
 極	jí jǐ
 楶	jié
 楷	kǎi jiē jiè
 楸	qiū
 楹	yíng
-楺	rǒu ròu
+楺	rǒu ròu róu
 楻	huáng
 楼	lóu
-楽	lè
+楽	lè yuè
 楾	quán
-楿	xiāng
+楿	xiāng tui
 榀	pǐn
-榁	shǐ
+榁	shǐ mu le
 概	gài guì jié
 榃	tán
 榄	lǎn
@@ -12861,11 +12861,11 @@
 榉	jǔ
 榊	shén
 榋	chū
-榌	bī
+榌	bī pi
 榍	xiè
 榎	jiǎ
 榏	yì
-榐	zhǎn chǎn niàn zhèn
+榐	zhǎn chǎn niàn zhèn niǎn
 榑	fú fù bó
 榒	nuò
 榓	mì
@@ -12891,7 +12891,7 @@
 榧	fěi
 榨	zhà
 榩	qián
-榪	mà mǎ
+榪	mà mǎ mā
 榫	sǔn
 榬	yuán
 榭	xiè
@@ -12906,12 +12906,12 @@
 榶	táng
 榷	què
 榸	zhāi
-榹	sī
+榹	sī sì
 榺	shèng
 榻	tà
 榼	kē
 榽	xī
-榾	gǔ
+榾	gǔ gù
 榿	qī
 槀	gǎo kào
 槁	gǎo kào gāo
@@ -12938,7 +12938,7 @@
 槖	tuó
 槗	qiáo
 様	yàng
-槙	diān
+槙	diān zhěn zhēn
 槚	jiǎ
 槛	kǎn jiàn
 槜	zuì
@@ -12951,7 +12951,7 @@
 槣	jī guī
 槤	lián liǎn
 槥	huì
-槦	yōng
+槦	yōng róng
 槧	qiàn
 槨	guǒ
 槩	gài
@@ -12960,8 +12960,8 @@
 槬	huà
 槭	qī qì cù zú sè
 槮	sēn shěn
-槯	cuī zuǐ
-槰	péng
+槯	cuī zuǐ zhǐ
+槰	péng pèng
 槱	yǒu chǎo
 槲	hú
 槳	jiǎng jiāng
@@ -12979,14 +12979,14 @@
 槿	jǐn qín
 樀	dí zhí zhé dī
 樁	zhuāng chōng
-樂	lè yuè yào luò liáo
-樃	lǎng
+樂	lè yuè yào luò liáo lào
+樃	lǎng láng
 樄	chén
 樅	cōng zōng
 樆	lí chī
 樇	xiū
 樈	qíng
-樉	shuǎng
+樉	shuǎng shǎng
 樊	fán fàn
 樋	tōng
 樌	guàn
@@ -13016,7 +13016,7 @@
 樤	tiáo
 樥	péng
 樦	zhù
-樧	shā
+樧	shā xiè
 樨	xī
 権	quán
 横	héng hèng guāng guàng huáng huàng
@@ -13036,7 +13036,7 @@
 樸	pǔ pú
 樹	shù
 樺	huà
-樻	kuì
+樻	kuì guì
 樼	zhēn
 樽	zūn
 樾	yuè
@@ -13055,7 +13055,7 @@
 橋	qiáo jiāo jiào qiāo jiǎo
 橌	xiàn
 橍	rùn
-橎	fán
+橎	fán fǎn
 橏	zhǎn jiǎn
 橐	tuó dù luò
 橑	lǎo liáo
@@ -13076,7 +13076,7 @@
 橠	nuǒ nuó
 橡	xiàng
 橢	tuǒ duǒ
-橣	nǐng
+橣	nǐng níng
 橤	ruǐ
 橥	zhū
 橦	tóng chuáng zhōng chōng
@@ -13084,7 +13084,7 @@
 橨	fén fèn fèi
 橩	qióng
 橪	rǎn yān
-橫	héng
+橫	héng hèng
 橬	qián qín
 橭	gū
 橮	liǔ
@@ -13095,12 +13095,12 @@
 橳	shèng
 橴	zǐ
 橵	zān
-橶	jí
+橶	jí jǐ
 橷	dōu
 橸	jīng
 橹	lǔ
 橺	xiàn
-橻	cū
+橻	cū chu
 橼	yuán
 橽	tà
 橾	shū qiāo sāo
@@ -13116,7 +13116,7 @@
 檈	xuán
 檉	chēng
 檊	gàn
-檋	jú
+檋	jú jū
 檌	zuì
 檍	yì
 檎	qín
@@ -13143,7 +13143,7 @@
 檣	qiáng
 檤	dào
 檥	yǐ
-檦	biǎo
+檦	biǎo biāo
 檧	sōng
 檨	shē
 檩	lǐn
@@ -13151,7 +13151,7 @@
 檫	chá sà
 檬	méng
 檭	yín
-檮	táo chóu dào
+檮	táo chóu dào dǎo
 檯	tái
 檰	mián
 檱	qí
@@ -13159,13 +13159,13 @@
 檳	bīn bīng
 檴	huò huà
 檵	jì
-檶	qiān
+檶	qiān lián
 檷	nǐ mí
 檸	níng
 檹	yī
 檺	gǎo
 檻	kǎn jiàn
-檼	yìn
+檼	yìn yǐn
 檽	nòu ruǎn rú
 檾	qǐng
 檿	yǎn
@@ -13204,7 +13204,7 @@
 櫠	fèi
 櫡	zhuó zhù
 櫢	sǒu
-櫣	lián
+櫣	lián liǎn
 櫤	jiàng
 櫥	chú
 櫦	qìng
@@ -13214,14 +13214,14 @@
 櫪	lì
 櫫	zhū
 櫬	chèn qìn guàn
-櫭	jié jì
+櫭	jié jì jué
 櫮	è
 櫯	sū
 櫰	huái guī
 櫱	niè
 櫲	yù
 櫳	lóng
-櫴	lài
+櫴	lài là
 櫵	qiáo
 櫶	xiǎn
 櫷	guī
@@ -13253,8 +13253,8 @@
 欑	cuán zuàn
 欒	luán
 欓	dǎng tǎng
-欔	jué
-欕	yán
+欔	jué qú
+欕	yán mi
 欖	lǎn
 欗	lán
 欘	zhú
@@ -13284,7 +13284,7 @@
 欰	xù
 欱	hē xiá
 欲	yù
-欳	kuì
+欳	kuì kuài
 欴	láng
 欵	kuǎn
 欶	shuò sòu
@@ -13302,13 +13302,13 @@
 歂	chuǎn chuán
 歃	shà xiá
 歄	guā
-歅	yīn
+歅	yīn yān
 歆	xīn
 歇	xiē yà
 歈	yú
 歉	qiàn
 歊	xiāo
-歋	yè
+歋	yè yē
 歌	gē
 歍	wū yāng
 歎	tàn
@@ -13355,7 +13355,7 @@
 歷	lì
 歸	guī kuì kuí
 歹	dǎi è dāi
-歺	è
+歺	è dǎi
 死	sǐ
 歼	jiān
 歽	zhé
@@ -13373,7 +13373,7 @@
 殉	xùn
 殊	shū
 残	cán
-殌	jué
+殌	jué jǐng
 殍	piǎo bì
 殎	qià
 殏	qiú
@@ -13386,7 +13386,7 @@
 殖	zhí shi shì
 殗	yè yàn yān
 殘	cán
-殙	hūn mèn
+殙	hūn mèn mèi
 殚	dān
 殛	jí
 殜	dié
@@ -13399,7 +13399,7 @@
 殣	jìn
 殤	shāng
 殥	yín
-殦	diāo
+殦	diāo chī
 殧	jiù
 殨	huì kuì
 殩	cuàn
@@ -13420,7 +13420,7 @@
 殸	qìng kēng shēng
 殹	yì
 殺	shā shài sà xiè shì
-殻	qiào
+殻	qiào ké
 殼	ké qiào
 殽	xiáo yáo xiào
 殾	xùn
@@ -13437,7 +13437,7 @@
 毉	yī
 毊	xiāo
 毋	wú móu
-毌	guàn
+毌	guàn wān
 母	mǔ mú wǔ wú
 毎	měi
 每	měi
@@ -13455,7 +13455,7 @@
 毛	máo mào
 毜	háo
 毝	cǎi
-毞	pí
+毞	pí bǐ
 毟	liě
 毠	jiā
 毡	zhān
@@ -13466,7 +13466,7 @@
 毦	ěr
 毧	róng
 毨	xiǎn
-毩	jú
+毩	jú jū
 毪	mú
 毫	háo
 毬	qiú
@@ -13474,7 +13474,7 @@
 毮	shā
 毯	tǎn
 毰	péi
-毱	jú
+毱	jú jū
 毲	duō
 毳	cuì qiāo xiā
 毴	bī
@@ -13602,7 +13602,7 @@
 汮	jūn
 汯	hóng
 汰	tài
-汱	quǎn fú
+汱	quǎn fú tài
 汲	jí jī
 汳	biàn
 汴	biàn
@@ -13640,7 +13640,7 @@
 沔	miǎn
 沕	mì wù fū
 沖	chōng
-沗	pāng tiān
+沗	pāng tiān hóng
 沘	bǐ
 沙	shā shà suō
 沚	zhǐ
@@ -13649,7 +13649,7 @@
 沝	zhuǐ zǐ
 沞	zā
 沟	gōu
-沠	liú
+沠	liú pài
 没	méi mò me
 沢	zé
 沣	fēng
@@ -13667,10 +13667,10 @@
 沯	zá
 沰	tuō duó
 沱	tuó duò chí
-沲	tuó
+沲	tuó duò
 河	hé
 沴	lì zhěn
-沵	mǐ
+沵	mǐ lì
 沶	yí chí shì
 沷	fā
 沸	fèi fú
@@ -13696,9 +13696,9 @@
 泌	mì bì
 泍	bēn bèn
 泎	zé
-泏	zhú kū
+泏	zhú kū chù shè
 泐	lè
-泑	yōu āo
+泑	yōu āo yòu
 泒	gū
 泓	hóng
 泔	gān hàn
@@ -13720,7 +13720,7 @@
 泤	sì
 泥	ní nì nǐ niè nìng
 泦	jú
-泧	sà xuè
+泧	sà xuè yuè
 注	zhù zhòu
 泩	shēng
 泪	lèi
@@ -13742,7 +13742,7 @@
 泺	luò pō
 泻	xiè
 泼	pō
-泽	zé
+泽	zé shì
 泾	jīng
 泿	yín
 洀	pán zhōu
@@ -13776,8 +13776,8 @@
 洜	luò
 洝	àn yàn è
 洞	dòng tóng
-洟	tì
-洠	móu
+洟	tì yí
+洠	móu sì
 洡	lèi lěi
 洢	yī
 洣	mǐ
@@ -13821,7 +13821,7 @@
 浉	shī
 浊	zhuó
 测	cè
-浌	fá
+浌	fá pe le
 浍	huì kuài
 济	jì jǐ
 浏	liú
@@ -13840,7 +13840,7 @@
 浜	bāng bīn
 浝	máng
 浞	zhuó
-浟	yóu dí
+浟	yóu dí yōu
 浠	xī
 浡	bó
 浢	dòu
@@ -13901,7 +13901,7 @@
 涙	lèi
 涚	shuì
 涛	tāo
-涜	dú
+涜	dú to ko
 涝	lào
 涞	lái
 涟	lián
@@ -13916,7 +13916,7 @@
 涨	zhǎng zhàng
 涩	sè
 涪	fú póu
-涫	guàn
+涫	guàn guān
 涬	xìng
 涭	shòu tāo
 涮	shuàn shuā
@@ -13977,7 +13977,7 @@
 淥	lù
 淦	gàn hán
 淧	mì
-淨	jìng chéng
+淨	jìng chéng chēng
 淩	líng
 淪	lún lǔn guān
 淫	yín yàn yáo
@@ -14004,18 +14004,18 @@
 渀	bèn bēn
 渁	yuān
 渂	wèn mín
-渃	ruò rè
+渃	ruò rè luò
 渄	fēi
 清	qīng qìng
 渆	yuān
 渇	kě
-済	jì
+済	jì jǐ
 渉	shè
 渊	yuān
 渋	sè
 渌	lù
 渍	zì
-渎	dú
+渎	dú dòu
 渏	yī
 渐	jiàn jiān
 渑	miǎn shéng
@@ -14035,21 +14035,21 @@
 渟	tíng tīng
 渠	qú jù
 渡	dù
-渢	fán féng
+渢	fán féng fēng
 渣	zhā
 渤	bó
 渥	wò òu wū
 渦	wō guō
 渧	dì tí dī
-渨	wēi
+渨	wēi wěi
 温	wēn yùn
 渪	rú
 渫	xiè dié zhá yì qiè
 測	cè
 渭	wèi
 渮	hé
-港	gǎng hòng
-渰	yǎn
+港	gǎng hòng jiǎng
+渰	yǎn yān
 渱	hóng gòng
 渲	xuàn
 渳	mǐ
@@ -14080,8 +14080,8 @@
 湌	cān
 湍	tuān zhuān
 湎	miǎn
-湏	huì mǐn
-湐	mò
+湏	huì mǐn xū
+湐	mò pò
 湑	xū xù xǔ
 湒	jí
 湓	pén pèn
@@ -14109,7 +14109,7 @@
 湩	dòng dǒng tóng
 湪	tuàn nuǎn
 湫	jiǎo qiū jiù jiū jiāo
-湬	jiǎo
+湬	jiǎo qiū
 湭	qiú
 湮	yān yīn
 湯	tāng tàng shāng yáng
@@ -14133,7 +14133,7 @@
 溁	yíng
 溂	là
 溃	kuì huì
-溄	féng
+溄	féng hóng
 溅	jiàn jiān
 溆	xù
 溇	lóu
@@ -14141,7 +14141,7 @@
 溉	gài xiè
 溊	bō
 溋	yíng
-溌	pō
+溌	pō hā tū
 溍	jìn
 溎	yàn guì
 溏	táng
@@ -14221,7 +14221,7 @@
 滙	huì
 滚	gǔn
 滛	yín
-滜	gāo
+滜	gāo zé hào
 滝	lóng
 滞	zhì
 滟	yàn
@@ -14305,7 +14305,7 @@
 漭	mǎng
 漮	kāng
 漯	luò tà lěi
-漰	pēng
+漰	pēng bēn
 漱	shù
 漲	zhǎng zhàng zhāng
 漳	zhāng
@@ -14321,7 +14321,7 @@
 漽	tí
 漾	yàng
 漿	jiāng jiàng
-潀	cóng
+潀	cóng zǒng
 潁	yǐng
 潂	hóng
 潃	xiǔ
@@ -14329,7 +14329,7 @@
 潅	guàn
 潆	yíng
 潇	xiāo
-潈	zōng
+潈	zōng cóng
 潉	kūn
 潊	xù
 潋	liàn
@@ -14361,15 +14361,15 @@
 潥	sù
 潦	lǎo liáo lào láo liǎo
 潧	zhēn
-潨	cóng zōng
+潨	cóng zōng cōng zòng
 潩	yì
-潪	zhè zhì
+潪	zhè zhì zhí
 潫	wān
 潬	shàn tān
 潭	tán xún yǐn dàn
 潮	cháo
 潯	xún yín
-潰	kuì xiè
+潰	kuì xiè huì
 潱	yē
 潲	shào
 潳	tú zhā
@@ -14396,14 +14396,14 @@
 澈	chè
 澉	gǎn hàn
 澊	cūn cún
-澋	hòng
+澋	hòng jǐng
 澌	sī
 澍	shù zhù
 澎	pēng péng
 澏	hán
 澐	yún
-澑	liù
-澒	hòng
+澑	liù liū
+澒	hòng gǒng
 澓	fú
 澔	hào
 澕	hé
@@ -14411,7 +14411,7 @@
 澗	jiàn
 澘	shān
 澙	xì
-澚	ào
+澚	ào yù
 澛	lǔ
 澜	lán
 澝	nìng
@@ -14441,7 +14441,7 @@
 澵	zhēn
 澶	chán dàn zhān
 澷	màn
-澸	dǎn
+澸	dǎn gǎn
 澹	dàn tán dān shàn
 澺	yì
 澻	suì
@@ -14487,7 +14487,7 @@
 濣	wò
 濤	tāo cháo shòu dào
 濥	yǐn
-濦	yǐn
+濦	yǐn yīn
 濧	duì
 濨	cí
 濩	huò hù
@@ -14506,11 +14506,11 @@
 濶	kuò
 濷	fèi
 濸	cāng
-濹	mè
+濹	mè bo ku
 濺	jiàn jiān zàn
-濻	wěi
+濻	wěi duì
 濼	luò pō lì
-濽	zàn
+濽	zàn cuán
 濾	lǜ
 濿	lì
 瀀	yōu
@@ -14532,7 +14532,7 @@
 瀐	jiān
 瀑	pù bào bó
 瀒	sè
-瀓	chéng
+瀓	chéng dèng
 瀔	gǔ
 瀕	bīn
 瀖	huò
@@ -14555,7 +14555,7 @@
 瀧	lóng shuāng
 瀨	lài
 瀩	duì
-瀪	fán
+瀪	fán fàn
 瀫	hú
 瀬	lài
 瀭	shū
@@ -14565,7 +14565,7 @@
 瀱	jì
 瀲	liàn
 瀳	jiàn zùn
-瀴	yíng yǐng yìng
+瀴	yíng yǐng yìng yīng
 瀵	fèn
 瀶	lín
 瀷	yì
@@ -14602,7 +14602,7 @@
 灖	mǐ
 灗	shàn
 灘	tān hàn nàn
-灙	dǎng
+灙	dǎng tǎng
 灚	jiǎo
 灛	chǎn
 灜	yíng
@@ -14665,7 +14665,7 @@
 炕	kàng hāng
 炖	dùn tún
 炗	guāng
-炘	xīn
+炘	xīn xìn
 炙	zhì
 炚	guāng
 炛	guāng
@@ -14695,7 +14695,7 @@
 炳	bǐng
 炴	yǎng
 炵	tōng
-炶	shǎn
+炶	shǎn qián shān
 炷	zhù
 炸	zhà zhá
 点	diǎn
@@ -14752,7 +14752,7 @@
 热	rè
 烮	liè
 烯	xī
-烰	fú fū
+烰	fú fū páo
 烱	jiǒng
 烲	xiè chè
 烳	pǔ
@@ -14782,7 +14782,7 @@
 焋	zhuàng
 焌	jùn qū
 焍	dì
-焎	xiè
+焎	xiè chè
 焏	jí qì
 焐	wù
 焑	yān
@@ -14807,7 +14807,7 @@
 焤	fǔ
 焥	wò ài
 焦	jiāo qiáo
-焧	cōng
+焧	cōng zǒng
 焨	fèng
 焩	píng
 焪	qióng
@@ -14824,12 +14824,12 @@
 焵	gàng
 然	rán
 焷	pí
-焸	xiòng yīng gǔ
+焸	xiòng yīng gǔ xiǒng
 焹	gàng
 焺	shēng
 焻	chàng guā
 焼	shāo
-焽	xiǒng
+焽	xiǒng yīng
 焾	niǎn
 焿	gēng
 煀	qū
@@ -14845,7 +14845,7 @@
 煊	xuān
 煋	xīng
 煌	huáng
-煍	jiǎo
+煍	jiǎo qiāo
 煎	jiān jiàn jiǎn
 煏	bì
 煐	yīng
@@ -14853,7 +14853,7 @@
 煒	wěi huī
 煓	tuān
 煔	shǎn qián shān
-煕	xī
+煕	xī yí
 煖	nuǎn xuān
 煗	nuǎn
 煘	chán
@@ -14884,7 +14884,7 @@
 煱	guā
 煲	bāo
 煳	hú
-煴	yūn yùn wěn
+煴	yūn yùn wěn yǔn
 煵	nǎn
 煶	shì
 煷	huǒ
@@ -14901,13 +14901,13 @@
 熂	xì
 熃	wù
 熄	xī
-熅	yùn
+熅	yùn yūn yǔn
 熆	hé
 熇	hè xiāo kǎo kào
 熈	xī
 熉	yún
 熊	xióng
-熋	nái
+熋	nái xióng
 熌	shǎn
 熍	qióng
 熎	yào
@@ -14917,7 +14917,7 @@
 熒	yíng xíng jiǒng
 熓	wǔ
 熔	róng
-熕	gōng
+熕	gōng gòng
 熖	yàn
 熗	qiàng
 熘	liū
@@ -14944,14 +14944,14 @@
 熭	wèi
 熮	liǔ
 熯	hàn rǎn
-熰	ōu òu
+熰	ōu òu ǒu
 熱	rè
 熲	jiǒng
 熳	màn
 熴	kūn
 熵	shāng
 熶	cuàn
-熷	zēng
+熷	zēng zèng
 熸	jiān
 熹	xī
 熺	xī
@@ -14977,7 +14977,7 @@
 燎	liáo liǎo liào
 燏	yù
 燐	lín
-燑	tóng
+燑	tóng dòng
 燒	shāo shào
 燓	fén
 燔	fán fén
@@ -15013,10 +15013,10 @@
 燲	xié
 燳	zhào
 燴	huì
-燵	dá
+燵	dá tā tuī
 燶	nóng
 燷	lán
-燸	rú ruǎn
+燸	rú ruǎn xū
 燹	xiǎn bìng
 燺	hè
 燻	xūn
@@ -15027,7 +15027,7 @@
 爀	hè
 爁	làn
 爂	biāo
-爃	róng
+爃	róng yíng
 爄	lì liè
 爅	mò
 爆	bào bó
@@ -15035,14 +15035,14 @@
 爈	lǜ
 爉	là liè
 爊	āo
-爋	xūn
+爋	xūn xùn
 爌	kuàng huǎng kuǎng
 爍	shuò luò yuè
-爎	liáo
+爎	liáo liǎo
 爏	lì
 爐	lú
 爑	jué
-爒	liǎo
+爒	liǎo liáo
 爓	yàn xún
 爔	xī
 爕	xiè
@@ -15062,16 +15062,16 @@
 爣	tǎng
 爤	làn
 爥	zhú
-爦	lǎn
+爦	lǎn làn
 爧	líng
 爨	cuàn
 爩	yù
 爪	zhǎo zhuǎ
-爫	zhǎo
+爫	zhǎo zhuǎ
 爬	pá
 爭	zhēng zhèng
 爮	páo
-爯	chēng chèng
+爯	chēng chèng chèn
 爰	yuán
 爱	ài
 爲	wèi wéi
@@ -15111,7 +15111,7 @@
 牔	bó
 牕	chuāng
 牖	yǒu
-牗	yǒu
+牗	yǒu yōng
 牘	dú
 牙	yá yà
 牚	chēng chèng
@@ -15137,7 +15137,7 @@
 牮	jiàn
 牯	gǔ
 牰	yòu chōu
-牱	gē
+牱	gē kē
 牲	shēng
 牳	mǔ
 牴	dǐ dī zhāi
@@ -15190,7 +15190,7 @@
 犣	liè
 犤	pái
 犥	piāo pào
-犦	bó
+犦	bó bào
 犧	xī suō
 犨	chōu
 犩	wéi
@@ -15198,12 +15198,12 @@
 犫	chōu
 犬	quǎn
 犭	quǎn
-犮	bá
+犮	bá quǎn
 犯	fàn
 犰	qiú
 犱	jǐ
 犲	chái
-犳	zhuó
+犳	zhuó bào
 犴	àn hān án jiàn
 犵	gē hé
 状	zhuàng
@@ -15247,7 +15247,7 @@
 狜	kǔ
 狝	xiǎn
 狞	níng
-狟	huán xuān héng
+狟	huán xuān héng huān
 狠	hěn yán kěn hǎng
 狡	jiǎo xiào
 狢	hé mò
@@ -15269,7 +15269,7 @@
 狲	sūn
 狳	yú
 狴	bì
-狵	máng zhuó
+狵	máng zhuó dòu
 狶	xī shǐ
 狷	juàn
 狸	lí
@@ -15295,11 +15295,11 @@
 猌	yìn
 猍	lái
 猎	liè xī què
-猏	jiān
+猏	jiān yàn
 猐	qiāng
 猑	kūn
 猒	yàn
-猓	guǒ luǒ
+猓	guǒ luǒ guō
 猔	zòng
 猕	mí
 猖	chāng
@@ -15312,7 +15312,7 @@
 猝	cù
 猞	shē
 猟	liè
-猠	diǎn
+猠	diǎn ce
 猡	luó
 猢	hú
 猣	zōng
@@ -15327,7 +15327,7 @@
 猬	wèi
 猭	chuān chuàn shān
 献	xiàn
-猯	tuān
+猯	tuān tuàn
 猰	yà jiá qiè
 猱	náo
 猲	xiē hè gé hài
@@ -15346,7 +15346,7 @@
 猿	yuán
 獀	sōu
 獁	mà mǎ
-獂	yuán
+獂	yuán huán
 獃	dāi ái
 獄	yù
 獅	shī
@@ -15365,7 +15365,7 @@
 獒	áo
 獓	áo
 獔	háo
-獕	cuī
+獕	cuī suǒ
 獖	bèn fèn fén
 獗	jué
 獘	bì
@@ -15377,10 +15377,10 @@
 獞	tóng zhuàng
 獟	yào xiāo
 獠	liáo lǎo
-獡	shuò
+獡	shuò xī
 獢	xiāo
 獣	shòu
-獤	dūn
+獤	dūn du
 獥	jiào
 獦	gé xiē liè
 獧	juàn
@@ -15393,7 +15393,7 @@
 獮	xiǎn mí
 獯	xūn
 獰	níng
-獱	biān
+獱	biān piàn
 獲	huò
 獳	nòu rú
 獴	měng méng
@@ -15407,7 +15407,7 @@
 獼	mí
 獽	ráng
 獾	huān quán
-獿	nǎo náo
+獿	nǎo náo yōu
 玀	luó ě
 玁	xiǎn
 玂	qí
@@ -15457,7 +15457,7 @@
 玮	wěi
 环	huán
 现	xiàn
-玱	qiāng
+玱	qiāng cāng
 玲	líng
 玳	dài
 玴	yì
@@ -15550,7 +15550,7 @@
 琋	xī
 琌	líng
 琍	lí
-琎	jìn
+琎	jìn jīn
 琏	liǎn
 琐	suǒ
 琑	suǒ
@@ -15569,7 +15569,7 @@
 琞	shèng wàng
 琟	wéi yù
 琠	tiǎn tiàn
-琡	chù
+琡	chù shū
 琢	zuó zhuó
 琣	běng pěi
 琤	chēng
@@ -15614,7 +15614,7 @@
 瑋	wěi
 瑌	ruǎn
 瑍	huàn
-瑎	xié
+瑎	xié jiē
 瑏	chuān
 瑐	jiǎn
 瑑	zhuàn
@@ -15624,7 +15624,7 @@
 瑕	xiá
 瑖	duàn
 瑗	yuàn huán
-瑘	yá
+瑘	yá yé
 瑙	nǎo
 瑚	hú
 瑛	yīng
@@ -15649,15 +15649,15 @@
 瑮	lì
 瑯	láng
 瑰	guī
-瑱	zhèn tiàn
+瑱	zhèn tiàn tián
 瑲	qiāng chēng cāng
 瑳	cuō
 瑴	jué
 瑵	zhǎo
 瑶	yáo
 瑷	ài
-瑸	bīn
-瑹	shū tū
+瑸	bīn pián
+瑹	shū tū tú
 瑺	cháng
 瑻	kūn
 瑼	zhuān
@@ -15709,7 +15709,7 @@
 璪	zǎo
 璫	dāng
 璬	jiǎo
-璭	gùn
+璭	gùn guǎn
 璮	tǎn
 璯	huì kuài
 環	huán huàn
@@ -15755,7 +15755,7 @@
 瓘	guàn
 瓙	dào
 瓚	zàn
-瓛	huán yè yǎn
+瓛	huán yè yǎn yà
 瓜	guā
 瓝	bó
 瓞	dié
@@ -15769,7 +15769,7 @@
 瓦	wǎ wà
 瓧	shíwǎ
 瓨	xiáng hóng
-瓩	qiān wǎ
+瓩	qiān wǎ qiānwǎ
 瓪	bǎn
 瓫	pén
 瓬	fǎng
@@ -15778,19 +15778,19 @@
 瓯	ōu
 瓰	fēnwǎ
 瓱	máowǎ
-瓲	tún wǎ
+瓲	tún wǎ ki ro ton máo
 瓳	hú
 瓴	líng
 瓵	yí
 瓶	píng
 瓷	cí
-瓸	bǎi
+瓸	bǎi wǎ
 瓹	juān juàn
 瓺	cháng
 瓻	chī
 瓼	lǐwǎ
 瓽	dàng
-瓾	měng
+瓾	měng wā
 瓿	bù pǒu
 甀	zhuì
 甁	píng
@@ -15838,7 +15838,7 @@
 甫	fǔ fū pǔ
 甬	yǒng dòng
 甭	béng qì
-甮	fèng
+甮	fèng béng
 甯	níng nìng
 田	tián
 由	yóu yāo
@@ -15852,13 +15852,13 @@
 甹	pīng
 町	tīng tǐng dīng zhèng tiǎn
 画	huà
-甼	tǐng
+甼	tǐng dīng
 甽	zhèn quǎn zhùn
 甾	zāi zī
 甿	méng máng
 畀	bì
-畁	bì
-畂	liù
+畁	bì qí
+畂	liù mǔ
 畃	xún
 畄	liú
 畅	chàng
@@ -15875,7 +15875,7 @@
 畐	fú bì
 畑	tián
 畒	mǔ
-畓	duō
+畓	duō dā bo
 畔	pàn
 畕	jiāng
 畖	wā
@@ -15888,7 +15888,7 @@
 畝	mǔ mǒu
 畞	mǔ
 畟	cè jì
-畠	tián
+畠	tián zāi zī
 畡	gāi
 畢	bì
 畣	dá
@@ -15901,7 +15901,7 @@
 番	fān pān fán bō pó pán pàn pí
 畫	huà
 畬	shē yú
-畭	yú
+畭	yú shē
 畮	mǔ
 畯	jùn
 異	yì
@@ -15926,7 +15926,7 @@
 疃	tuǎn
 疄	lìn lín
 疅	jiāng
-疆	jiāng jiàng
+疆	jiāng jiàng qiáng
 疇	chóu
 疈	pì
 疉	dié
@@ -15937,7 +15937,7 @@
 疎	shū
 疏	shū
 疐	zhì dì
-疑	yí níng
+疑	yí níng nǐ
 疒	nè
 疓	nǎi
 疔	dīng nè
@@ -15952,7 +15952,7 @@
 疝	shàn
 疞	xū
 疟	nüè yào
-疠	lì
+疠	lì lài
 疡	yáng
 疢	chèn
 疣	yóu yòu
@@ -15960,7 +15960,7 @@
 疥	jiè
 疦	jué xuè
 疧	qí
-疨	xiā yá
+疨	xiā yá yǎ
 疩	cuì
 疪	bì
 疫	yì
@@ -15983,9 +15983,9 @@
 疼	téng
 疽	jū jǔ
 疾	jí
-疿	fèi
+疿	fèi féi
 痀	jū gōu
-痁	shān
+痁	shān diàn
 痂	jiā
 痃	xuán
 痄	zhà
@@ -16003,7 +16003,7 @@
 痐	huí
 痑	tān shǐ
 痒	yǎng yáng
-痓	chì
+痓	chì zhì
 痔	zhì
 痕	hén gèn
 痖	yǎ
@@ -16038,7 +16038,7 @@
 痳	lín lìn má
 痴	chī
 痵	jì
-痶	tiǎn diǎn
+痶	tiǎn diǎn diàn
 痷	ān yè è
 痸	chì
 痹	bì
@@ -16069,7 +16069,7 @@
 瘒	wén
 瘓	huàn
 瘔	kù
-瘕	jiǎ xiā
+瘕	jiǎ xiā xiá
 瘖	yīn yìn
 瘗	yì
 瘘	lòu
@@ -16116,7 +16116,7 @@
 癁	fú
 療	liáo liào shuò
 癃	lóng
-癄	qiáo
+癄	qiáo jiào
 癅	liú
 癆	láo lào
 癇	xián
@@ -16131,7 +16131,7 @@
 癐	guì wēi
 癑	nòng nóng
 癒	yù
-癓	wéi
+癓	wéi wēi
 癔	yì
 癕	yōng
 癖	pǐ
@@ -16150,7 +16150,7 @@
 癣	xuǎn
 癤	jiē
 癥	zhēng
-癦	mèng
+癦	mèng mò
 癧	lì
 癨	huò
 癩	lài là
@@ -16167,7 +16167,7 @@
 癴	luán
 癵	luán
 癶	bō
-癷	bō
+癷	bō uu
 癸	guǐ
 癹	bá
 発	fā
@@ -16192,7 +16192,7 @@
 皍	jí
 皎	jiǎo
 皏	pěng
-皐	gāo
+皐	gāo yáo
 皑	ái
 皒	é
 皓	hào huī
@@ -16244,7 +16244,7 @@
 盁	yíng
 盂	yú
 盃	bēi
-盄	zhāo
+盄	zhāo diào
 盅	zhōng chōng
 盆	pén
 盇	hé
@@ -16262,7 +16262,7 @@
 盓	yū wū
 盔	kuī
 盕	fàn
-盖	gài gě
+盖	gài gě hé
 盗	dào
 盘	pán
 盙	fǔ
@@ -16339,7 +16339,7 @@
 眠	mián miǎn mǐn
 眡	shì
 眢	yuān
-眣	dié chōu
+眣	dié chōu tì
 眤	nì
 眥	zì
 眦	zì
@@ -16347,12 +16347,12 @@
 眨	zhǎ
 眩	xuàn huàn juàn
 眪	bǐng fǎng
-眫	mǐ pàn
+眫	mǐ pàn pàng pán
 眬	lóng
-眭	suī huī xié wèi
+眭	suī huī xié wèi guì
 眮	tóng
 眯	mī mí mǐ mì
-眰	diè zhì
+眰	diè zhì dié
 眱	dì
 眲	nè
 眳	míng
@@ -16380,7 +16380,7 @@
 睉	cuó zhuài
 睊	juàn
 睋	é
-睌	mǎn
+睌	mǎn miǎn
 睍	xiàn
 睎	xī
 睏	kùn
@@ -16393,7 +16393,7 @@
 睖	lèng chēng
 睗	shì
 睘	qióng
-睙	liè
+睙	liè lì
 睚	yá
 睛	jīng jǐng
 睜	zhēng
@@ -16420,7 +16420,7 @@
 睱	xià xiá
 睲	xǐng xìng
 睳	huī
-睴	gùn
+睴	gùn hùn
 睵	zāi
 睶	chǔn
 睷	jiān
@@ -16428,7 +16428,7 @@
 睹	dǔ
 睺	hóu
 睻	xuān
-睼	tiàn
+睼	tiàn tí
 睽	kuí kuì jì
 睾	gāo hào
 睿	ruì
@@ -16438,8 +16438,8 @@
 瞃	wò
 瞄	miáo
 瞅	chǒu
-瞆	kuì
-瞇	mī mǐ mì
+瞆	kuì guì wèi
+瞇	mī mǐ mì mí
 瞈	wěng
 瞉	kòu jì
 瞊	dàng
@@ -16450,7 +16450,7 @@
 瞏	qióng huán
 瞐	mò
 瞑	míng méng mián
-瞒	mán
+瞒	mán mén
 瞓	fèn
 瞔	zé
 瞕	zhàng
@@ -16460,13 +16460,13 @@
 瞙	mò
 瞚	shùn
 瞛	cōng
-瞜	lōu lóu lǘ
+瞜	lōu lóu lǘ lou
 瞝	chī
 瞞	mán mén mèn
 瞟	piǎo piào piāo
 瞠	chēng zhèng
 瞡	guī
-瞢	méng máng mèng
+瞢	méng máng mèng měng
 瞣	wàn
 瞤	rún shùn
 瞥	piē bì
@@ -16496,7 +16496,7 @@
 瞽	gǔ
 瞾	zhào
 瞿	qú jù jí
-矀	méi
+矀	méi wéi
 矁	chǒu
 矂	sào
 矃	nǐng chēng
@@ -16514,7 +16514,7 @@
 矏	mián
 矐	huò
 矑	lú
-矒	méng
+矒	méng měng
 矓	lóng
 矔	guàn quán
 矕	mǎn mán
@@ -16525,7 +16525,7 @@
 矚	zhǔ
 矛	máo
 矜	jīn qín guān
-矝	jīn
+矝	jīn qín guān
 矞	yù jué xù
 矟	shuò
 矠	zé zhuó
@@ -16534,7 +16534,7 @@
 矣	yǐ xián
 矤	shěn
 知	zhī zhì
-矦	hóu
+矦	hóu hòu
 矧	shěn
 矨	yǐng
 矩	jǔ
@@ -16568,7 +16568,7 @@
 砅	lì
 砆	fū
 砇	mín
-砈	ě
+砈	ě è
 砉	huò huā xū
 砊	kāng kàng
 砋	zhǐ
@@ -16600,7 +16600,7 @@
 砥	dǐ zhǐ
 砦	zhài
 砧	zhēn
-砨	è
+砨	è ě
 砩	fú fèi
 砪	mǔ
 砫	zhù zhǔ
@@ -16637,7 +16637,7 @@
 硊	wěi huì guì
 硋	ài
 硌	gè luò lì
-硍	xiàn yín kèn kēng yǐn
+硍	xiàn yín kèn kēng yǐn gǔn
 硎	xíng kēng
 硏	yán yàn
 硐	dòng tóng liú
@@ -16645,20 +16645,20 @@
 硒	xī
 硓	lǎo
 硔	hóng gǒng
-硕	shuò
+硕	shuò shí
 硖	xiá
 硗	qiāo
-硘	huí
-硙	wéi wèi
+硘	huí qíng
+硙	wéi wèi ái
 硚	qiáo
-硛	yì
+硛	yì ce ke
 硜	kēng qìng
 硝	xiāo qiào
 硞	què kè kù
 硟	chàn
 硠	láng
 硡	hōng
-硢	yú
+硢	yú yù
 硣	xiāo
 硤	xiá
 硥	mǎng bàng
@@ -16675,7 +16675,7 @@
 硰	shā
 硱	kǔn
 硲	yù
-硳	chì
+硳	chì zē xi
 硴	huā
 硵	lǔ
 硶	chěn cén
@@ -16686,9 +16686,9 @@
 硻	kēng kěng
 硼	péng pēng
 硽	yān yǎn
-硾	zhuì duǒ
+硾	zhuì duǒ chuí
 硿	kōng kòng
-碀	chéng
+碀	chéng chēng
 碁	qí
 碂	zòng cóng
 碃	qìng
@@ -16729,7 +16729,7 @@
 碦	kè
 碧	bì
 碨	wèi wěi
-碩	shuò
+碩	shuò shí
 碪	zhēn ǎn kàn
 碫	duàn
 碬	xiá
@@ -16782,7 +16782,7 @@
 磛	chán
 磜	qì qī
 磝	áo qiāo
-磞	pēng
+磞	pēng pèng
 磟	liù lù
 磠	lǔ
 磡	kàn
@@ -16801,7 +16801,7 @@
 磮	lún
 磯	jī
 磰	shàn
-磱	láo
+磱	láo luò
 磲	qú
 磳	zēng
 磴	dèng dēng
@@ -16812,7 +16812,7 @@
 磹	tán diàn
 磺	huáng kuàng gǒng
 磻	pán bō
-磼	zá shé
+磼	zá shé jí
 磽	qiāo qiǎo qiào áo
 磾	dī
 磿	lì
@@ -16849,9 +16849,9 @@
 礞	méng
 礟	pào
 礠	cí
-礡	bó
+礡	bó bō
 礢	yǎng
-礣	mà
+礣	mà miè
 礤	cǎ
 礥	xián xín
 礦	kuàng gǒng
@@ -16871,7 +16871,7 @@
 礴	bó
 礵	shuāng
 礶	guàn
-礷	lán
+礷	lán jiān
 礸	cǎ
 礹	yán yǎn
 示	shì qí zhì shí
@@ -16950,8 +16950,8 @@
 禃	zhí
 禄	lù
 禅	chán shàn
-禆	bì
-禇	zhě
+禆	bì pí
+禇	zhě chǔ
 禈	huī
 禉	yǒu
 禊	xì
@@ -16961,10 +16961,10 @@
 禎	zhēn zhēng
 福	fú fù
 禐	yuàn
-禑	wú
+禑	wú xú
 禒	xiǎn
 禓	yáng shāng
-禔	zhī
+禔	zhī tí zhǐ
 禕	yī
 禖	méi
 禗	sī
@@ -17002,7 +17002,7 @@
 禷	lèi
 禸	róu
 禹	yǔ
-禺	yú yù
+禺	yú yù ǒu
 离	lí chī
 禼	xiè
 禽	qín
@@ -17030,10 +17030,10 @@
 秓	zhī
 秔	jīng
 秕	bǐ
-秖	zhī
+秖	zhī zhǐ
 秗	yù
 秘	mì bì bié
-秙	kù
+秙	kù kū
 秚	bàn
 秛	pī
 秜	ní nì
@@ -17050,17 +17050,17 @@
 秧	yāng
 秨	zuó
 秩	zhì
-秪	zhī
+秪	zhī dī
 秫	shú
 秬	jù
 秭	zǐ
-秮	huó
+秮	huó kuò
 积	jī zhǐ
 称	chēng chèn chèng
 秱	tóng
 秲	zhì shì
 秳	huó kuò
-秴	hé gé
+秴	hé gé huō
 秵	yīn
 秶	zī
 秷	zhì
@@ -17090,7 +17090,7 @@
 稏	yà
 稐	lǔn
 稑	lù
-稒	gù
+稒	gù gū
 稓	zuó
 稔	rěn
 稕	zhùn zhǔn
@@ -17100,7 +17100,7 @@
 稙	zhī zhì
 稚	zhì
 稛	kǔn
-稜	léng lèng líng
+稜	léng lèng líng lēng
 稝	péng
 稞	kē huà
 稟	bǐng lǐn
@@ -17154,7 +17154,7 @@
 穏	wěn
 穐	qiū
 穑	sè
-穒	hè
+穒	hè ke we
 穓	yì
 穔	huáng
 穕	qiè
@@ -17166,7 +17166,7 @@
 穛	zhuō bó
 穜	zhǒng tóng zhòng
 穝	zuō
-穞	lǚ
+穞	lǚ lǔ
 穟	suì
 穠	nóng
 穡	sè
@@ -17178,7 +17178,7 @@
 穧	jì zì
 穨	tuí
 穩	wěn
-穪	chēng bié
+穪	chēng bié chèn chèng
 穫	huò hù
 穬	kuàng
 穭	lǚ
@@ -17209,7 +17209,7 @@
 窆	biǎn
 窇	báo
 窈	yǎo yào
-窉	bǐng
+窉	bǐng bìng
 窊	wā
 窋	zhú kū
 窌	jiào pào liáo liù
@@ -17221,7 +17221,7 @@
 窒	zhì dié
 窓	chuāng
 窔	yào yǎo
-窕	tiǎo tiāo
+窕	tiǎo tiāo yáo
 窖	jiào zào
 窗	chuāng cōng
 窘	jiǒng
@@ -17234,7 +17234,7 @@
 窟	kū
 窠	kē
 窡	zhuó
-窢	xū
+窢	xū huò
 窣	sū
 窤	guān
 窥	kuī
@@ -17252,7 +17252,7 @@
 窱	tiǎo
 窲	cháo
 窳	yǔ yú
-窴	tián
+窴	tián diān yǎn
 窵	diào
 窶	jù lóu
 窷	liào
@@ -17260,8 +17260,8 @@
 窹	wù
 窺	kuī kuǐ
 窻	chuāng
-窼	zhāo kē
-窽	kuǎn
+窼	zhāo kē chāo
+窽	kuǎn cuàn
 窾	kuǎn cuàn
 窿	lóng
 竀	chēng chèng
@@ -17280,7 +17280,7 @@
 竍	shí
 竎	fù
 竏	qiān
-竐	chù
+竐	chù qì
 竑	hóng
 竒	qí
 竓	háo
@@ -17310,11 +17310,11 @@
 竫	jìng
 竬	qǔ
 竭	jié
-竮	pīng
+竮	pīng píng
 端	duān
 竰	lí
 竱	zhuǎn
-竲	céng
+竲	céng zēng
 竳	dēng
 竴	cūn
 竵	wāi huā
@@ -17333,7 +17333,7 @@
 笂	wán
 笃	dǔ
 笄	jī
-笅	jiǎo
+笅	jiǎo jiào
 笆	bā
 笇	suàn
 笈	jí
@@ -17380,12 +17380,12 @@
 笱	gǒu
 笲	fán
 笳	jiā
-笴	gǎn
+笴	gǎn gě
 笵	fàn
 笶	shǐ
 笷	mǎo
 笸	pǒ
-笹	shì
+笹	shì tì
 笺	jiān
 笻	qióng
 笼	lóng lǒng
@@ -17486,14 +17486,14 @@
 箛	gū
 箜	kōng
 箝	qián
-箞	qiān
+箞	qiān quān
 箟	jùn
 箠	chuí zhuī
 管	guǎn
 箢	yuān wǎn
 箣	cè
 箤	zú
-箥	bǒ
+箥	bǒ pǒ
 箦	zé
 箧	qiè
 箨	tuò
@@ -17565,9 +17565,9 @@
 篪	chí
 篫	zhù
 篬	qiāng cāng
-篭	lóng
+篭	lóng lǒng
 篮	lán
-篯	jiān
+篯	jiān jiǎn
 篰	bù
 篱	lí
 篲	huì suì
@@ -17577,7 +17577,7 @@
 篶	yān
 篷	péng
 篸	cǎn cēn zān
-篹	zhuàn suǎn zuǎn
+篹	zhuàn suǎn zuǎn zuàn
 篺	pí
 篻	piǎo biāo
 篼	dōu
@@ -17603,14 +17603,14 @@
 簐	niǎn
 簑	suō
 簒	cuàn
-簓	diāo
+簓	diāo sā lā
 簔	suō
 簕	lè
 簖	duàn
 簗	zhù
 簘	xiāo
 簙	bó
-簚	mì
+簚	mì miè
 簛	shāi sī
 簜	dàng tāng
 簝	liáo
@@ -17650,7 +17650,7 @@
 簿	bù bó
 籀	zhòu
 籁	lài
-籂	shì
+籂	shì shi
 籃	lán
 籄	kuì
 籅	yú
@@ -17667,7 +17667,7 @@
 籐	téng
 籑	zhuàn zuǎn
 籒	zhòu
-籓	fān bān pān
+籓	fān bān pān biān
 籔	sǒu shǔ
 籕	zhòu
 籖	qiān
@@ -17681,7 +17681,7 @@
 籞	yù
 籟	lài
 籠	lóng lǒng
-籡	qiè
+籡	qiè shen shi sen si qie
 籢	lián
 籣	lán
 籤	qiān
@@ -17693,7 +17693,7 @@
 籪	duàn
 籫	zuǎn
 籬	lí
-籭	sī
+籭	sī shāi
 籮	luó
 籯	yíng
 籰	yuè
@@ -17711,7 +17711,7 @@
 籼	xiān
 籽	zǐ
 籾	ní
-籿	cùn
+籿	cùn cun
 粀	zhàng
 粁	qiān
 粂	zhāi
@@ -17734,7 +17734,7 @@
 粓	gān
 粔	jù
 粕	pò
-粖	mò
+粖	mò yù
 粗	cū
 粘	zhān nián
 粙	zhòu
@@ -17778,7 +17778,7 @@
 粿	guǒ huà
 糀	huā
 糁	sǎn shēn
-糂	sǎn
+糂	sǎn shēn
 糃	táng
 糄	biǎn biān
 糅	róu
@@ -17795,7 +17795,7 @@
 糐	fū
 糑	nuò
 糒	bèi
-糓	gǔ
+糓	gǔ gòu
 糔	xiǔ
 糕	gāo
 糖	táng
@@ -17811,14 +17811,14 @@
 糠	kāng
 糡	jiàng
 糢	mó
-糣	sǎn
+糣	sǎn shēn
 糤	sǎn
 糥	nuò
 糦	xī
 糧	liáng
 糨	jiàng jiāng
 糩	kuài
-糪	bò
+糪	bò bó
 糫	huán
 糬	shǔ
 糭	zòng
@@ -17839,9 +17839,9 @@
 糼	gōng
 糽	zhěng zhēng
 糾	jiū jiǎo
-糿	yòu
+糿	yòu gōng
 紀	jì jǐ
-紁	chà
+紁	chà chǎ
 紂	zhòu
 紃	xún
 約	yuē yāo yào dì
@@ -17935,7 +17935,7 @@
 絜	jié xié qià jiá qì
 絝	kù
 絞	jiǎo xiáo jiào
-絟	quán
+絟	quán shuān
 絠	gǎi ǎi
 絡	luò lào
 絢	xuàn xún
@@ -17947,7 +17947,7 @@
 絨	róng
 絩	tiào diào dào
 絪	yīn
-絫	lěi
+絫	lěi lèi léi
 絬	xiè
 絭	juàn
 絮	xù chù nǜ nà
@@ -17975,7 +17975,7 @@
 綄	huán huàn wàn
 綅	qīn xiān
 綆	gěng bǐng
-綇	xiǔ
+綇	xiǔ xū
 綈	tí tì
 綉	tòu xiù
 綊	xié
@@ -17995,20 +17995,20 @@
 綘	féng
 継	jì
 続	xù
-綛	rěn
+綛	rěn sei
 綜	zōng zèng zòng
-綝	chēn shēn
+綝	chēn shēn lín
 綞	duǒ
 綟	lì liè
 綠	lǜ
-綡	liáng
+綡	liáng jīng
 綢	chóu tāo diào
 綣	quǎn
 綤	shào
 綥	qí
 綦	qí qì
 綧	zhǔn zhùn
-綨	qí
+綨	qí jī
 綩	wǎn
 綪	qiàn qīng zhēng
 綫	xiàn
@@ -18019,7 +18019,7 @@
 綰	wǎn
 綱	gāng
 網	wǎng
-綳	bēng
+綳	bēng běng bèng
 綴	zhuì chuò
 綵	cǎi
 綶	guǒ
@@ -18033,7 +18033,7 @@
 綾	líng
 綿	mián
 緀	qī
-緁	qiè
+緁	qiè jī
 緂	tián tǎn chān
 緃	zōng
 緄	gǔn hùn hún
@@ -18075,12 +18075,12 @@
 編	biān biǎn biàn
 緩	huǎn
 緪	gēng gèng
-緫	cōng
+緫	cōng zǒng
 緬	miǎn
 緭	wèi
 緮	fù
 緯	wěi
-緰	tóu xū yú
+緰	tóu xū yú tōu shū
 緱	gōu
 緲	miǎo
 緳	xié
@@ -18090,20 +18090,20 @@
 緷	yùn gǔn
 緸	yīn
 緹	tí
-緺	guā
+緺	guā wō
 緻	zhì
-緼	yùn wēn
+緼	yùn wēn yūn
 緽	chēng
 緾	chán
 緿	dài
-縀	xiá
+縀	xiá xié
 縁	yuán
 縂	zǒng
 縃	xū
 縄	shéng
-縅	wēi
-縆	gēng
-縇	xuān
+縅	wēi oǔ duō xī
+縆	gēng gèng
+縇	xuān se ne
 縈	yíng
 縉	jìn
 縊	yì
@@ -18117,10 +18117,10 @@
 縒	cī cuò suǒ
 縓	quán
 縔	shuǎng
-縕	yùn
+縕	yùn yūn wēn
 縖	xiá
 縗	cuī suī shuāi
-縘	xī
+縘	xī xì
 縙	róng rǒng ròng
 縚	tāo
 縛	fù
@@ -18136,7 +18136,7 @@
 縥	zhěn
 縦	zòng
 縧	tāo
-縨	huǎng
+縨	huǎng ho ro
 縩	cài
 縪	bì
 縫	fèng féng
@@ -18158,7 +18158,7 @@
 縻	mí
 縼	xuàn
 總	zǒng zōng cōng
-績	jī
+績	jī jì
 縿	shān xiān xiāo sāo cǎn
 繀	suì cuǐ
 繁	fán pó pán
@@ -18169,10 +18169,10 @@
 繆	móu jiū miù mù miào liáo liǎo liào lù
 繇	yáo yóu zhòu
 繈	qiǎng
-繉	hún
+繉	hún shéng
 繊	xiān
 繋	jì
-繌	zōng
+繌	zōng zòng
 繍	xiù
 繎	rán
 繏	xuàn
@@ -18184,11 +18184,11 @@
 繕	shàn
 繖	sǎn
 繗	lín
-繘	yù jué
+繘	yù jué jú
 繙	fān fán
 繚	liáo rǎo
-繛	chuò
-繜	zūn
+繛	chuò chuō
+繜	zūn zǔn
 繝	jiàn
 繞	rào rǎo
 繟	chǎn chán
@@ -18218,7 +18218,7 @@
 繷	nǒng
 繸	suì
 繹	yì shì
-繺	shǎi
+繺	shǎi shā
 繻	xū rú
 繼	jì
 繽	bīn
@@ -18227,12 +18227,12 @@
 纀	pú fú
 纁	xūn
 纂	zuǎn
-纃	qí
+纃	qí zī
 纄	péng
 纅	yào lì
 纆	mò
 纇	lèi
-纈	xié
+纈	xié xiè
 纉	zuǎn
 纊	kuàng
 纋	yōu
@@ -18240,7 +18240,7 @@
 纍	léi lěi lèi
 纎	xiān
 纏	chán
-纐	jiǎo
+纐	jiǎo ko
 纑	lú
 纒	chán
 纓	yīng
@@ -18272,12 +18272,12 @@
 纭	yún
 纮	hóng
 纯	chún
-纰	pī
+纰	pī pí bǐ
 纱	shā
 纲	gāng
 纳	nà
 纴	rèn
-纵	zòng
+纵	zòng zǒng
 纶	lún guān
 纷	fēn
 纸	zhǐ
@@ -18295,7 +18295,7 @@
 组	zǔ
 绅	shēn
 细	xì
-织	zhī
+织	zhī zhì
 终	zhōng
 绉	zhòu
 绊	bàn
@@ -18362,8 +18362,8 @@
 缇	tí
 缈	miǎo
 缉	jī qī
-缊	yūn yùn
-缋	huì
+缊	yūn yùn wēn
+缋	huì huí
 缌	sī
 缍	duǒ
 缎	duàn
@@ -18382,7 +18382,7 @@
 缛	rù
 缜	zhěn
 缝	fèng féng
-缞	cuī
+缞	cuī suī shuāi
 缟	gǎo
 缠	chán
 缡	lí
@@ -18394,7 +18394,7 @@
 缧	léi
 缨	yīng
 缩	suō sù
-缪	móu miào miù
+缪	móu miào miù mù liǎo
 缫	sāo
 缬	xié
 缭	liáo
@@ -18416,7 +18416,7 @@
 缽	bō
 缾	píng
 缿	xiàng
-罀	zhào
+罀	zhào te yo
 罁	gāng
 罂	yīng
 罃	yīng
@@ -18435,10 +18435,10 @@
 罐	guàn
 网	wǎng
 罒	wǎng
-罓	gāng
+罓	gāng wǎng
 罔	wǎng wáng
 罕	hǎn hàn
-罖	luó
+罖	luó ra
 罗	luó luō
 罘	fú
 罙	shēn
@@ -18450,12 +18450,12 @@
 罟	gǔ
 罠	mín
 罡	gāng
-罢	bà ba
+罢	bà ba pí
 罣	guà
 罤	tí kūn
 罥	juàn
 罦	fú
-罧	shèn
+罧	shèn shēn
 罨	yǎn
 罩	zhào
 罪	zuì
@@ -18490,13 +18490,13 @@
 羇	jī
 羈	jī
 羉	luán
-羊	yáng
+羊	yáng xiáng
 羋	mǐ miē
 羌	qiāng
 羍	dá
 美	měi
 羏	yáng xiáng
-羐	yǒu
+羐	yǒu líng
 羑	yǒu
 羒	fén
 羓	bā
@@ -18522,8 +18522,8 @@
 羧	suō zuī
 羨	xiàn
 義	yì yí xī
-羪	yǎng
-羫	qiāng kàng
+羪	yǎng yōu
+羫	qiāng kàng kòng
 羬	qián xián yán
 羭	yú
 羮	gēng
@@ -18542,7 +18542,7 @@
 羻	qiàng
 羼	chàn
 羽	yǔ hù
-羾	gòng
+羾	gòng hóng
 羿	yì
 翀	chōng
 翁	wēng wěng
@@ -18555,13 +18555,13 @@
 翈	xiá
 翉	běn
 翊	yì
-翋	lā
+翋	lā là
 翌	yì
 翍	pī bì pō
 翎	líng
 翏	liù lù
 翐	zhì
-翑	qú
+翑	qú yù
 習	xí
 翓	xié
 翔	xiáng
@@ -18635,7 +18635,7 @@
 耘	yún
 耙	bà pá
 耚	pī
-耛	yí chí
+耛	yí chí sì
 耜	sì
 耝	qù chú
 耞	jiā
@@ -18673,7 +18673,7 @@
 耾	hóng
 耿	gěng
 聀	zhí
-聁	pàn
+聁	pàn uu
 聂	niè
 聃	dān
 聄	zhěn
@@ -18700,13 +18700,13 @@
 聙	jīng
 聚	jù
 聛	bǐ
-聜	dǐ
+聜	dǐ zhì
 聝	guó
 聞	wén wèn
 聟	xù
 聠	pīng
 聡	cōng
-聢	dìng
+聢	dìng xī kā lī
 聣	ní
 聤	tíng
 聥	jǔ
@@ -18716,7 +18716,7 @@
 聩	kuì
 聪	cōng
 聫	lián
-聬	wěng
+聬	wěng wēng
 聭	kuì
 聮	lián
 聯	lián
@@ -18761,12 +18761,12 @@
 肖	xiào xiāo
 肗	rǔ
 肘	zhǒu
-肙	yuàn
+肙	yuàn yuān
 肚	dù dǔ
 肛	gāng
 肜	róng chēn
 肝	gān
-肞	chā
+肞	chā chāi
 肟	wò
 肠	cháng
 股	gǔ
@@ -18774,9 +18774,9 @@
 肣	hán hàn qín
 肤	fū
 肥	féi bǐ
-肦	fén
+肦	fén bān
 肧	pēi
-肨	pàng pāng fēng
+肨	pàng pāng fēng pán pàn
 肩	jiān xián
 肪	fáng
 肫	zhūn chún tún zhuō
@@ -18790,7 +18790,7 @@
 肳	wěn
 肴	yáo
 肵	qí
-肶	pí bì
+肶	pí bì bǐ
 肷	qiǎn xù
 肸	xī bì
 肹	xī
@@ -18816,7 +18816,7 @@
 胍	guā gū hù
 胎	tāi
 胏	zǐ fèi
-胐	fěi
+胐	fěi kū
 胑	zhī
 胒	nì
 胓	píng pēng
@@ -18834,7 +18834,7 @@
 胟	mǔ
 胠	qū
 胡	hú
-胢	kē
+胢	kē qià
 胣	chǐ
 胤	yìn
 胥	xū xǔ
@@ -18892,7 +18892,7 @@
 脙	xiū
 脚	jiǎo jué
 脛	jìng kēng
-脜	yǒu
+脜	yǒu róu
 脝	hēng
 脞	cuǒ qiē
 脟	liè luán pāo
@@ -18901,7 +18901,7 @@
 脢	méi
 脣	chún
 脤	shèn
-脥	qiǎn qū jié
+脥	qiǎn qū jié jiá
 脦	te tè de
 脧	juān zuī
 脨	cù jí
@@ -18922,7 +18922,7 @@
 脷	lì
 脸	liǎn
 脹	zhàng cháng
-脺	cuì suì
+脺	cuì suì cuī
 脻	jiē
 脼	liǎng lǎng
 脽	shuí
@@ -19022,7 +19022,7 @@
 膛	táng tāng
 膜	mó
 膝	xī
-膞	zhuān zhuǎn chuǎn chún
+膞	zhuān zhuǎn chuǎn chún chuán
 膟	lǜ
 膠	jiāo jiǎo háo nǎo
 膡	yìng
@@ -19192,7 +19192,7 @@
 艅	yú
 艆	láng
 艇	tǐng
-艈	yù
+艈	yù uu
 艉	wěi
 艊	bó
 艋	měng
@@ -19213,7 +19213,7 @@
 艚	cáo
 艛	lóu
 艜	dài
-艝	xuě
+艝	xuě sō rī
 艞	yào tiào
 艟	chōng zhuàng tóng
 艠	dēng
@@ -19241,7 +19241,7 @@
 艶	yàn
 艷	yàn
 艸	cǎo
-艹	cǎo
+艹	cǎo ǎo
 艺	yì
 艻	lè jí
 艼	tīng dǐng
@@ -19249,7 +19249,7 @@
 艾	ài yì
 艿	nǎi réng rèng
 芀	tiáo
-芁	jiāo
+芁	jiāo qiú
 节	jié jiē
 芃	péng
 芄	wán
@@ -19298,7 +19298,7 @@
 芯	xīn xìn
 芰	jì
 花	huā
-芲	huā
+芲	huā lún
 芳	fāng
 芴	wù hū
 芵	jué
@@ -19308,17 +19308,17 @@
 芹	qín
 芺	ǎo
 芻	chú zōu
-芼	mào
+芼	mào máo
 芽	yá
 芾	fèi fú
-芿	rèng
+芿	rèng réng
 苀	háng
 苁	cōng
-苂	yín
+苂	yín chán
 苃	yǒu
 苄	biàn
 苅	yì
-苆	qiē
+苆	qiē sū sā
 苇	wěi
 苈	lì
 苉	pǐ
@@ -19327,7 +19327,7 @@
 苌	cháng
 苍	cāng
 苎	zhù
-苏	sū
+苏	sū sù
 苐	tí dì
 苑	yuàn yuān yù yùn
 苒	rǎn
@@ -19398,7 +19398,7 @@
 茓	xué
 茔	yíng
 茕	qióng
-茖	gé luò
+茖	gé luò gè
 茗	míng
 茘	lì
 茙	róng
@@ -19417,7 +19417,7 @@
 茦	cì
 茧	jiǎn chóng
 茨	cí
-茩	gòu
+茩	gòu hòu
 茪	guāng
 茫	máng huǎng
 茬	chá chí
@@ -19526,7 +19526,7 @@
 莓	méi
 莔	méng xí qǐng
 莕	xìng
-莖	jīng yīng
+莖	jīng yīng jìng
 莗	chē
 莘	shēn xīn
 莙	jūn
@@ -19557,13 +19557,13 @@
 莲	lián
 莳	shí shì
 莴	wō
-莵	tù
-莶	xiān
+莵	tù tú
+莶	xiān liǎn
 获	huò
 莸	yóu
 莹	yíng
 莺	yīng
-莻	gòng
+莻	gòng nū xi
 莼	chún
 莽	mǎng máng
 莾	mǎng
@@ -19627,7 +19627,7 @@
 菸	yān yū yù
 菹	jū zū jù
 菺	jiān
-菻	lǐn
+菻	lǐn má
 菼	tǎn
 菽	shū jiāo
 菾	tián tiàn
@@ -19657,7 +19657,7 @@
 萖	wǎn
 萗	cè
 萘	nài
-萙	zhěn
+萙	zhěn kǔ tā bī
 萚	tuò
 萛	jiū
 萜	tiē
@@ -19675,7 +19675,7 @@
 萨	sà
 萩	qiū jiāo
 萪	kē
-萫	xiàng
+萫	xiàng xiāng
 萬	wàn
 萭	yǔ jǔ
 萮	yú yǔ yù
@@ -19717,7 +19717,7 @@
 葒	hóng
 葓	hóng
 葔	hóu
-葕	yàn
+葕	yàn xìng
 葖	tū
 著	zhù zhe zhuó chú zhāo zháo
 葘	zī
@@ -19765,11 +19765,11 @@
 蒂	dì
 蒃	zhuàn
 蒄	guān
-蒅	rǎn
+蒅	rǎn sū kū mō
 蒆	xuē
 蒇	chǎn
 蒈	kǎi
-蒉	kuì
+蒉	kuì kuài
 蒊	huā
 蒋	jiǎng
 蒌	lóu
@@ -19835,7 +19835,7 @@
 蓈	láng
 蓉	róng
 蓊	wěng
-蓋	gài gě
+蓋	gài gě hé
 蓌	cuò
 蓍	shī
 蓎	táng
@@ -19849,7 +19849,7 @@
 蓖	bì
 蓗	zǒng
 蓘	gǔn
-蓙	zuò
+蓙	zuò gō zhā
 蓚	tiáo
 蓛	cè
 蓜	pèi
@@ -19887,7 +19887,7 @@
 蓼	liǎo lù lǎo liǔ
 蓽	bì
 蓾	lǔ
-蓿	xu sù
+蓿	xu sù xù
 蔀	bù
 蔁	zhāng
 蔂	léi
@@ -19906,7 +19906,7 @@
 蔏	shāng
 蔐	dí
 蔑	miè
-蔒	xūn
+蔒	xūn hūn
 蔓	màn mán wàn
 蔔	bó bo
 蔕	dì dài chài
@@ -19941,7 +19941,7 @@
 蔲	kòu
 蔳	qiàn
 蔴	má
-蔵	zāng cáng
+蔵	zāng cáng zàng
 蔶	zé
 蔷	qiáng
 蔸	dōu
@@ -19967,7 +19967,7 @@
 蕌	lěi
 蕍	yú
 蕎	qiáo jiāo
-蕏	chú
+蕏	chú zhū
 蕐	huá
 蕑	jiān
 蕒	mǎi
@@ -19999,7 +19999,7 @@
 蕬	sī
 蕭	xiāo
 蕮	xì
-蕯	lóng
+蕯	lóng sà
 蕰	wēn yùn
 蕱	shāo
 蕲	qí
@@ -20092,13 +20092,13 @@
 藉	jí jiè
 藊	biǎn
 藋	diào dí zhuó
-藌	mì
+藌	mì mí
 藍	lán la
 藎	jìn
 藏	cáng zàng zāng
 藐	miǎo mò
 藑	qióng
-藒	qiè
+藒	qiè qì
 藓	xiǎn
 藔	liáo
 藕	ǒu
@@ -20117,7 +20117,7 @@
 藢	zhǐ
 藣	bēi
 藤	téng
-藥	yào shuò lüè
+藥	yào shuò lüè yuè
 藦	mò mó
 藧	huàn
 藨	biāo pāo
@@ -20156,7 +20156,7 @@
 蘉	méng máng
 蘊	yùn
 蘋	píng pín
-蘌	yǔ
+蘌	yǔ yù
 蘍	xūn
 蘎	jì
 蘏	jiōng
@@ -20182,17 +20182,17 @@
 蘣	tǒu
 蘤	huā
 蘥	yuè
-蘦	líng
+蘦	líng lìng
 蘧	qú jù
 蘨	yáo
 蘩	fán
-蘪	méi
-蘫	hàn làn
+蘪	méi mí
+蘫	hàn làn lán
 蘬	kuī huǐ guī
 蘭	lán
 蘮	jì
 蘯	dàng
-蘰	màn
+蘰	màn te su
 蘱	lèi
 蘲	léi
 蘳	huī
@@ -20212,7 +20212,7 @@
 虁	kuí
 虂	lù
 虃	jiān
-虄	sà
+虄	sà sǎ ri
 虅	téng
 虆	léi
 虇	quǎn
@@ -20258,11 +20258,11 @@
 虯	qiú
 虰	dīng chēng
 虱	shī
-虲	xiā
+虲	xiā uu
 虳	jué
 虴	zhé
 虵	shé yě
-虶	yū
+虶	yū yú
 虷	hán gān
 虸	zǐ
 虹	hóng jiàng hòng gòng
@@ -20318,14 +20318,14 @@
 蚫	bào páo
 蚬	xiǎn
 蚭	ní
-蚮	dài
+蚮	dài dé
 蚯	qiū
 蚰	yóu zhú
 蚱	zhà
 蚲	píng
 蚳	chí chī dì
 蚴	yòu yǒu niù
-蚵	hé kè
+蚵	hé kè kē
 蚶	hān hán
 蚷	jù
 蚸	lì
@@ -20339,7 +20339,7 @@
 蛀	zhù
 蛁	diāo
 蛂	bié
-蛃	bǐng
+蛃	bǐng bīng
 蛄	gū gǔ
 蛅	zhān
 蛆	qū jū
@@ -20348,7 +20348,7 @@
 蛉	líng
 蛊	gǔ
 蛋	dàn
-蛌	gǔ
+蛌	gǔ tún
 蛍	yíng
 蛎	lì
 蛏	chēng
@@ -20383,13 +20383,13 @@
 蛬	qióng
 蛭	zhì
 蛮	mán
-蛯	lǎo
+蛯	lǎo ē bì
 蛰	zhé
 蛱	jiá
 蛲	náo
 蛳	sī
 蛴	qí
-蛵	xīng
+蛵	xīng xíng
 蛶	jiè
 蛷	qiú
 蛸	shāo xiāo
@@ -20410,7 +20410,7 @@
 蜇	zhē zhé
 蜈	wú
 蜉	fú
-蜊	lí
+蜊	lí lì
 蜋	láng liáng
 蜌	bì
 蜍	chú yú
@@ -20425,7 +20425,7 @@
 蜖	huí
 蜗	wō
 蜘	zhī
-蜙	sōng
+蜙	sōng zhōng
 蜚	fēi fěi pèi bèi
 蜛	jū
 蜜	mì
@@ -20474,7 +20474,7 @@
 蝇	yíng
 蝈	guō
 蝉	chán
-蝊	dìng
+蝊	dìng uu
 蝋	là
 蝌	kē
 蝍	jié jí
@@ -20509,7 +20509,7 @@
 蝪	tāng
 蝫	zhū
 蝬	zōng
-蝭	tí chí
+蝭	tí chí dì
 蝮	fù
 蝯	yuán
 蝰	kuí
@@ -20529,7 +20529,7 @@
 蝾	róng
 蝿	yíng
 螀	jiāng
-螁	tuì
+螁	tuì bān
 螂	láng
 螃	páng bǎng
 螄	sī
@@ -20539,7 +20539,7 @@
 螈	yuán
 螉	wēng
 螊	lián
-螋	sōu
+螋	sōu sǒu
 螌	bān pán huàn
 融	róng
 螎	róng
@@ -20549,7 +20549,7 @@
 螒	hàn
 螓	qín
 螔	yí sī
-螕	bī pī
+螕	bī pī pí
 螖	huá
 螗	táng
 螘	yǐ
@@ -20557,7 +20557,7 @@
 螚	nài nái něng
 螛	hé xiá
 螜	hú
-螝	guī huǐ
+螝	guī huǐ guì
 螞	mǎ mā mà
 螟	míng
 螠	yì
@@ -20608,7 +20608,7 @@
 蟍	lí
 蟎	mǎn
 蟏	xiāo
-蟐	cháng
+蟐	cháng chán
 蟑	zhāng
 蟒	mǎng měng
 蟓	xiàng
@@ -20630,7 +20630,7 @@
 蟣	jǐ qí
 蟤	zhuān
 蟥	huáng
-蟦	féi bēn
+蟦	féi bēn fèi
 蟧	láo liáo
 蟨	jué
 蟩	jué
@@ -20648,7 +20648,7 @@
 蟵	chú
 蟶	chēng
 蟷	dāng
-蟸	lǐ
+蟸	lǐ lí
 蟹	xiè
 蟺	shàn dàn chán tuó
 蟻	yǐ jǐ
@@ -20719,7 +20719,7 @@
 蠼	qú jué
 蠽	jié
 蠾	zhú shú
-蠿	zhuō
+蠿	zhuō zhuó
 血	xuè xiě
 衁	huāng
 衂	nǜ
@@ -20728,8 +20728,8 @@
 衅	xìn
 衆	zhòng zhōng
 衇	mài
-衈	èr
-衉	kā
+衈	èr ěr
+衉	kā kè
 衊	miè
 衋	xì
 行	xíng háng héng xìng hàng
@@ -20762,7 +20762,7 @@
 衧	yú
 表	biǎo
 衩	chǎ chà
-衪	yí
+衪	yí yì
 衫	shān
 衬	chèn
 衭	fū
@@ -20773,7 +20773,7 @@
 衲	nà
 衳	zhōng
 衴	dǎn
-衵	yì
+衵	yì rì
 衶	zhòng
 衷	zhōng zhòng
 衸	jiè
@@ -20793,7 +20793,7 @@
 袆	huī
 袇	rán
 袈	jiā
-袉	tuó tuǒ
+袉	tuó tuǒ tuō
 袊	lǐng líng
 袋	dài
 袌	bào páo pào
@@ -20803,7 +20803,7 @@
 袐	bì
 袑	shào
 袒	tǎn zhàn
-袓	jù jiě
+袓	jù jiě jiē
 袔	hè kè kuǎ
 袕	xué
 袖	xiù
@@ -20838,7 +20838,7 @@
 袳	chǐ qǐ duǒ nuǒ
 袴	kù
 袵	rèn
-袶	jiàng
+袶	jiàng péng
 袷	jiá qiā jiā jié
 袸	jiàn zùn
 袹	bó mò
@@ -20851,7 +20851,7 @@
 裀	yīn
 裁	cái
 裂	liè liě
-裃	kǎ
+裃	kǎ kā mī xī mō
 裄	háng
 装	zhuāng
 裆	dāng
@@ -20886,7 +20886,7 @@
 裣	liǎn
 裤	kù
 裥	jiǎn
-裦	fóu
+裦	fóu bāo
 裧	chān chàn tǎn
 裨	bì pí
 裩	kūn
@@ -20942,13 +20942,13 @@
 褛	lǚ
 褜	páo
 褝	dān
-褞	yǔn wēn
+褞	yǔn wēn yùn
 褟	tā
 褠	gōu
 褡	dā
 褢	huái
 褣	róng
-褤	yuàn
+褤	yuàn yuán
 褥	rù nù
 褦	nài
 褧	jiǒng
@@ -20981,7 +20981,7 @@
 襂	sēn shān
 襃	bāo póu
 襄	xiāng
-襅	bì
+襅	bì qǐ hā yā
 襆	fú pú
 襇	jiǎn
 襈	zhuàn juàn
@@ -21024,14 +21024,14 @@
 襭	xié
 襮	bó
 襯	chèn
-襰	lài
+襰	lài lǎi
 襱	lóng lòng
 襲	xí
 襳	xiān shān
 襴	lán
 襵	zhě zhé
 襶	dài
-襷	jǔ
+襷	jǔ tā sī kī
 襸	zàn cuán
 襹	shī
 襺	jiǎn
@@ -21040,23 +21040,23 @@
 襽	lán
 襾	yà
 西	xī
-覀	xī
+覀	xī yà
 要	yào yāo yǎo
 覂	fěng bǎn
 覃	tán qín yǎn
 覄	fù
 覅	fiào
 覆	fù
-覇	bà
+覇	bà pò
 覈	hé
 覉	jī
 覊	jī
 見	jiàn xiàn
-覌	guān
+覌	guān guàn
 覍	biàn
 覎	yàn
 規	guī guì xù
-覐	jué
+覐	jué jiào
 覑	piǎn
 覒	mào
 覓	mì
@@ -21065,15 +21065,15 @@
 視	shì
 覗	sì
 覘	chān dān jī
-覙	luó
-覚	jué
+覙	luó zhěn
+覚	jué jiào
 覛	mì
 覜	tiào
 覝	lián
 覞	yào
 覟	zhì
 覠	jūn
-覡	xí
+覡	xí xī
 覢	shǎn
 覣	wēi
 覤	xì
@@ -21086,17 +21086,17 @@
 覫	pǎng
 覬	jì
 覭	míng
-覮	yíng
+覮	yíng yǐng
 覯	gòu
 覰	qū qù
 覱	zhàn zhān
 覲	jìn
-観	guān
-覴	dēng
+観	guān guàn
+覴	dēng dèng
 覵	jiàn biǎn
 覶	luó luǎn
-覷	qù
-覸	jiān
+覷	qù qū
+覸	jiān jiàn
 覹	wéi
 覺	jué jiào
 覻	qū qù
@@ -21143,14 +21143,14 @@
 觤	guǐ
 觥	gōng
 触	chù
-觧	jiě jiè
+觧	jiě jiè xiè
 觨	hùn
 觩	qiú
 觪	xīng
 觫	sù
 觬	ní
 觭	jī qǐ qí
-觮	lù
+觮	lù jué
 觯	zhì
 觰	zhā dǎ zhǎ
 觱	bì
@@ -21217,7 +21217,7 @@
 訮	yán
 訯	sǎ sà
 訰	zhùn zhūn
-許	xǔ hǔ
+許	xǔ hǔ xū
 訲	yì
 訳	yì
 訴	sù
@@ -21290,7 +21290,7 @@
 詷	tóng dòng
 詸	mí
 詹	zhān dàn
-詺	mìng
+詺	mìng míng
 詻	è lüè luò
 詼	huī
 詽	yán
@@ -21303,7 +21303,7 @@
 誄	lěi
 誅	zhū
 誆	kuāng
-誇	kuā qù
+誇	kuā qù kuà
 誈	wū
 誉	yù
 誊	téng
@@ -21318,7 +21318,7 @@
 誓	shì
 誔	tǐng
 誕	dàn
-誖	bèi
+誖	bèi bó
 誗	chán
 誘	yòu
 誙	kēng
@@ -21338,7 +21338,7 @@
 誧	bū
 誨	huì
 誩	jìng
-說	shuō
+說	shuō shuì yuè
 誫	zhèn
 説	shuō shuì yuè tuō
 読	dú
@@ -21386,7 +21386,7 @@
 諗	shěn niè
 諘	biǎo
 諙	huà
-諚	pián
+諚	pián biàn
 諛	yú
 諜	dié xiè
 諝	xū
@@ -21432,7 +21432,7 @@
 謅	zhōu chōu chǎo
 謆	shàn
 謇	jiǎn
-謈	pó páo
+謈	pó páo bó
 謉	kuì duǐ tuí guǐ
 謊	huǎng
 謋	huò
@@ -21515,7 +21515,7 @@
 識	shí shì zhì
 譙	qiào qiáo
 譚	tán
-譛	zèn
+譛	zèn jiàn
 譜	pǔ
 譝	shéng
 譞	xuān
@@ -21528,7 +21528,7 @@
 譥	jiào
 警	jǐng
 譧	zhàn lián
-譨	náng nóu
+譨	náng nóu nóng
 譩	yī
 譪	ǎi
 譫	zhān
@@ -21539,7 +21539,7 @@
 議	yì
 譱	shàn
 譲	ràng
-譳	nòu
+譳	nòu ròu
 譴	qiǎn
 譵	duì
 譶	tà
@@ -21548,13 +21548,13 @@
 譹	háo
 譺	ài yǐ nǐ yì yí
 譻	yīng
-譼	jiàn
+譼	jiàn jiān
 譽	yù
 譾	jiǎn
 譿	huì
 讀	dú dòu
 讁	zhé
-讂	xuàn
+讂	xuàn juàn xuān
 讃	zàn
 讄	lěi
 讅	shěn
@@ -21634,7 +21634,7 @@
 诏	zhào
 诐	bì
 译	yì
-诒	yí
+诒	yí dài
 诓	kuāng
 诔	lěi
 试	shì
@@ -21654,11 +21654,11 @@
 诣	yì
 诤	zhèng
 该	gāi
-详	xiáng
+详	xiáng yáng
 诧	chà
 诨	hùn
 诩	xǔ
-诪	zhōu
+诪	zhōu chóu
 诫	jiè
 诬	wū
 语	yǔ yù
@@ -21670,7 +21670,7 @@
 诳	kuáng
 说	shuō shuì yuè
 诵	sòng
-诶	éi
+诶	éi ēi ěi èi xī
 请	qǐng
 诸	zhū
 诹	zōu
@@ -21683,7 +21683,7 @@
 谀	yú
 谁	shuí shéi
 谂	shěn
-调	diào tiáo
+调	diào tiáo zhōu
 谄	chǎn
 谅	liàng
 谆	zhūn
@@ -21783,7 +21783,7 @@
 豤	kěn kūn
 豥	gāi
 豦	jù
-豧	fū fù pū
+豧	fū fù pū fú
 豨	xī
 豩	bīn huān
 豪	háo
@@ -21831,7 +21831,7 @@
 貔	pí
 貕	xī
 貖	yì
-貗	jù yú
+貗	jù yú lóu
 貘	mò
 貙	chū
 貚	tán
@@ -21839,11 +21839,11 @@
 貜	jué
 貝	bèi
 貞	zhēn zhēng
-貟	yuán
+貟	yuán yún yùn
 負	fù
 財	cái
 貢	gòng
-貣	tè
+貣	tè dài
 貤	yí yì
 貥	háng
 貦	wán
@@ -21888,7 +21888,7 @@
 賍	zāng
 賎	jiàn
 賏	yīng
-賐	xùn
+賐	xùn jùn
 賑	zhèn
 賒	shē shā
 賓	bīn
@@ -21911,7 +21911,7 @@
 賤	jiàn
 賥	suì
 賦	fù
-賧	tàn
+賧	tàn dǎn
 賨	cóng
 賩	cóng
 質	zhì
@@ -21919,7 +21919,7 @@
 賬	zhàng
 賭	dǔ
 賮	jìn
-賯	xiōng
+賯	xiōng mín
 賰	chǔn
 賱	yǔn
 賲	bǎo
@@ -21939,7 +21939,7 @@
 贀	yì
 贁	bài
 贂	chěn
-贃	wàn
+贃	wàn zhuàn
 贄	zhì zhí
 贅	zhuì
 贆	biāo
@@ -22075,7 +22075,7 @@
 趈	zhān
 趉	jué jú
 越	yuè huó
-趋	qū
+趋	qū cù
 趌	jí jié
 趍	chí qū
 趎	chú
@@ -22096,7 +22096,7 @@
 趝	jiàn
 趞	què qì jí
 趟	tàng zhēng zhèng chéng tāng
-趠	chuò chào tiào zhuó
+趠	chuò chào tiào zhuó chuō
 趡	cuǐ wěi jù
 趢	lù
 趣	qù cù qū cǒu zōu
@@ -22112,13 +22112,13 @@
 趭	jiào
 趮	zào
 趯	tì yuè yào
-趰	ěr
+趰	ěr er
 趱	zǎn
 趲	zǎn zū
 足	zú jù
 趴	pā
 趵	bào bō zhuó chuò páo
-趶	kù wū
+趶	kù wū kuà wù
 趷	kē
 趸	dǔn
 趹	jué guì
@@ -22129,7 +22129,7 @@
 趾	zhǐ
 趿	tā sà qì
 跀	yuè
-跁	bà pá
+跁	bà pá páo
 跂	qí qǐ qì jī zhī
 跃	yuè
 跄	qiāng qiàng
@@ -22153,7 +22153,7 @@
 跖	zhí
 跗	fū fù
 跘	pán bàn
-跙	jù qū qiě zhù qiè
+跙	jù qū qiě zhù qiè jū
 跚	shān
 跛	bǒ bì pō
 跜	ní
@@ -22161,7 +22161,7 @@
 跞	lì luò
 跟	gēn
 跠	yí
-跡	jī
+跡	jī jì
 跢	duò dài duō chí
 跣	xiǎn xiān sǔn
 跤	jiāo qiāo
@@ -22192,7 +22192,7 @@
 跽	jì
 跾	shū chōu
 跿	tú duó chuō
-踀	chù cù
+踀	chù cù chuò
 踁	jìng kēng
 踂	niè
 踃	xiāo qiào
@@ -22247,7 +22247,7 @@
 踴	yǒng
 踵	zhǒng zhòng
 踶	dì zhì tí chí shì
-踷	zhǎ
+踷	zhǎ zhě
 踸	chěn
 踹	chuài shuàn duàn chuǎn
 踺	jiàn
@@ -22255,7 +22255,7 @@
 踼	táng tǎng shāng
 踽	jǔ
 踾	fú bì
-踿	zú
+踿	zú cù
 蹀	dié
 蹁	pián
 蹂	róu rǒu
@@ -22287,7 +22287,7 @@
 蹜	sù
 蹝	xǐ
 蹞	kuǐ
-蹟	jī
+蹟	jī jì
 蹠	zhí zhuó
 蹡	qiāng qiàng
 蹢	dí zhí
@@ -22313,7 +22313,7 @@
 蹶	jué juě guì
 蹷	jué
 蹸	lìn lín
-蹹	tá
+蹹	tá tà
 蹺	qiāo qiào
 蹻	juē qiāo jiǎo jué jú xuè
 蹼	pǔ
@@ -22322,7 +22322,7 @@
 蹿	cuān
 躀	guàn
 躁	zào
-躂	dá
+躂	dá tà
 躃	bì
 躄	bì
 躅	zhú zhuó
@@ -22366,23 +22366,23 @@
 身	shēn juān
 躬	gōng
 躭	dān
-躮	fēn
+躮	fēn sǎi gā lāi rē
 躯	qū
 躰	tǐ
 躱	duǒ
 躲	duǒ
 躳	gōng
 躴	láng
-躵	rěn
+躵	rěn hǎi lā wǔ
 躶	luǒ
 躷	ǎi
 躸	jī
-躹	jú
+躹	jú jū
 躺	tǎng tàng
-躻	kōng
+躻	kōng wu te su kē
 躼	lào
 躽	yǎn yàn
-躾	měi
+躾	měi xǐ tuī
 躿	kāng
 軀	qū
 軁	lóu lǚ
@@ -22392,7 +22392,7 @@
 軅	yàn
 軆	tǐ
 軇	dào
-軈	yīng
+軈	yīng yā gā tēi
 軉	yù
 車	chē jū
 軋	yà zhá gá
@@ -22403,7 +22403,7 @@
 軐	xìn xiàn
 軑	dài
 軒	xuān xiǎn xiàn hǎn jiān
-軓	fàn
+軓	fàn guǐ
 軔	rèn
 軕	shān
 軖	kuáng
@@ -22418,7 +22418,7 @@
 軟	ruǎn
 軠	kuáng
 軡	qián
-転	zhuǎn
+転	zhuǎn zhuàn
 軣	hōng
 軤	hū
 軥	qú gōu gòu jū
@@ -22443,7 +22443,7 @@
 軸	zhóu zhú zhòu
 軹	zhǐ
 軺	yáo diāo
-軻	kē
+軻	kē kě
 軼	yì dié zhé
 軽	zhì qīng
 軾	shì
@@ -22474,7 +22474,7 @@
 輗	ní yì
 輘	léng líng lèng
 輙	zhé
-輚	zhàn
+輚	zhàn hàn
 輛	liàng
 輜	zī zì
 輝	huī
@@ -22487,7 +22487,7 @@
 輤	qiàn
 輥	gǔn
 輦	niǎn liǎn
-輧	píng pēng
+輧	píng pēng peng
 輨	guǎn
 輩	bèi
 輪	lún
@@ -22509,7 +22509,7 @@
 輺	zī
 輻	fú
 輼	wēn yūn
-輽	bèn
+輽	bèn fàn
 輾	zhǎn niǎn
 輿	yú yù
 轀	wēn
@@ -22523,8 +22523,8 @@
 轈	cháo
 轉	zhuǎn zhuàn zhuǎi
 轊	wèi
-轋	hún
-轌	xuě
+轋	hún hūn
+轌	xuě xue
 轍	zhé
 轎	jiào
 轏	zhàn
@@ -22539,9 +22539,9 @@
 轘	huán huàn
 轙	yǐ
 轚	jí
-轛	zhuì
+轛	zhuì duì
 轜	ér
-轝	yù
+轝	yù yú
 轞	jiàn
 轟	hōng
 轠	léi
@@ -22634,8 +22634,8 @@
 辷	yī
 辸	réng
 边	biān bian
-辺	biān
-辻	shí
+辺	biān dào
+辻	shí shi
 込	yū
 辽	liáo
 达	dá tì tà
@@ -22647,11 +22647,11 @@
 迄	qì
 迅	xùn
 迆	yí yǐ tuó
-过	guò guō
+过	guò guō guo
 迈	mài
 迉	qī
 迊	zā
-迋	wàng guàng kuáng
+迋	wàng guàng kuáng kuāng
 迌	tù
 迍	zhūn
 迎	yíng yìng
@@ -22668,14 +22668,14 @@
 这	zhè zhèi
 迚	dá
 进	jìn
-远	yuǎn
+远	yuǎn yuàn
 违	wéi
 连	lián
 迟	chí
 迠	chè
 迡	nì chí
 迢	tiáo
-迣	zhì chì
+迣	zhì chì lì
 迤	yí yǐ tuó
 迥	jiǒng
 迦	jiā xiè
@@ -22689,8 +22689,8 @@
 迮	zé zuò
 迯	táo
 述	shù
-迱	tuó yí
-迲	qù
+迱	tuó yí yǐ
+迲	qù ke pi
 迳	jìng
 迴	huí
 迵	dòng
@@ -22774,7 +22774,7 @@
 遃	yǎn àn
 遄	chuán
 遅	chí
-遆	tí
+遆	tí dì
 遇	yù yóng ǒu
 遈	shí
 遉	zhēn
@@ -22804,7 +22804,7 @@
 遡	sù
 遢	tà ta tā
 遣	qiǎn qiàn
-遤	mǎ
+遤	mǎ he wo ong
 遥	yáo
 遦	guàn
 遧	zhāng
@@ -22874,7 +22874,7 @@
 邧	yuán
 邨	cūn
 邩	huǒ
-邪	xié yá yé xú shé
+邪	xié yá yé xú shé yú
 邫	bāng
 邬	wū
 邭	jù
@@ -22909,7 +22909,7 @@
 郊	jiāo
 郋	xí
 郌	guī
-郍	nuó nǎ fú
+郍	nuó nǎ fú nà
 郎	láng làng
 郏	jiá
 郐	kuài
@@ -22934,7 +22934,7 @@
 郣	bó
 郤	xì
 郥	bèi
-郦	lì
+郦	lì zhí
 郧	yún
 部	bù pǒu
 郩	xiáo ǎo
@@ -22979,7 +22979,7 @@
 鄐	chù
 鄑	zī
 鄒	zōu jù
-鄓	yè
+鄓	yè yì
 鄔	wū
 鄕	xiāng
 鄖	yún
@@ -23051,8 +23051,8 @@
 酘	dòu
 酙	zhēn
 酚	fēn
-酛	yuán
-酜	fū
+酛	yuán kī mō tō
+酜	fū fu
 酝	yùn
 酞	tài
 酟	tiān
@@ -23111,7 +23111,7 @@
 醔	qiú chōu
 醕	chún
 醖	yùn
-醗	pò
+醗	pò pō fā
 醘	kē
 醙	sōu
 醚	mí
@@ -23179,7 +23179,7 @@
 釘	dīng dìng líng
 釙	pò pō
 釚	qiú
-釛	bā
+釛	bā hé
 釜	fǔ
 針	zhēn
 釞	zhí
@@ -23201,7 +23201,7 @@
 釮	qí
 釯	máng
 釰	rì rèn jiàn
-釱	dì
+釱	dì dài
 釲	sì
 釳	xì
 釴	yì
@@ -23212,7 +23212,7 @@
 釹	nǚ
 釺	qiān
 釻	qiú
-釼	jiàn
+釼	jiàn rì rèn
 釽	pì pī zhāo
 釾	yé yá
 釿	jīn yǐn yín
@@ -23235,7 +23235,7 @@
 鈐	qián hán
 鈑	bǎn
 鈒	sà xì
-鈓	rén
+鈓	rén rèn
 鈔	chāo chǎo
 鈕	niǔ chǒu
 鈖	fēn
@@ -23256,11 +23256,11 @@
 鈥	huǒ
 鈦	tài
 鈧	kàng
-鈨	yuán
+鈨	yuán hā bā kī
 鈩	lú
 鈪	è
 鈫	qín
-鈬	duó
+鈬	duó duo
 鈭	zī
 鈮	nǐ ní
 鈯	tú
@@ -23286,7 +23286,7 @@
 鉃	shì zú
 鉄	tiě zhí
 鉅	jù
-鉆	chān qián tiē
+鉆	chān qián tiē zuān
 鉇	shī yí
 鉈	shī shé yí tuó tā
 鉉	xuàn
@@ -23371,7 +23371,7 @@
 銘	míng
 銙	kuǎ
 銚	yáo diào tiáo qiāo yào
-銛	xiān tiǎn guā
+銛	xiān tiǎn guā kuò
 銜	xián
 銝	xiū
 銞	jūn
@@ -23391,7 +23391,7 @@
 銬	kào
 銭	qián
 銮	luán
-銯	sī
+銯	sī kǎ gā yī
 銰	āi
 銱	diào
 銲	hàn
@@ -23405,14 +23405,14 @@
 銺	zàng
 銻	tí tī
 銼	cuò
-銽	guā
+銽	guā xiān kuò tiǎn
 銾	hòng gǒng
 銿	zhōng yōng
 鋀	tōu dòu tù
 鋁	lǚ lǜ
 鋂	méi méng
 鋃	láng
-鋄	wàn
+鋄	wàn jiǎn
 鋅	xīn zǐ
 鋆	yún jūn
 鋇	bèi
@@ -23432,7 +23432,7 @@
 鋕	zhì
 鋖	sī tuó
 鋗	xuān juān juàn
-鋘	huá wú hú
+鋘	huá wú hú wū
 鋙	yǔ yú wú
 鋚	tiáo
 鋛	kuàng
@@ -23460,7 +23460,7 @@
 鋱	tè
 鋲	bīng
 鋳	zhù
-鋴	zhèn
+鋴	zhèn zhen
 鋵	tū
 鋶	liǔ
 鋷	zuì niè
@@ -23471,14 +23471,14 @@
 鋼	gāng gàng
 鋽	diào
 鋾	táo
-鋿	cháng
+鋿	cháng shǎng
 錀	lún fēn
 錁	guǒ kuǎ kè
 錂	líng
 錃	pī
 錄	lù
 錅	lí
-錆	qiāng
+錆	qiāng qīng
 錇	póu fú péi
 錈	juǎn
 錉	mín
@@ -23501,7 +23501,7 @@
 錚	zhēng
 錛	bēn
 錜	niè
-錝	zòng
+錝	zòng cóng
 錞	chún duì duò
 錟	tán xiān yǎn
 錠	dìng
@@ -23539,12 +23539,12 @@
 鍀	dé
 鍁	xiān
 鍂	piān
-鍃	huō
+鍃	huō huò
 鍄	liàng
 鍅	fǎ
 鍆	mén
 鍇	kǎi jiē jiě
-鍈	yīng
+鍈	yīng yāng
 鍉	dī chí dí shì
 鍊	liàn jiàn
 鍋	guō guǒ
@@ -23606,10 +23606,10 @@
 鎃	pài
 鎄	āi
 鎅	jiè
-鎆	jiǎn
+鎆	jiǎn qián
 鎇	méi
-鎈	suǒ chā
-鎉	dá tà
+鎈	suǒ chā cuō
+鎉	dá tà dā
 鎊	bàng pāng
 鎋	xiá
 鎌	lián
@@ -23630,7 +23630,7 @@
 鎛	bó
 鎜	pán
 鎝	dā sà
-鎞	bī pī
+鎞	bī pī bì
 鎟	sǎng
 鎠	gāng
 鎡	zī
@@ -23643,7 +23643,7 @@
 鎨	sǔn
 鎩	shā shì sè
 鎪	sōu
-鎫	wàn
+鎫	wàn jiǎn
 鎬	hào gǎo
 鎭	zhèn
 鎮	zhèn zhēn tián
@@ -23657,8 +23657,8 @@
 鎶	gē
 鎷	mǎ
 鎸	juān
-鎹	sòng
-鎺	zǔ
+鎹	sòng kā sū gāi
+鎺	zǔ hā bā kī
 鎻	suǒ
 鎼	xià
 鎽	fēng
@@ -23691,7 +23691,7 @@
 鏘	qiāng
 鏙	cuī
 鏚	qī
-鏛	cháng
+鏛	cháng shǎng
 鏜	tāng táng
 鏝	màn
 鏞	yōng
@@ -23713,9 +23713,9 @@
 鏮	kāng
 鏯	shuǎng
 鏰	bèng
-鏱	jǐn
+鏱	jǐn zhāng
 鏲	qiān
-鏳	chēng
+鏳	chēng zhēng
 鏴	lù
 鏵	huá
 鏶	jí
@@ -23738,14 +23738,14 @@
 鐇	fán
 鐈	qiáo
 鐉	quān
-鐊	yáng
+鐊	yáng xī
 鐋	tāng tàng
 鐌	xiàng
 鐍	jué yù
 鐎	jiāo
 鐏	zūn
-鐐	liáo
-鐑	qiè
+鐐	liáo liào
+鐑	qiè qì
 鐒	láo
 鐓	duì duī dūn
 鐔	xín
@@ -23761,7 +23761,7 @@
 鐞	nòu
 鐟	zān tì
 鐠	pǔ
-鐡	tiě
+鐡	tiě tē te su
 鐢	fán
 鐣	chēng
 鐤	dǐng
@@ -23775,7 +23775,7 @@
 鐬	huì
 鐭	yù
 鐮	lián
-鐯	zhuó
+鐯	zhuó zhuō
 鐰	qiāo sào cáo
 鐱	jiàn qiān
 鐲	zhuó shǔ
@@ -23785,7 +23785,7 @@
 鐶	huán xuàn
 鐷	yè
 鐸	duó
-鐹	guǒ guō
+鐹	guǒ guō guò
 鐺	dāng chēng tāng
 鐻	jù qú
 鐼	fén bēn
@@ -23806,19 +23806,19 @@
 鑋	qīng
 鑌	bīn
 鑍	yīng
-鑎	kuì
+鑎	kuì guì
 鑏	níng nǐng
 鑐	xū rú róu
 鑑	jiàn
 鑒	jiàn
-鑓	qiǎn
+鑓	qiǎn yā rī
 鑔	chǎ
 鑕	zhì
 鑖	miè mì
 鑗	lí
 鑘	léi lěi
 鑙	jī
-鑚	zuàn
+鑚	zuàn zuān
 鑛	kuàng gǒng
 鑜	shǎng
 鑝	péng
@@ -23860,7 +23860,7 @@
 钁	jué
 钂	tǎng
 钃	zhú
-钄	lán
+钄	lán làn
 钅	jīn
 钆	gá
 钇	yǐ
@@ -23873,7 +23873,7 @@
 钎	qiān
 钏	chuàn
 钐	shān shàn
-钑	sà
+钑	sà xì
 钒	fán
 钓	diào
 钔	mén
@@ -23906,7 +23906,7 @@
 钯	bǎ pá
 钰	yù
 钱	qián
-钲	zhēng
+钲	zhēng zhèng
 钳	qián
 钴	gǔ
 钵	bō
@@ -23940,7 +23940,7 @@
 铑	lǎo
 铒	ěr
 铓	máng
-铔	yā
+铔	yā yà
 铕	yǒu
 铖	chéng
 铗	jiá
@@ -23958,12 +23958,12 @@
 铣	xǐ xiǎn
 铤	dìng tǐng
 铥	diū
-铦	xiān
+铦	xiān kuò tiǎn guā
 铧	huá
 铨	quán
 铩	shā
-铪	hā
-铫	diào yáo
+铪	hā kē
+铫	diào yáo tiáo
 铬	gè
 铭	míng
 铮	zhēng zhèng
@@ -23972,7 +23972,7 @@
 铱	yī
 铲	chǎn
 铳	chòng
-铴	tāng
+铴	tāng tàng
 铵	ǎn
 银	yín
 铷	rú
@@ -24026,7 +24026,7 @@
 锧	zhì
 锨	xiān
 锩	juǎn
-锪	huō
+锪	huō huò
 锫	péi
 锬	tán xiān
 锭	dìng
@@ -24086,7 +24086,7 @@
 镣	liào
 镤	pú
 镥	lǔ
-镦	duì dūn
+镦	duì dūn duī
 镧	lán
 镨	pǔ
 镩	cuān
@@ -24108,7 +24108,7 @@
 镹	jiǔ
 镺	ǎo
 镻	dié
-镼	qū
+镼	qū jié
 镽	liǎo liáo
 镾	mí
 长	zhǎng cháng
@@ -24122,9 +24122,9 @@
 閇	bì
 閈	hàn bì
 閉	bì
-閊	shān
+閊	shān cī kā lū
 開	kāi qiān
-閌	kàng
+閌	kàng kāng
 閍	bēng
 閎	hóng
 閏	rùn
@@ -24134,13 +24134,13 @@
 間	jiān jiàn jiǎn
 閔	mǐn mín
 閕	xiā xiǎ
-閖	shuǐ
+閖	shuǐ lào
 閗	dòu
 閘	zhá yā gē
 閙	nào
 閚	zhān
 閛	pēng pèng
-閜	xiǎ ě
+閜	xiǎ ě kě
 閝	líng
 閞	biàn guān
 閟	bì
@@ -24148,7 +24148,7 @@
 閡	ài hé hài gāi kǎi
 関	guān
 閣	gé
-閤	gé gē
+閤	gé gē hé
 閥	fá
 閦	chù
 閧	hòng xiàng
@@ -24182,7 +24182,7 @@
 闃	qù
 闄	yǎo
 闅	wén
-闆	bǎn pǎn
+闆	bǎn pǎn pàn
 闇	àn ǎn ān yīn yǐn
 闈	wéi
 闉	yīn
@@ -24191,7 +24191,7 @@
 闌	lán làn
 闍	dū shé
 闎	quán
-闏	fēng
+闏	fēng yìng po he deng
 闐	tián
 闑	niè
 闒	tà
@@ -24211,16 +24211,16 @@
 闠	huì
 闡	chǎn
 闢	pì pī
-闣	dàng tāng
+闣	dàng tāng dāng
 闤	huán
 闥	tà
 闦	wén
-闧	tā
+闧	tā uu
 门	mén
 闩	shuān
 闪	shǎn
 闫	yán
-闬	hàn
+闬	hàn bì
 闭	bì
 问	wèn
 闯	chuǎng
@@ -24269,7 +24269,7 @@
 阚	hǎn kàn
 阛	huán
 阜	fù
-阝	fù
+阝	fù fǔ
 阞	lè
 队	duì
 阠	xìn
@@ -24302,7 +24302,7 @@
 阻	zǔ zhù
 阼	zuò
 阽	diàn yán
-阾	lǐng líng
+阾	lǐng líng lín
 阿	ā ē ě ǎ à a
 陀	tuó duò
 陁	tuó zhì yǐ
@@ -24349,14 +24349,14 @@
 陪	péi
 陫	fèi péi
 陬	zōu zhé
-陭	yì yǐ
+陭	yì yǐ qí
 陮	duì
 陯	lún lùn
 陰	yīn yìn ān
 陱	jū
 陲	chuí
 陳	chén zhèn
-陴	pí bì
+陴	pí bì pī
 陵	líng
 陶	táo yáo dào
 陷	xiàn
@@ -24380,11 +24380,11 @@
 隉	niè
 隊	duì zhuì suì
 隋	suí duò tuǒ tuō
-隌	ǎn
+隌	ǎn àn
 隍	huáng
 階	jiē
 随	suí
-隐	yǐn
+隐	yǐn yìn
 隑	gài gāi ái qí
 隒	yǎn
 隓	huī duò
@@ -24400,7 +24400,7 @@
 隝	dǎo
 隞	áo
 隟	xì
-隠	yǐn
+隠	yǐn yìn
 隡	sà
 隢	rǎo
 隣	lín
@@ -24419,23 +24419,23 @@
 隰	xí xiè
 隱	yǐn yìn
 隲	zhì
-隳	huī
+隳	huī duò
 隴	lǒng
 隵	xī
 隶	lì dài yì dì
-隷	lì
-隸	lì
+隷	lì dài
+隸	lì dài
 隹	zhuī cuī wéi
 隺	hú hè què
 隻	zhī huò
 隼	sǔn
 隽	juàn jùn
-难	nán nàn
+难	nán nàn nuó
 隿	yì
 雀	què qiāo qiǎo
 雁	yàn
 雂	qín
-雃	qiān jiè
+雃	qiān jiè jiān
 雄	xióng
 雅	yǎ yā yá
 集	jí
@@ -24456,21 +24456,21 @@
 雕	diāo
 雖	suī
 雗	hàn
-雘	wò
+雘	wò huò
 雙	shuāng
 雚	guàn huán
 雛	chú jú jù
 雜	zá
 雝	yōng
 雞	jī
-雟	xī
+雟	xī guī
 雠	chóu
 雡	liù
 離	lí lì lǐ chī gǔ
 難	nán nàn nuó
-雤	xué
+雤	xué yù
 雥	zá
-雦	jí
+雦	jí chóu
 雧	jí
 雨	yǔ yù
 雩	yú yù xū
@@ -24516,7 +24516,7 @@
 霑	zhān
 霒	yīn
 霓	ní
-霔	zhù
+霔	zhù shù
 霕	tún
 霖	lín
 霗	líng
@@ -24554,8 +24554,8 @@
 霷	yáng
 霸	bà pò
 霹	pī
-霺	wéi
-霻	fēng
+霺	wéi wēi
+霻	fēng uu
 霼	xì
 霽	jì
 霾	mái lí
@@ -24568,20 +24568,20 @@
 靅	fèi
 靆	dài
 靇	lóng líng
-靈	líng
+靈	líng lìng
 靉	ài yǐ
 靊	fēng
 靋	lì
 靌	bǎo
 靍	hè
-靎	hè
-靏	hè
+靎	hè he
+靏	hè he
 靐	bìng
 靑	qīng
 青	qīng jīng
 靓	jìng liàng
 靔	tiān
-靕	zhēn
+靕	zhēn zhèng
 靖	jìng
 靗	chēng
 靘	qìng qīng jìng
@@ -24596,7 +24596,7 @@
 靡	mí mǐ má
 面	miàn
 靣	miàn
-靤	bào
+靤	bào pào
 靥	yè
 靦	tiǎn miǎn
 靧	huì
@@ -24622,7 +24622,7 @@
 靻	zǔ
 靼	dá
 靽	bàn
-靾	yì
+靾	yì xiè
 靿	yào
 鞀	táo
 鞁	bèi bài bì
@@ -24630,7 +24630,7 @@
 鞃	hóng
 鞄	páo
 鞅	yāng yàng yǎng
-鞆	bǐng
+鞆	bǐng bing
 鞇	yīn
 鞈	gé sǎ tà
 鞉	táo
@@ -24640,7 +24640,7 @@
 鞍	ān
 鞎	hén
 鞏	gǒng
-鞐	qiǎ
+鞐	qiǎ kō hā zēi
 鞑	dá
 鞒	qiáo
 鞓	tīng
@@ -24649,7 +24649,7 @@
 鞖	suī
 鞗	tiáo
 鞘	qiào shāo
-鞙	xuàn juān
+鞙	xuàn juān xuān
 鞚	kòng
 鞛	běng
 鞜	tà
@@ -24672,7 +24672,7 @@
 鞭	biān
 鞮	dī
 鞯	jiān
-鞰	wēn
+鞰	wēn yùn
 鞱	tāo
 鞲	gōu
 鞳	tà
@@ -24692,17 +24692,17 @@
 韁	jiāng
 韂	chàn
 韃	dá tà
-韄	hù
+韄	hù huò
 韅	xiǎn
 韆	qiān
 韇	dú
-韈	wà
+韈	wà wā
 韉	jiān
 韊	lán
 韋	wéi huí
 韌	rèn
 韍	fú
-韎	mèi
+韎	mèi wà
 韏	quàn juàn
 韐	gé
 韑	wěi
@@ -24712,7 +24712,7 @@
 韕	kuò
 韖	rǒu
 韗	yùn
-韘	shè
+韘	shè xiè
 韙	wěi
 韚	gé
 韛	bài fú
@@ -24731,7 +24731,7 @@
 韨	fú
 韩	hán
 韪	wěi
-韫	yùn
+韫	yùn wēn
 韬	tāo
 韭	jiǔ
 韮	jiǔ
@@ -24756,13 +24756,13 @@
 頁	yè xié
 頂	dǐng
 頃	qǐng qīng kuǐ
-頄	kuí
+頄	kuí qiú
 項	xiàng
 順	shùn
 頇	hān àn
 須	xū
 頉	yí
-頊	xū
+頊	xū xù
 頋	ě
 頌	sòng róng
 頍	kuǐ
@@ -24805,7 +24805,7 @@
 頲	tǐng
 頳	chēng
 頴	yǐng jǐng
-頵	yūn
+頵	yūn jūn
 頶	hú
 頷	hàn
 頸	jǐng gěng
@@ -24889,7 +24889,7 @@
 领	lǐng
 颇	pǒ pō
 颈	jǐng gěng
-颉	jié xié
+颉	jié xié jiá
 颊	jiá
 颋	tǐng
 颌	hé gé
@@ -24897,7 +24897,7 @@
 颎	jiǒng
 颏	kē ké
 颐	yí
-频	pín
+频	pín bīn
 颒	huì
 颓	tuí
 颔	hàn
@@ -24958,7 +24958,7 @@
 飋	sè
 飌	fēng
 飍	xiū
-风	fēng
+风	fēng fěng
 飏	yáng
 飐	zhǎn
 飑	biāo
@@ -24988,16 +24988,16 @@
 飩	tún zhùn
 飪	rèn
 飫	yù
-飬	juàn yǒng
+飬	juàn yǒng yǎng
 飭	chì shì
-飮	yǐn
+飮	yǐn yìn
 飯	fàn
 飰	fàn
 飱	sūn cān
 飲	yǐn yìn
 飳	tǒu zhù
 飴	yí sì
-飵	zuò zé
+飵	zuò zé zhā
 飶	bì
 飷	jiě
 飸	tāo
@@ -25022,7 +25022,7 @@
 餋	juàn
 餌	ěr
 餍	yàn
-餎	gē le
+餎	gē le lè
 餏	xī
 餐	cān sūn
 餑	bō
@@ -25039,7 +25039,7 @@
 餜	guǒ
 餝	shì
 餞	jiàn
-餟	zhuì
+餟	zhuì chuò
 餠	bǐng
 餡	xiàn kàn
 餢	bù
@@ -25074,7 +25074,7 @@
 餿	sōu
 饀	táo tāo xiàn
 饁	yè
-饂	wēn
+饂	wēn wen
 饃	mó
 饄	táng
 饅	mán
@@ -25086,7 +25086,7 @@
 饋	kuì tuí
 饌	zhuàn xuǎn
 饍	shàn
-饎	chì
+饎	chì xī
 饏	dàn
 饐	yì yē èn
 饑	jī qí
@@ -25103,7 +25103,7 @@
 饜	yàn
 饝	mó
 饞	chán
-饟	xiǎng
+饟	xiǎng náng
 饠	luó
 饡	zàn
 饢	náng nǎng
@@ -25162,9 +25162,9 @@
 馗	kuí qiú
 馘	guó xù
 香	xiāng
-馚	fén
+馚	fén fēn
 馛	bó
-馜	nǐ
+馜	nǐ ní
 馝	bì
 馞	bó pò
 馟	tú
@@ -25188,7 +25188,7 @@
 馱	tuó duò dài
 馲	zhé tuō
 馳	chí
-馴	xún
+馴	xún xùn
 馵	zhù
 馶	zhī shì
 馷	pèi
@@ -25199,12 +25199,12 @@
 馼	wén
 馽	zhí
 馾	dàn dǎn
-馿	lǘ
+馿	lǘ lú
 駀	yóu
 駁	bó
 駂	bǎo
 駃	jué kuài
-駄	tuó
+駄	tuó duò
 駅	yì
 駆	qū
 駇	wén
@@ -25240,8 +25240,8 @@
 駥	róng
 駦	téng
 駧	dòng
-駨	xūn xuàn
-駩	quān
+駨	xūn xuàn xún xuān
+駩	quān quán
 駪	shēn
 駫	jiōng
 駬	ěr
@@ -25250,7 +25250,7 @@
 駯	zhū
 駰	yīn
 駱	luò jià
-駲	zhōu
+駲	zhōu zhou
 駳	dàn
 駴	hài
 駵	liú
@@ -25357,7 +25357,7 @@
 驚	jīng
 驛	yì
 驜	yè
-驝	tuō
+驝	tuō tuó
 驞	pīn
 驟	zhòu
 驠	yàn
@@ -25418,9 +25418,9 @@
 骗	piàn
 骘	zhì
 骙	kuí
-骚	sāo
+骚	sāo sǎo
 骛	wù
-骜	ào
+骜	ào áo
 骝	liú
 骞	qiān
 骟	shàn
@@ -25443,7 +25443,7 @@
 骰	tóu gǔ
 骱	jiè jiá xiè
 骲	bào
-骳	bèi
+骳	bèi mó
 骴	cī zhài
 骵	tǐ
 骶	dǐ
@@ -25460,7 +25460,7 @@
 髁	kē kuà
 髂	qià gé
 髃	yú
-髄	suǐ
+髄	suǐ suí
 髅	lóu
 髆	bó pò
 髇	xiāo
@@ -25473,7 +25473,7 @@
 髎	liáo
 髏	lóu
 髐	xiāo
-髑	dú
+髑	dú dū
 髒	zāng zǎng
 髓	suǐ
 體	tǐ tī
@@ -25506,7 +25506,7 @@
 髯	rán
 髰	tì
 髱	bào
-髲	bì
+髲	bì pǒ
 髳	máo róu méng
 髴	fú fèi
 髵	ér
@@ -25519,7 +25519,7 @@
 髼	péng
 髽	zhuā
 髾	shāo shǎo shào
-髿	suō
+髿	suō shā
 鬀	tì
 鬁	lì
 鬂	bìn
@@ -25550,7 +25550,7 @@
 鬛	liè
 鬜	qiān
 鬝	qiān
-鬞	náng nàng
+鬞	náng nàng nóng
 鬟	huán
 鬠	kuò kuài
 鬡	níng
@@ -25563,7 +25563,7 @@
 鬨	hòng xiàng
 鬩	xì hè
 鬪	dòu
-鬫	hǎn
+鬫	hǎn kàn
 鬬	dòu
 鬭	dòu
 鬮	jiū
@@ -25573,7 +25573,7 @@
 鬲	gé lì è
 鬳	yàn
 鬴	fǔ lì
-鬵	qín xín
+鬵	qín xín zèng
 鬶	guī
 鬷	zōng zěng
 鬸	liù
@@ -25605,7 +25605,7 @@
 魒	piāo
 魓	bì
 魔	mó
-魕	jǐ
+魕	jǐ jī
 魖	xū
 魗	chǒu chóu
 魘	yǎn
@@ -25614,7 +25614,7 @@
 魛	dāo
 魜	rén
 魝	jié jì
-魞	bā
+魞	bā lì
 魟	hóng gōng
 魠	tuō
 魡	diào dí
@@ -25640,8 +25640,8 @@
 魵	fén fèn
 魶	nà
 魷	yóu
-魸	piàn
-魹	mó
+魸	piàn nǎ mā zī
+魹	mó mo
 魺	hé gě
 魻	xiá xiā
 魼	qū xié
@@ -25670,10 +25670,10 @@
 鮓	zhǎ zhà
 鮔	jù
 鮕	gū
-鮖	shí
+鮖	shí shi
 鮗	dōng
-鮘	dài
-鮙	tà
+鮘	dài chou
+鮙	tà tǎ
 鮚	jié qià
 鮛	shū
 鮜	hòu
@@ -25698,10 +25698,10 @@
 鮯	gé
 鮰	huí
 鮱	lǎo
-鮲	fú
+鮲	fú mā
 鮳	kào
 鮴	xiū
-鮵	duó
+鮵	duó tuō
 鮶	jūn
 鮷	tí
 鮸	miǎn
@@ -25726,10 +25726,10 @@
 鯋	shā
 鯌	kào
 鯍	méng
-鯎	chéng
+鯎	chéng cheng
 鯏	lí
-鯐	zǒu
-鯑	xī
+鯐	zǒu sǐ bā xī lī
+鯑	xī kǎ zī nòu ke
 鯒	yǒng
 鯓	shēn
 鯔	zī
@@ -25747,7 +25747,7 @@
 鯠	lái
 鯡	fèi fēi
 鯢	ní
-鯣	yì
+鯣	yì sī
 鯤	kūn
 鯥	lù
 鯦	jiù ǎi
@@ -25761,9 +25761,9 @@
 鯮	zōng
 鯯	zhì
 鯰	nián
-鯱	hǔ
-鯲	yú
-鯳	dǐ
+鯱	hǔ qī hō kō
+鯲	yú duǒ jī yā wǔ
+鯳	dǐ shū kē tōu dā rā
 鯴	shī
 鯵	shēn
 鯶	huàn
@@ -25802,7 +25802,7 @@
 鰗	hú
 鰘	shì
 鰙	ruò
-鰚	xuān
+鰚	xuān hǎ lā kà
 鰛	wēn
 鰜	qiàn jiān
 鰝	hào
@@ -25818,13 +25818,13 @@
 鰧	téng
 鰨	tǎ dié
 鰩	yáo
-鰪	é gé
+鰪	é gé è
 鰫	yóng
 鰬	qián
 鰭	qí
 鰮	wēn
 鰯	ruò
-鰰	shén
+鰰	shén hā tā
 鰱	lián
 鰲	áo
 鰳	lè
@@ -25838,7 +25838,7 @@
 鰻	mán
 鰼	xí
 鰽	qiú
-鰾	biào
+鰾	biào piào
 鰿	jì
 鱀	jì
 鱁	zhú
@@ -25865,10 +25865,10 @@
 鱖	guì jué
 鱗	lín
 鱘	xún
-鱙	miáo
+鱙	miáo yáo
 鱚	xǐ xī
-鱛	zēng
-鱜	xiāng
+鱛	zēng suǒ
+鱜	xiāng ki ào
 鱝	fèn
 鱞	guān
 鱟	hòu
@@ -25881,17 +25881,17 @@
 鱦	yìng shéng měng
 鱧	lǐ
 鱨	cháng
-鱩	léi
-鱪	shǔ
+鱩	léi hǎ tā hā
+鱪	shǔ se
 鱫	ài
 鱬	rú
 鱭	jì
 鱮	xù yú
 鱯	hù
-鱰	shǔ
-鱱	lì
+鱰	shǔ shī rā
+鱱	lì lǐ
 鱲	liè là
-鱳	lì lù luò
+鱳	lì lù luò lè
 鱴	miè
 鱵	zhēn
 鱶	xiǎng
@@ -25907,14 +25907,14 @@
 鲀	tún
 鲁	lǔ
 鲂	fáng
-鲃	bā
-鲄	hé
+鲃	bā bà
+鲄	hé gě
 鲅	bà bō
 鲆	píng
 鲇	nián
 鲈	lú
 鲉	yóu
-鲊	zhǎ
+鲊	zhǎ zhà
 鲋	fù
 鲌	bà bó
 鲍	bào
@@ -25971,7 +25971,7 @@
 鳀	tí
 鳁	wēn
 鳂	wēi
-鳃	sāi
+鳃	sāi xǐ
 鳄	è
 鳅	qiū
 鳆	fù
@@ -25996,14 +25996,14 @@
 鳙	yōng
 鳚	wèi
 鳛	xí
-鳜	guì
+鳜	guì jué
 鳝	shàn
 鳞	lín
 鳟	zūn
 鳠	hù
 鳡	gǎn
 鳢	lǐ
-鳣	zhān
+鳣	zhān shàn
 鳤	guǎn
 鳥	niǎo diǎo dǎo què
 鳦	yǐ
@@ -26012,11 +26012,11 @@
 鳩	jiū qiú zhì
 鳪	bú
 鳫	yàn
-鳬	fǔ
+鳬	fǔ fú
 鳭	diāo zhāo
 鳮	jī
 鳯	fèng
-鳰	rù
+鳰	rù nì ō
 鳱	gān hàn yàn
 鳲	shī
 鳳	fèng
@@ -26048,7 +26048,7 @@
 鴍	wén
 鴎	ōu
 鴏	dài
-鴐	gē
+鴐	gē jiā
 鴑	rú
 鴒	líng
 鴓	miè bì
@@ -26066,14 +26066,14 @@
 鴟	chī
 鴠	dàn
 鴡	jū
-鴢	yǎo āo
+鴢	yǎo āo yāo
 鴣	gū
 鴤	zhōng
 鴥	yù
 鴦	yāng
 鴧	yù
 鴨	yā
-鴩	tiě hú
+鴩	tiě hú dié
 鴪	yù
 鴫	tián
 鴬	yīng
@@ -26092,7 +26092,7 @@
 鴹	yáng xiáng
 鴺	tí yí
 鴻	hóng hòng
-鴼	luò
+鴼	luò lù
 鴽	rú
 鴾	móu
 鴿	gē
@@ -26102,8 +26102,8 @@
 鵃	zhōu diǎo
 鵄	chī
 鵅	luò gé
-鵆	héng
-鵇	nián
+鵆	héng qǐ duō lī
+鵇	nián tuǒ kī
 鵈	ě
 鵉	luán
 鵊	jiá
@@ -26113,7 +26113,7 @@
 鵎	tuǒ
 鵏	bǔ bū pū pú
 鵐	wú
-鵑	juān
+鵑	juān jiān
 鵒	yù
 鵓	bó
 鵔	jùn
@@ -26123,7 +26123,7 @@
 鵘	jùn
 鵙	jú
 鵚	tū
-鵛	jīng
+鵛	jīng jìng
 鵜	tí tī
 鵝	é
 鵞	é
@@ -26133,7 +26133,7 @@
 鵢	shēn
 鵣	lài chì
 鵤	zān
-鵥	pàn
+鵥	pàn kǎ kāi sī
 鵦	lù
 鵧	pí
 鵨	shū
@@ -26173,8 +26173,8 @@
 鶊	gēng
 鶋	jū
 鶌	jué qū
-鶍	yì
-鶎	zūn
+鶍	yì sì kā
+鶎	zūn kǐ kū yì tǎ dā kī
 鶏	jī
 鶐	shù
 鶑	yīng
@@ -26185,7 +26185,7 @@
 鶖	qiū
 鶗	tí chí
 鶘	hú
-鶙	tí
+鶙	tí chí
 鶚	è
 鶛	jiē jiè
 鶜	máo
@@ -26193,7 +26193,7 @@
 鶞	chūn
 鶟	tú
 鶠	yǎn
-鶡	hé hè
+鶡	hé hè jiè
 鶢	yuán
 鶣	piān biǎn
 鶤	kūn
@@ -26218,8 +26218,8 @@
 鶷	xiá
 鶸	ruò
 鶹	liú
-鶺	jí
-鶻	gú hú
+鶺	jí jī
+鶻	gú hú gǔ
 鶼	jiān qiān
 鶽	sǔn xùn
 鶾	hàn
@@ -26241,7 +26241,7 @@
 鷎	gāo
 鷏	tián
 鷐	chén
-鷑	jí
+鷑	jí jì
 鷒	tuán
 鷓	zhè
 鷔	áo ào
@@ -26252,7 +26252,7 @@
 鷙	zhì zhé
 鷚	liù
 鷛	yōng
-鷜	lǘ lǚ
+鷜	lǘ lǚ lóu
 鷝	bì
 鷞	shuāng shuǎng
 鷟	zhuó
@@ -26288,10 +26288,10 @@
 鷽	xué
 鷾	yì
 鷿	pì
-鸀	chǔ zhú chù
+鸀	chǔ zhú chù zhǔ
 鸁	luó
 鸂	xī qī
-鸃	yí
+鸃	yí yì
 鸄	jī
 鸅	zé
 鸆	yú
@@ -26385,7 +26385,7 @@
 鹞	yào
 鹟	wēng
 鹠	liú
-鹡	jí
+鹡	jí jī
 鹢	yì
 鹣	jiān
 鹤	hè
@@ -26470,13 +26470,13 @@
 麳	lái
 麴	qū
 麵	miàn
-麶	chī
+麶	chī chi
 麷	fēng
 麸	fū
 麹	qū
 麺	miàn
 麻	má mā
-麼	me
+麼	me mó
 麽	mó má ma me
 麾	huī
 麿	mí
@@ -26503,7 +26503,7 @@
 黔	qián
 黕	dǎn
 黖	xì
-黗	tūn
+黗	tūn tún
 默	mò
 黙	mò
 黚	qián jiān
@@ -26526,7 +26526,7 @@
 黫	yān
 黬	yán yǎn jiān
 黭	yǎn
-黮	dǎn tàn zhèn shèn
+黮	dǎn tàn zhèn shèn dàn
 黯	àn ān
 黰	zhěn yān
 黱	dài zhèn
@@ -26577,7 +26577,7 @@
 鼞	tāng
 鼟	tēng
 鼠	shǔ
-鼡	shǔ
+鼡	shǔ nē zū mì
 鼢	fén
 鼣	fèi
 鼤	wén wèn
@@ -26622,23 +26622,23 @@
 齋	zhāi
 齌	jì
 齍	zī jì
-齎	jī
+齎	jī jí
 齏	jī
-齐	qí jì
+齐	qí jì zī zhāi
 齑	jī
 齒	chǐ
 齓	chèn
 齔	chèn
 齕	hé
 齖	yá yà
-齗	yín yǐn yǎn
+齗	yín yǐn yǎn yīn
 齘	xiè
 齙	bāo
 齚	zé
 齛	xiè shì
 齜	chái zī
 齝	chī
-齞	yǎn
+齞	yǎn yàn
 齟	jǔ zhā
 齠	tiáo
 齡	líng
@@ -26674,7 +26674,7 @@
 齿	chǐ
 龀	chèn
 龁	hé
-龂	yín
+龂	yín kěn
 龃	jǔ
 龄	líng
 龅	bāo
@@ -26685,7 +26685,7 @@
 龊	chuò
 龋	qǔ
 龌	wò
-龍	lóng máng
+龍	lóng máng lǒng
 龎	páng
 龏	gōng wò
 龐	páng lóng
@@ -26707,7 +26707,7 @@
 龠	yuè
 龡	chuī
 龢	hé
-龣	jué
+龣	jué jiǎo
 龤	xié
 龥	yù
 龪	zhān
@@ -26982,7 +26982,7 @@
 䀹	jiá shè jié
 齃	è
 龎	páng
-𠀀	hē
+𠀀	hē hā
 𠀁	qī
 𠀃	qiě jī
 𠀅	hài
@@ -27013,7 +27013,7 @@
 𠁗	shì hè
 𠁠	qiè
 𠁡	bǔ
-𠁥	gǎ
+𠁥	gǎ gài guǎ
 𠁦	zhōng
 𠁧	zhōng
 𠁩	zhōng
@@ -27028,7 +27028,7 @@
 𠁿	dān
 𠂂	zhōng
 𠂄	huān
-𠂆	yì
+𠂆	yì yè
 𠂇	zuǒ
 𠂈	jié tiǎn
 𠂑	zōu
@@ -27040,7 +27040,7 @@
 𠂢	pài
 𠂣	yī
 𠂤	duī
-𠂥	cóng
+𠂥	cóng zōng
 𠂧	shèn
 𠂳	zǒng
 𠂷	xìng
@@ -27094,12 +27094,12 @@
 𠄠	shàng
 𠄡	wǔ
 𠄢	xuān
-𠄣	gèn
+𠄣	gèn gèng
 𠄤	chún
 𠄨	héng
 𠄮	yà mǒ
 𠄰	lǎo
-𠄱	yí
+𠄱	yí yī
 𠄵	shèng
 𠄹	jí
 𠄿	wéi
@@ -27347,7 +27347,7 @@
 𠒰	niǎo ní
 𠒱	pì
 𠒵	liàn
-𠒸	rǎo
+𠒸	rǎo rào
 𠒾	fàn
 𠒿	dí
 𠓆	jīng
@@ -27365,8 +27365,8 @@
 𠓡	shǐ
 𠓢	jiè
 𠓣	zhá
-𠓤	shī
-𠓪	qí
+𠓤	shī shuí
+𠓪	qí jī
 𠓫	biǎn
 𠓭	lǎn
 𠓮	lǐn
@@ -27376,8 +27376,8 @@
 𠓵	bì
 𠓶	zhì
 𠓷	bì chéng
-𠓸	shèng
-𠓽	shèng
+𠓸	shèng chéng
+𠓽	shèng chéng
 𠓿	qín
 𠔀	bān
 𠔁	bié
@@ -27401,7 +27401,7 @@
 𠔚	qì
 𠔛	jī
 𠔟	duó
-𠔠	yuè
+𠔠	yuè yào
 𠔨	lián
 𠔯	bān
 𠔰	diǎn
@@ -27414,10 +27414,10 @@
 𠔼	mǎo
 𠔽	rén
 𠔾	zhōng
-𠕁	cóng
+𠕁	cóng cè
 𠕂	zài
 𠕃	wǎng
-𠕄	nà
+𠕄	nà niè
 𠕆	diàn
 𠕇	diàn
 𠕊	tǐng
@@ -27443,7 +27443,7 @@
 𠕧	jiǎo
 𠕨	jì
 𠕩	bēi
-𠕭	zhào
+𠕭	zhào dào
 𠕮	xū
 𠕰	nuó
 𠕲	yǔ
@@ -27545,7 +27545,7 @@
 𠚳	kuò
 𠚴	zhōu
 𠚵	jù
-𠚹	shàn
+𠚹	shàn shān
 𠚺	shà
 𠚻	diāo
 𠚼	bān
@@ -27601,7 +27601,7 @@
 𠜲	yā
 𠜳	bēng
 𠜴	guǒ
-𠜵	guā
+𠜵	guā jiá
 𠜹	jú
 𠜼	qiā
 𠜾	jué guì
@@ -27728,7 +27728,7 @@
 𠢡	zhá
 𠢢	yǒu
 𠢣	diàn
-𠢤	jué
+𠢤	jué juè
 𠢥	bèi
 𠢩	yǎo
 𠢪	piē
@@ -27776,7 +27776,7 @@
 𠤴	xì
 𠤹	quán
 𠤺	tiáo
-𠤼	diào
+𠤼	diào tiáo
 𠤾	hán
 𠥇	yě
 𠥍	ē
@@ -27873,7 +27873,7 @@
 𠩫	yì
 𠩵	lì
 𠩷	diǎn
-𠩺	xī chí
+𠩺	xī chí lí
 𠩿	bì
 𠪂	biǎn
 𠪃	méi
@@ -27939,7 +27939,7 @@
 𠭗	jǐng
 𠭘	jǐng
 𠭙	shēn
-𠭥	suì
+𠭥	suì zhuì
 𠭯	zhā
 𠭰	lí
 𠭴	zhuō
@@ -28075,7 +28075,7 @@
 𠲻	yí
 𠲽	fú
 𠲾	shuò
-𠲿	shuò
+𠲿	shuò shù
 𠳀	yǒng
 𠳁	kěn
 𠳂	huá
@@ -28166,11 +28166,11 @@
 𠷌	jī zé
 𠷍	tà
 𠷎	chóu shòu
-𠷏	wō
+𠷏	wō wěi
 𠷐	jìng jiàng
 𠷑	pō
 𠷒	zhāi
-𠷓	xīn
+𠷓	xīn xīng
 𠷖	biàn
 𠷙	xù
 𠷞	gū
@@ -28262,7 +28262,7 @@
 𠼟	lüè
 𠼠	zhǐ
 𠼡	chóu
-𠼢	jiàng qiàng
+𠼢	jiàng qiàng qiáng
 𠼤	jiān
 𠼩	lún
 𠼪	yí
@@ -28451,7 +28451,7 @@
 𡆆	luǒ
 𡆏	dòu
 𡆕	liàn
-𡆣	niè dí
+𡆣	niè dí niǎn nà
 𡆤	nǎn
 𡆥	jiù
 𡆦	yuè
@@ -28600,7 +28600,7 @@
 𡍡	yì
 𡍤	niè
 𡍥	zhài
-𡍦	huán
+𡍦	huán hún
 𡍨	dù
 𡍪	qì
 𡍫	cè
@@ -28661,7 +28661,7 @@
 𡑎	xūn
 𡑘	zhì
 𡑚	kū
-𡑞	suì
+𡑞	suì zhuì
 𡑟	wō
 𡑢	dié
 𡑣	kū
@@ -28714,10 +28714,10 @@
 𡕉	āng
 𡕏	sǎng
 𡕐	chóu
-𡕒	kuà
+𡕒	kuà kuǎ
 𡕖	jǔ féng
 𡕗	hài
-𡕢	miǎn mǎn
+𡕢	miǎn mǎn wǎn
 𡕥	xuè
 𡕧	hàng
 𡕨	fú
@@ -28782,7 +28782,7 @@
 𡘴	biē
 𡙀	biē
 𡙅	quán
-𡙋	xì
+𡙋	xì quán
 𡙎	jiǎo miǎo
 𡙐	quán
 𡙑	zhǐ
@@ -29042,7 +29042,7 @@
 𡧽	huǎng huāng
 𡨀	chá
 𡨂	wù
-𡨄	xià sāi
+𡨄	xià sāi xiǎ
 𡨅	jú
 𡨇	yǎo xiǎng
 𡨖	fěn
@@ -29155,7 +29155,7 @@
 𡮙	nài
 𡮚	rǔ
 𡮞	zhì
-𡮦	cáo
+𡮦	cáo zāo
 𡮰	lì
 𡮻	lán
 𡮿	chān
@@ -29487,7 +29487,7 @@
 𡽢	dí
 𡽣	yè
 𡽧	náo
-𡽱	jié
+𡽱	jié jiè
 𡽲	bàng
 𡽳	lǎn
 𡽴	cáng
@@ -29656,7 +29656,7 @@
 𢄟	tōng
 𢄠	kōu
 𢄡	lí
-𢄢	zhì
+𢄢	zhì shuì
 𢄣	huì
 𢄤	zǎn
 𢄥	yì
@@ -29665,7 +29665,7 @@
 𢄱	zhì
 𢄳	kuǎ
 𢄵	xiàng
-𢄶	huà
+𢄶	huà huā
 𢄷	liáo
 𢄸	cuì
 𢄹	qiāo
@@ -29859,7 +29859,7 @@
 𢌚	chān
 𢌛	zhēng
 𢌦	zhèng
-𢌨	yán
+𢌨	yán yàn
 𢌲	yìn
 𢌳	kuí
 𢌷	qū
@@ -30200,8 +30200,8 @@
 𢜨	xiè dié
 𢜩	qiān
 𢜪	nuò ruò
-𢜫	xǐng
-𢜬	duó
+𢜫	xǐng xīng
+𢜬	duó duò
 𢜭	jǐ
 𢜮	wǔ
 𢜯	mú móu mǔ
@@ -30286,7 +30286,7 @@
 𢠰	sǒng
 𢠲	fù
 𢠳	biē
-𢠵	tǎng
+𢠵	tǎng chǎng
 𢠷	xiàng
 𢠹	sī xī
 𢠺	bó
@@ -30683,7 +30683,7 @@
 𢷃	nào
 𢷅	lù
 𢷍	yìn
-𢷑	xiǎn
+𢷑	xiǎn zhěn xián
 𢷔	yǐ
 𢷕	miǎo
 𢷖	duǎn
@@ -30734,7 +30734,7 @@
 𢺅	qiè
 𢺆	luò
 𢺇	yào
-𢺈	luán
+𢺈	luán lán
 𢺉	tà
 𢺑	luò
 𢺞	bǎ
@@ -30885,7 +30885,7 @@
 𣀍	chén
 𣀏	chéng
 𣀐	gū
-𣀒	zòng
+𣀒	zòng chòng
 𣀓	chóu dǎo
 𣀔	chuàn chuò
 𣀘	chóu
@@ -31136,7 +31136,7 @@
 𣎲	tǎng
 𣎳	pìn
 𣎴	dǔn è ài
-𣎵	bèi pō
+𣎵	bèi pō pò
 𣎸	liǎo
 𣏀	yǒng
 𣏌	sì
@@ -31144,7 +31144,7 @@
 𣏑	jiǎo
 𣏔	kùn kǔn
 𣏖	zhèn
-𣏗	shù
+𣏗	shù zhù
 𣏚	shí
 𣏞	yóu
 𣏟	pài
@@ -31184,7 +31184,7 @@
 𣑹	xiān
 𣑿	fú
 𣒂	diàn
-𣒃	xí
+𣒃	xí yì
 𣒄	xiē
 𣒅	zhèn
 𣒆	qiào
@@ -31205,7 +31205,7 @@
 𣓉	shà jié
 𣓊	zì
 𣓋	pí
-𣓌	gāo jú
+𣓌	gāo jú gǎo
 𣓏	jìn
 𣓐	yóu
 𣓒	shàn
@@ -31241,7 +31241,7 @@
 𣕁	yí
 𣕃	yù
 𣕄	jiōng
-𣕅	pào
+𣕅	pào bào
 𣕇	xiāo
 𣕉	gǒu
 𣕋	xiè
@@ -31845,7 +31845,7 @@
 𣯆	qí
 𣯋	rù
 𣯌	suō
-𣯍	rǒng
+𣯍	rǒng rǔn
 𣯎	wù
 𣯏	róng rǒng
 𣯐	róng
@@ -31910,7 +31910,7 @@
 𣱶	bǔ
 𣱺	pā
 𣱻	sì
-𣱼	dāo
+𣱼	dāo lè
 𣱽	zhěn
 𣲀	shān
 𣲂	chuǎi
@@ -32133,7 +32133,7 @@
 𤀝	yù
 𤀠	xī
 𤀣	huǎn
-𤀤	suō shàn shuài
+𤀤	suō shàn shuài shà
 𤀦	là
 𤀨	dòu
 𤀩	jiàn
@@ -32152,7 +32152,7 @@
 𤁫	chuā
 𤁮	òu
 𤁯	liè
-𤁰	dí
+𤁰	dí zhí
 𤁱	cài
 𤁳	zhá
 𤁵	lǘ
@@ -32163,7 +32163,7 @@
 𤂀	bì
 𤂁	guó
 𤂃	pì
-𤂆	biāo
+𤂆	biāo guó
 𤂠	yǎn
 𤂤	zhuàn
 𤂲	hóng
@@ -32209,7 +32209,7 @@
 𤄺	biān
 𤄼	jìn
 𤄽	lì
-𤅊	yàn
+𤅊	yàn niè
 𤅋	dòu
 𤅎	màn
 𤅐	gōng
@@ -32257,9 +32257,9 @@
 𤇮	fá
 𤇯	ēn āo
 𤇰	fá
-𤇳	xù xuè
+𤇳	xù xuè miè
 𤇴	yí xī
-𤇾	yíng
+𤇾	yíng yìng
 𤈄	jí
 𤈔	chí
 𤈙	yí
@@ -32335,7 +32335,7 @@
 𤎧	zhù
 𤎭	lǐn yǐn
 𤎯	zēng
-𤎱	juǎn
+𤎱	juǎn zuǎn
 𤎲	hū
 𤎻	xiāo
 𤏗	shěn
@@ -32362,7 +32362,7 @@
 𤑃	xiàn
 𤑄	rè
 𤑓	yuè
-𤑕	xūn
+𤑕	xūn xùn
 𤑗	liǎo zhāo
 𤑣	shā
 𤑦	shì
@@ -32424,7 +32424,7 @@
 𤕟	shū
 𤕢	xiáo
 𤕦	níng
-𤕭	jiāng
+𤕭	jiāng jiàng qiāng
 𤕯	jiāng zhuàng
 𤕷	diào
 𤕽	qiáng
@@ -32488,7 +32488,7 @@
 𤗻	chàn
 𤗾	dāng
 𤗿	tǎi
-𤘀	dào
+𤘀	dào shòu
 𤘃	lì
 𤘅	yá
 𤘆	yá
@@ -33029,7 +33029,7 @@
 𤰈	bèi fú
 𤰌	chuán
 𤰑	pú
-𤰙	kē gé
+𤰙	kē gé gā
 𤰚	lā lá
 𤰝	quǎn
 𤰟	hàng
@@ -33159,7 +33159,7 @@
 𤶓	zhǐ
 𤶕	tùn
 𤶖	fú
-𤶘	hū
+𤶘	hū fú
 𤶚	niè
 𤶛	yì
 𤶜	zhuàng
@@ -33237,7 +33237,7 @@
 𤸳	ái
 𤸴	suǒ
 𤸵	bù
-𤸷	qún
+𤸷	qún wán
 𤸸	yì
 𤸹	yǎn
 𤸻	nà
@@ -33280,7 +33280,7 @@
 𤺎	xiē
 𤺏	pān
 𤺐	niè
-𤺓	bié
+𤺓	bié biē
 𤺔	shè
 𤺕	fèi
 𤺖	mǐn
@@ -33528,7 +33528,7 @@
 𥄫	jí
 𥄱	fèi
 𥄲	mié
-𥄴	xuè jué
+𥄴	xuè jué xué
 𥄵	xù yù
 𥄶	sī
 𥄷	jǔ
@@ -33606,7 +33606,7 @@
 𥇙	huò
 𥇚	qī
 𥇛	jū jù xì
-𥇜	zhūn guō
+𥇜	zhūn guō zhùn
 𥇞	diàn
 𥇟	jiǎo
 𥇠	yā
@@ -33674,7 +33674,7 @@
 𥉰	hàn qià
 𥉳	liū
 𥉴	mì
-𥉵	má
+𥉵	má mǎ
 𥉶	lù
 𥉷	qī
 𥉸	kēng
@@ -34452,7 +34452,7 @@
 𥬬	niè
 𥬭	lì liè
 𥬮	jiāng
-𥬯	kǎo
+𥬯	kǎo kào
 𥬰	cè zhà
 𥬱	chòng
 𥬲	zhuā duò
@@ -34761,7 +34761,7 @@
 𥹁	zhā zuò
 𥹂	pēi
 𥹄	mí
-𥹆	míng
+𥹆	míng mí
 𥹇	fàn
 𥹉	nà
 𥹊	sì
@@ -34882,7 +34882,7 @@
 𥾨	hú
 𥾬	dī
 𥾮	jué
-𥾯	diào
+𥾯	diào dào
 𥾹	shǒu
 𥾼	wǎng
 𥿃	nà
@@ -34903,7 +34903,7 @@
 𥿦	zhōu
 𥿧	xiǎng
 𥿨	míng
-𥿩	zì
+𥿩	zì cì
 𥿪	huāng
 𥿫	mí yì wèi
 𥿭	xì
@@ -35104,7 +35104,7 @@
 𦈺	zhǒu
 𦈻	zhǎn
 𦉂	zhōng
-𦉆	chá
+𦉆	chá chà
 𦉈	chuí
 𦉉	liù
 𦉎	suī
@@ -35225,7 +35225,7 @@
 𦎞	shān
 𦎢	jí
 𦎣	yān
-𦎦	wù
+𦎦	wù yù
 𦎧	chún dūn dùn
 𦎨	máng
 𦎫	chún
@@ -35340,7 +35340,7 @@
 𦒴	lǎo
 𦒶	shù
 𦒺	dào
-𦒻	diǎn
+𦒻	diǎn diàn
 𦓈	xiòng
 𦓋	wàng
 𦓍	chě
@@ -35448,7 +35448,7 @@
 𦗒	guō
 𦗓	lù
 𦗔	zhāo
-𦗕	mí
+𦗕	mí mǐ
 𦗖	liáo
 𦗗	zhé
 𦗛	qǔ
@@ -35522,7 +35522,7 @@
 𦚣	hén
 𦚥	hóu yóu
 𦚦	zhēng
-𦚧	chǔn
+𦚧	chǔn rùn
 𦚨	shì
 𦚩	wǎ
 𦚫	xié
@@ -35622,7 +35622,7 @@
 𦞟	mí
 𦞡	wěng
 𦞢	hùn
-𦞣	sāo
+𦞣	sāo sào
 𦞤	xìn zǐ
 𦞥	zhé
 𦞦	huò hè
@@ -35757,7 +35757,7 @@
 𦤎	gāo
 𦤕	yuè
 𦤘	yōng
-𦤙	wà
+𦤙	wà niè
 𦤚	bó
 𦤝	mián
 𦤟	xìn
@@ -35781,7 +35781,7 @@
 𦥎	zhì
 𦥏	zhì
 𦥐	zhì
-𦥑	jú jǔ póu
+𦥑	jú jǔ póu jū
 𦥖	hán xián
 𦥚	pīng
 𦥝	yǎo
@@ -36020,7 +36020,7 @@
 𦮹	fú
 𦮺	sī
 𦮻	juān
-𦮼	jì qí
+𦮼	jì qí qì
 𦮾	nì
 𦯀	bèn
 𦯅	xù
@@ -36147,7 +36147,7 @@
 𦴚	tiáo
 𦵐	niè
 𦵟	chí
-𦵡	xiōng gōng
+𦵡	xiōng gōng qiōng
 𦵣	hùn
 𦵦	dí
 𦵧	láng
@@ -36231,7 +36231,7 @@
 𦺆	gāo
 𦺇	dú
 𦺉	fū
-𦺊	guān
+𦺊	guān huán
 𦺋	sǎo
 𦺌	sǒu
 𦺍	jiǎn
@@ -36352,7 +36352,7 @@
 𦾲	jì
 𦾳	liē
 𦾴	fán
-𦾵	qióng
+𦾵	qióng yíng
 𦾶	jiàn
 𦾷	lù
 𦾸	duān
@@ -36508,7 +36508,7 @@
 𧆉	fēng
 𧆊	biē
 𧆏	mǎn
-𧆐	gàn
+𧆐	gàn gòng
 𧆑	huò suǐ
 𧆓	cū
 𧆕	yǒu
@@ -36647,7 +36647,7 @@
 𧋉	qī
 𧋊	shā shuō
 𧋌	dù
-𧋍	dì xué
+𧋍	dì xué zhé
 𧋎	lí
 𧋏	yì
 𧋐	xí
@@ -36849,7 +36849,7 @@
 𧒑	shǔ
 𧒓	sè
 𧒔	qiú
-𧒕	qī
+𧒕	qī qì
 𧒖	guò
 𧒗	sè
 𧒘	guǒ
@@ -36994,7 +36994,7 @@
 𧗹	xìn xiān
 𧗼	huī
 𧗿	shuài
-𧘂	chōng
+𧘂	chōng chòng
 𧘃	háng
 𧘈	liǎo
 𧘍	jiāng
@@ -37082,7 +37082,7 @@
 𧛼	xiè
 𧛽	wèi
 𧛾	kè
-𧜁	shài shā shǎi
+𧜁	shài shā shǎi shà
 𧜂	shī
 𧜃	shòu
 𧜅	jiè
@@ -37094,7 +37094,7 @@
 𧜞	mán màn
 𧜠	shuài
 𧜡	kè
-𧜣	diǎo
+𧜣	diǎo diāo
 𧜤	yī
 𧜦	sù
 𧜧	chuāng
@@ -37215,7 +37215,7 @@
 𧡤	piān
 𧡦	kuí
 𧡨	tí
-𧡩	huǎn
+𧡩	huǎn xuǎn
 𧡪	dān dàn
 𧡫	guì kuì
 𧡬	chēn
@@ -38238,7 +38238,7 @@
 𨈋	yuè
 𨈌	luán
 𨈎	luán
-𨈓	léng
+𨈓	léng lāng
 𨈕	wǎi
 𨈖	dìn
 𨈗	nèn
@@ -38327,9 +38327,9 @@
 𨋨	hún
 𨋩	bì fú
 𨋫	tiāo
-𨋬	zhěng chèng
+𨋬	zhěng chèng chéng
 𨋮	hōng chūn
-𨋯	yì
+𨋯	yì zhuǎi
 𨋰	cì
 𨋲	bìng
 𨋷	gōng
@@ -38355,7 +38355,7 @@
 𨌥	fú
 𨌧	è
 𨌨	tāo
-𨌩	táng
+𨌩	táng tàng
 𨌫	juān
 𨌬	chào
 𨌭	tà
@@ -38388,7 +38388,7 @@
 𨍯	jú
 𨍰	kē
 𨍲	hú gǔn
-𨍳	yáo
+𨍳	yáo diāo
 𨍴	táng
 𨍶	qióng
 𨍷	rǒng
@@ -38397,7 +38397,7 @@
 𨍺	jī
 𨎉	zhì
 𨎋	táng chēng
-𨎌	zhǐ
+𨎌	zhǐ zhì
 𨎍	kāng liáng
 𨎔	yàng
 𨎖	tǎng chǎng
@@ -38587,7 +38587,7 @@
 𨖵	jiǎo
 𨖶	xiàng
 𨖷	shà
-𨖹	zhì
+𨖹	zhì rì
 𨖼	chòng
 𨖾	biān
 𨖿	wēi
@@ -38646,7 +38646,7 @@
 𨙸	qí zhī
 𨙹	shǎo
 𨙺	niǔ
-𨙻	nà
+𨙻	nà nuó
 𨙽	qín
 𨚍	bì bèi
 𨚓	bì fèi fú
@@ -39433,7 +39433,7 @@
 𨺮	xùn
 𨺵	zhuì
 𨺸	mǎo
-𨺹	jiǎo
+𨺹	jiǎo jiāo
 𨺿	zhǎn
 𨻀	pí bī
 𨻁	xī
@@ -39523,7 +39523,7 @@
 𨾎	kuí
 𨾒	háng
 𨾓	gē yì
-𨾔	fàng
+𨾔	fàng fāng
 𨾗	kuí xié
 𨾚	guī fū
 𨾛	chǐ qí
@@ -39559,7 +39559,7 @@
 𩀫	òu
 𩀲	sǎn
 𩀶	wéi huī mí
-𩀼	sǎn
+𩀼	sǎn sàn
 𩀿	jīn
 𩁌	wéi
 𩁞	cài
@@ -39873,7 +39873,7 @@
 𩋏	niè
 𩋒	bīng
 𩋗	guǒ
-𩋘	xié
+𩋘	xié wā
 𩋙	diào
 𩋜	jū
 𩋝	suǒ
@@ -39913,7 +39913,7 @@
 𩌍	jiǎ
 𩌏	bó fú bù fù
 𩌐	tà
-𩌑	yuǎn
+𩌑	yuǎn yuān
 𩌘	tà
 𩌝	chuí
 𩌠	xiōng
@@ -40142,12 +40142,12 @@
 𩒪	zhèn
 𩒮	qiú
 𩒰	ě
-𩒳	huì
+𩒳	huì mèi
 𩒴	hòng
 𩒵	qǐng
 𩒷	chē rǒng
 𩒺	fù
-𩒼	hōng
+𩒼	hōng hóng
 𩒽	xī
 𩒾	wú
 𩒿	máng
@@ -40191,7 +40191,7 @@
 𩔋	hàng
 𩔔	yóng
 𩔕	qiú
-𩔗	lèi
+𩔗	lèi lì
 𩔘	áng
 𩔙	pǐ xìn
 𩔚	wēng wěng
@@ -40492,13 +40492,13 @@
 𩝝	kào gāo
 𩝞	cāng
 𩝟	chā
-𩝠	qiǔ
+𩝠	qiǔ qiū
 𩝣	dā
 𩝥	sù
 𩝨	huā
 𩝷	wū
 𩝸	yuān
-𩝽	jiàng
+𩝽	jiàng qiǎng
 𩝾	xiǎng
 𩝿	zhāi
 𩞀	sǎn chěn càn
@@ -40628,7 +40628,7 @@
 𩢕	bù
 𩢖	mò
 𩢘	pǒ
-𩢛	gé
+𩢛	gé gě
 𩢞	liú
 𩢡	rǎn
 𩢨	gān
@@ -41040,7 +41040,7 @@
 𩰀	chōng
 𩰃	zhàn
 𩰍	biàn
-𩰎	wēng
+𩰎	wēng xuàn
 𩰓	hòng
 𩰗	pīn
 𩰙	sè
@@ -41130,7 +41130,7 @@
 𩲴	yāng
 𩲵	sū
 𩲷	kuí
-𩲹	chāng
+𩲹	chāng làng
 𩲻	yáo
 𩲾	yù
 𩳅	shū
@@ -41189,7 +41189,7 @@
 𩴩	biāo
 𩴪	qí
 𩴮	yì
-𩴱	bīn
+𩴱	bīn pín
 𩴲	méng
 𩴳	chà
 𩴴	nuó
@@ -41413,7 +41413,7 @@
 𩾋	zhòng
 𩾌	kāng
 𩾎	yōu
-𩾒	xiāo
+𩾒	xiāo liāo
 𩾓	xiāo
 𩾔	cì
 𩾕	chì
@@ -41486,7 +41486,7 @@
 𪀠	xún
 𪀣	jú
 𪀥	zhái
-𪀦	chì
+𪀦	chì shì
 𪀧	lǎo
 𪀩	qí dàn chú
 𪀪	xiū
@@ -41994,10 +41994,10 @@
 𪑕	hǔn
 𪑖	bēn
 𪑗	qiè
-𪑙	jīn qián
+𪑙	jīn qián jiān
 𪑚	lái lí
 𪑜	zhǐ
-𪑝	yú
+𪑝	yú yù
 𪑟	cì
 𪑦	yè
 𪑧	dié
@@ -42130,7 +42130,7 @@
 𪕱	hú
 𪕳	sī
 𪕴	lǐ
-𪕶	yì
+𪕶	yì è
 𪕷	gǔ
 𪕹	táng
 𪖀	què

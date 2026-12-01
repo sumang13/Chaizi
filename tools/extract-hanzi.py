@@ -28,18 +28,19 @@ DEFAULT_CACHE = os.path.join(os.environ.get("TEMP", ROOT), "chaizi-analysis")
 # ---------------------------------------------------------------- 汉典 MDX
 def extract_mdx(path):
     """从汉典.mdx 抽出单字条目：拼音 / 笔顺编号 / 总笔画 / 繁体字 / 简体字"""
-    try:
-        from readmdict import MDX
-    except ImportError:
-        sys.exit("需要先安装 readmdict：pip install readmdict")
-
-    # readmdict 顶层强制 import lzo；本词典未使用 LZO 块，用空壳顶掉
+    # readmdict 顶层强制 import lzo；本词典未使用 LZO 块，用空壳顶掉。
+    # 必须在 import readmdict 之前注册，否则 readmdict/__init__.py 会直接退出。
     if "lzo" not in sys.modules:
         import types
 
         stub = types.ModuleType("lzo")
         stub.decompress = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("block is LZO-compressed"))
         sys.modules["lzo"] = stub
+
+    try:
+        from readmdict import MDX
+    except ImportError:
+        sys.exit("需要先安装 readmdict：pip install readmdict")
 
     import html as htmlmod
 
@@ -210,13 +211,27 @@ def main():
         parts = [p for p in r["py"].split() if VALID_PY.match(p)]
         return parts or None
 
+    def merge_py(primary, extra):
+        """合并两个来源的读音：pinyin-data 在前，补入汉典独有的读音（如 朅 → qiè hé）。
+
+        汉典偶尔把带 ü / 特殊元音的读音截断成单个字母（略 l、虐 n），这类补音丢弃；
+        汉典是唯一来源时保持原样，避免丢字。
+        """
+        if not primary:
+            return list(extra or [])
+        out = list(primary)
+        for r in extra or []:
+            if r not in out and not (len(r) == 1 and r.isascii()):
+                out.append(r)
+        return out
+
     py_rows = []
     for ch in sorted(set(ids) | set(py) | {c for c in zd if hz_py(c)}, key=ord):
-        read = py.get(ch) or hz_py(ch)
+        read = merge_py(py.get(ch), hz_py(ch))
         if read:
             py_rows.append(ch + "\t" + " ".join(read))
     with open(os.path.join(OUT, "py.tsv"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("# 读音：pinyin-data（MIT）+ 汉典补充；格式 字<TAB>读音（空格分隔）\n")
+        f.write("# 读音：pinyin-data（MIT）与汉典读音的并集（多音字补全）；格式 字<TAB>读音（空格分隔）\n")
         f.write("\n".join(py_rows) + "\n")
 
     # 总笔画校验集（合成笔顺时，汉典总笔画与合成位数一致的字才显示画数）

@@ -23,6 +23,7 @@
 ## 4. 拼音数据
 
 - 来源：https://github.com/mozillazg/pinyin-data （`pinyin.txt`，基于 Unihan 与汉典）
+- 补充来源：汉典 MDict 的「拼音」字段，与 pinyin-data 取并集（同一多音字补齐两边的读音，如 `朅` → `qiè hé`）
 - 许可：MIT
 - 用途：`vendor/py.tsv` → `web/data/py.js`，覆盖 45,719 字
 
