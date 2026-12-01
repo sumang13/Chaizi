@@ -8,9 +8,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("2.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.0.1")]
 
 namespace Chaizi
 {
@@ -94,10 +94,14 @@ namespace Chaizi
         private const int WM_WINDOWPOSCHANGING = 0x0046;
         private const int WM_ENTERSIZEMOVE = 0x0231;
         private const int WM_EXITSIZEMOVE = 0x0232;
+        private const int WM_SIZE = 0x0005;
         private const uint SWP_NOSIZE = 0x0001;
         private const uint SWP_NOZORDER = 0x0004;
         private const uint SWP_NOACTIVATE = 0x0010;
         private bool _inDpiChange;
+        private bool _applyingBounds;   // 程序自身在改窗口尺寸（初始布局、读档、DPI 迁移）
+        private int _curDpi = 96;
+        private Size _logicalSize = Size.Empty; // 96 DPI 下的窗口尺寸，跨屏切换以它为基准
 
         [DllImport("user32.dll")]
         private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
@@ -145,7 +149,14 @@ namespace Chaizi
             Controls.Add(_view);
 
             Load += OnFormLoad;
-            ResizeEnd += delegate { if (WindowState == FormWindowState.Normal) _expectedSize = Size; };
+            ResizeEnd += delegate
+            {
+                if (WindowState == FormWindowState.Normal)
+                {
+                    _expectedSize = Size;
+                    UpdateLogicalSize();
+                }
+            };
             FormClosing += OnClosing;
             DragEnter += OnDragEnter;
             DragDrop += OnDragDrop;
@@ -163,17 +174,35 @@ namespace Chaizi
             if (_sizeApplied) return;
             _sizeApplied = true;
             float scale = 1f;
-            try { uint d = Program.GetDpiForWindow(Handle); if (d > 0) scale = d / 96f; } catch { }
-            if (scale <= 0.1f) { try { scale = DeviceDpi / 96f; } catch { } }
+            int dpi = 96;
+            try { uint d = Program.GetDpiForWindow(Handle); if (d > 0) { scale = d / 96f; dpi = (int)d; } } catch { }
+            if (scale <= 0.1f) { try { scale = DeviceDpi / 96f; dpi = (int)Math.Round(scale * 96); } catch { } }
+            _curDpi = dpi > 0 ? dpi : 96;
             var wa = Screen.FromControl(this).WorkingArea;
             int w = Math.Min((int)(1040 * scale), (int)(wa.Width * 0.95));
             int h = Math.Min((int)(720 * scale), (int)(wa.Height * 0.95));
             MinimumSize = new Size(Math.Min((int)(880 * scale), w), Math.Min((int)(560 * scale), h));
             _expectedSize = new Size(w, h);
-            Size = new Size(w, h);
-            Location = new Point(
-                wa.Left + (wa.Width - w) / 2,
-                wa.Top + (wa.Height - h) / 2);
+            _applyingBounds = true;
+            try
+            {
+                Size = new Size(w, h);
+                Location = new Point(
+                    wa.Left + (wa.Width - w) / 2,
+                    wa.Top + (wa.Height - h) / 2);
+            }
+            finally { _applyingBounds = false; }
+            UpdateLogicalSize();
+        }
+
+        /// <summary>按当前 DPI 记录「逻辑尺寸」（96 DPI 基准），跨屏切换时用它换算，避免逐次累积放大。</summary>
+        private void UpdateLogicalSize()
+        {
+            if (_curDpi <= 0 || WindowState != FormWindowState.Normal) return;
+            if (Width <= 0 || Height <= 0) return;
+            _logicalSize = new Size(
+                (int)Math.Round(Width * 96.0 / _curDpi),
+                (int)Math.Round(Height * 96.0 / _curDpi));
         }
 
         private async void InitAsync()
@@ -543,8 +572,11 @@ namespace Chaizi
                 if (!screen.IntersectsWith(r)) return;
                 if (r.Width > screen.Width) r.Width = screen.Width;
                 if (r.Height > screen.Height) r.Height = screen.Height;
-                Bounds = r;
+                _applyingBounds = true;
+                try { Bounds = r; }
+                finally { _applyingBounds = false; }
                 _expectedSize = r.Size;
+                UpdateLogicalSize();
             }
             catch { }
         }
@@ -558,49 +590,129 @@ namespace Chaizi
             else if (m.Msg == WM_EXITSIZEMOVE)
             {
                 _inSizeMove = false;
-                if (WindowState == FormWindowState.Normal) _expectedSize = Size;
+                if (WindowState == FormWindowState.Normal)
+                {
+                    _expectedSize = Size;
+                    UpdateLogicalSize();
+                }
             }
-            else if (m.Msg == WM_WINDOWPOSCHANGING && _sizeApplied && !_inSizeMove && !_inDpiChange && WindowState == FormWindowState.Normal)
+            else if (m.Msg == WM_SIZE)
+            {
+                base.WndProc(ref m);
+                // 捕捉贴边/键盘调整等非鼠标拖拽的尺寸变化；拖拽过程由 WM_EXITSIZEMOVE 收尾
+                if (WindowState == FormWindowState.Normal && !_inSizeMove && !_inDpiChange && !_applyingBounds)
+                {
+                    _expectedSize = Size;
+                    UpdateLogicalSize();
+                }
+                return;
+            }
+            else if (m.Msg == WM_WINDOWPOSCHANGING && _sizeApplied && !_inSizeMove && !_inDpiChange && !_applyingBounds && WindowState == FormWindowState.Normal)
             {
                 // WebView2 在还原时会以“边框级”的增量把父窗口撑大，这里挡掉这种小幅增长
                 var wp = (WINDOWPOS)Marshal.PtrToStructure(m.LParam, typeof(WINDOWPOS));
                 if ((wp.flags & SWP_NOSIZE) == 0)
                 {
-                    int dw = wp.cx - Width;
-                    int dh = wp.cy - Height;
-                    if (dw > 0 && dw <= 40 && dh >= 0 && dh <= 40)
+                    int refW = _expectedSize.Width > 0 ? _expectedSize.Width : Width;
+                    int refH = _expectedSize.Height > 0 ? _expectedSize.Height : Height;
+                    int dw = wp.cx - refW;
+                    int dh = wp.cy - refH;
+                    if (dw > 0 && dw <= 48 && dh >= 0 && dh <= 48)
                     {
-                        wp.cx = Width;
-                        wp.cy = Height;
+                        wp.cx = refW;
+                        wp.cy = refH;
                         Marshal.StructureToPtr(wp, m.LParam, false);
                     }
                 }
             }
             else if (m.Msg == WM_DPICHANGED && _sizeApplied)
             {
-                // 按系统建议的矩形平滑迁移，不重新居中，避免拖动时跳动
-                _inDpiChange = true;
-                try
-                {
-                    var r = (RECT)Marshal.PtrToStructure(m.LParam, typeof(RECT));
-                    int w = r.Right - r.Left;
-                    int h = r.Bottom - r.Top;
-                    if (w > 0 && h > 0)
-                    {
-                        // 先按新 DPI 收紧最小尺寸，避免旧 MinSize 把窗口顶大
-                        float s = w / 1040f;
-                        MinimumSize = new Size(Math.Min((int)(880 * s), w), Math.Min((int)(560 * s), h));
-                        SetWindowPos(Handle, IntPtr.Zero, r.Left, r.Top, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
-                        _expectedSize = new Size(w, h);
-                    }
-                }
-                finally
-                {
-                    _inDpiChange = false;
-                }
+                ApplyDpiChange(ref m);
                 return;
             }
             base.WndProc(ref m);
+        }
+
+        /// <summary>
+        /// 跨屏 DPI 迁移：始终按「逻辑尺寸 × 新 DPI」重算，而不是在窗口当前物理尺寸上叠加缩放。
+        /// 这样无论系统/WebView2 在这条路径上重复发多少次 WM_DPICHANGED，尺寸都不会累积放大。
+        /// </summary>
+        private void ApplyDpiChange(ref Message m)
+        {
+            int newDpi = (int)(m.WParam.ToInt64() & 0xFFFF);
+            if (newDpi <= 0) newDpi = 96;
+            var r = (RECT)Marshal.PtrToStructure(m.LParam, typeof(RECT));
+            int sugW = r.Right - r.Left;
+            int sugH = r.Bottom - r.Top;
+
+            // 重复/伪消息（DPI 未变）直接交给默认处理，避免重复应用
+            if (newDpi == _curDpi)
+            {
+                base.WndProc(ref m);
+                return;
+            }
+
+            _inDpiChange = true;
+            try
+            {
+                int minW = (int)Math.Round(880 * newDpi / 96.0);
+                int minH = (int)Math.Round(560 * newDpi / 96.0);
+                MinimumSize = new Size(minW, minH);
+
+                int w, h;
+                if (_logicalSize.Width > 0 && _logicalSize.Height > 0)
+                {
+                    w = (int)Math.Round(_logicalSize.Width * newDpi / 96.0);
+                    h = (int)Math.Round(_logicalSize.Height * newDpi / 96.0);
+                }
+                else
+                {
+                    w = sugW;
+                    h = sugH;
+                }
+                if (w <= 0 || h <= 0) { w = sugW; h = sugH; }
+
+                var wa = WorkAreaFor(r);
+                w = Math.Max(minW, Math.Min(w, wa.Width));
+                h = Math.Max(minH, Math.Min(h, wa.Height));
+                int x = Math.Max(wa.Left, Math.Min(r.Left, wa.Right - w));
+                int y = Math.Max(wa.Top, Math.Min(r.Top, wa.Bottom - h));
+
+                Program.Log("dpi " + _curDpi + "->" + newDpi + " window " + Width + "x" + Height +
+                    " suggested " + sugW + "x" + sugH + " -> " + w + "x" + h + " @" + x + "," + y);
+
+                _curDpi = newDpi;
+                _expectedSize = new Size(w, h);
+
+                // 最大化/最小化时交给系统处理，不按建议矩形改尺寸（否则会把最大化尺寸当成还原尺寸）
+                if (WindowState == FormWindowState.Normal)
+                {
+                    _applyingBounds = true;
+                    try
+                    {
+                        SetWindowPos(Handle, IntPtr.Zero, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+                    }
+                    finally { _applyingBounds = false; }
+                }
+            }
+            finally
+            {
+                _inDpiChange = false;
+            }
+        }
+
+        private Rectangle WorkAreaFor(RECT r)
+        {
+            try
+            {
+                var rect = new Rectangle(r.Left, r.Top, Math.Max(1, r.Right - r.Left), Math.Max(1, r.Bottom - r.Top));
+                return Screen.FromRectangle(rect).WorkingArea;
+            }
+            catch
+            {
+                try { return Screen.FromHandle(Handle).WorkingArea; }
+                catch { return Screen.PrimaryScreen.WorkingArea; }
+            }
         }
 
         private void OnClosing(object sender, FormClosingEventArgs e)
