@@ -3,10 +3,13 @@
 数据来源与前置条件
 ------------------
 1. 汉典 MDict（可选，但笔顺的主力来源）：
-     汉典.mdx 放在 Chaizi/汉典/ 下，运行 `python tools/extract-hanzi.py --mdx 汉典/汉典.mdx`
+     汉典.mdx 放在 Chaizi/三方文件/汉典/ 下，运行
+     `python tools/extract-hanzi.py --mdx 三方文件/汉典/汉典.mdx`
      需要 `pip install readmdict`（MIT，纯 Python；该词典的块未压缩，无需 python-lzo）
-2. pinyin-data（可选，拼音主力）：
-     https://github.com/mozillazg/pinyin-data 的 pinyin.txt（MIT），放到 --cache 目录
+2. pinyin-data（可选，拼音主力，MIT）：
+     https://github.com/mozillazg/pinyin-data，默认目录 Chaizi/三方文件/pinyin-data-0.16.0。
+     新口径：kTGHZ2013 ∪ kXHC1983 优先；两表都没有的字用 kHanyuPinyin；
+     再没有的字用同目录的 pinyin.txt（旧口径兜底，避免丢字）。
 3. CNMan 笔顺（可选，8105 规范字校正）：
      npm 包 chinese-character-strokes（ISC），解到 --cache/ccs/package/笔顺数据.js
 4. 规范字表：直接读已提交的 vendor/norm.tsv（来源：国务院《通用规范汉字表》附件1）
@@ -101,17 +104,52 @@ def load_zd(cache, mdx_path):
     return rows
 
 
-def load_pinyin(cache):
-    p = os.path.join(cache, "pinyin.txt")
-    if not os.path.exists(p):
-        print("提示：未找到 pinyin.txt，跳过拼音（只保留汉典读音）")
-        return {}
+def read_unihan_table(path):
+    """读 pinyin-data 的 Unihan 字段文件（U+XXXX: 读音1,读音2  # 字）"""
     out = {}
-    for line in open(p, encoding="utf-8"):
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
         m = re.match(r"U\+([0-9A-Fa-f]+):\s*([^#]+)", line)
-        if m:
-            out[chr(int(m[1], 16))] = [x.strip() for x in re.split(r"[,，\s]+", m[2]) if x.strip()]
+        if not m:
+            continue
+        toks = [x.strip() for x in re.split(r"[,，\s]+", m[2]) if x.strip()]
+        if toks:
+            out[chr(int(m[1], 16))] = toks
     return out
+
+
+def load_pinyin(pinyin_dir):
+    """新口径：kTGHZ2013 ∪ kXHC1983 优先；只有两表都没有的字才取 kHanyuPinyin。
+
+    只要字出现在 TGHZ/XHC 任一表里，就以两表的并集为准，不再补 kHanyuPinyin 的又音
+    （例如 干：TGHZ/XHC 只有 gān,gàn，kHanyuPinyin 的 àn 不取）。
+    """
+    tghz = read_unihan_table(os.path.join(pinyin_dir, "kTGHZ2013.txt"))
+    xhc = read_unihan_table(os.path.join(pinyin_dir, "kXHC1983.txt"))
+    hanyu = read_unihan_table(os.path.join(pinyin_dir, "kHanyuPinyin.txt"))
+    out = {}
+    for ch in set(tghz) | set(xhc):
+        toks = []
+        for t in tghz.get(ch, []) + xhc.get(ch, []):
+            if t not in toks:
+                toks.append(t)
+        out[ch] = toks
+    for ch, toks in hanyu.items():
+        if ch not in out:
+            out[ch] = list(toks)
+    if not out:
+        print("警告：未找到 kTGHZ2013/kXHC1983/kHanyuPinyin，拼音只保留汉典读音")
+    return out
+
+
+def load_pinyin_legacy(cache, pinyin_dir):
+    """旧口径 pinyin.txt：仅用于新三表都没覆盖的字，避免整行丢拼音（如 〇）。"""
+    for p in (os.path.join(cache, "pinyin.txt"), os.path.join(pinyin_dir, "pinyin.txt")):
+        if os.path.exists(p):
+            return read_unihan_table(p)
+    print("提示：未找到 pinyin.txt，新三表未覆盖的字只能靠汉典读音")
+    return {}
 
 
 def load_cnman(cache):
@@ -158,6 +196,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mdx", help="汉典.mdx 路径（首次运行时可生成缓存）")
     ap.add_argument("--cache", default=DEFAULT_CACHE, help="中间文件目录")
+    ap.add_argument("--pinyin", default=os.path.join(ROOT, "三方文件", "pinyin-data-0.16.0"),
+                    help="pinyin-data 目录（kTGHZ2013 / kXHC1983 / kHanyuPinyin）")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
 
@@ -176,7 +216,8 @@ def main():
         print("警告：缺少 web/data/ids.js，无法计算合成笔顺校验集（先运行 tools/make-data.mjs）")
 
     zd = load_zd(args.cache, args.mdx)
-    py = load_pinyin(args.cache)
+    py = load_pinyin(args.pinyin)
+    py_legacy = load_pinyin_legacy(args.cache, args.pinyin)
     ccs = load_cnman(args.cache)
 
     def hz_bs(ch):
@@ -226,12 +267,13 @@ def main():
         return out
 
     py_rows = []
-    for ch in sorted(set(ids) | set(py) | {c for c in zd if hz_py(c)}, key=ord):
-        read = merge_py(py.get(ch), hz_py(ch))
+    for ch in sorted(set(ids) | set(py) | set(py_legacy) | {c for c in zd if hz_py(c)}, key=ord):
+        read = merge_py(py.get(ch) or py_legacy.get(ch), hz_py(ch))
         if read:
             py_rows.append(ch + "\t" + " ".join(read))
     with open(os.path.join(OUT, "py.tsv"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("# 读音：pinyin-data（MIT）与汉典读音的并集（多音字补全）；格式 字<TAB>读音（空格分隔）\n")
+        f.write("# 读音：kTGHZ2013∪kXHC1983 优先，缺字取 kHanyuPinyin、再缺取 pinyin.txt；与汉典并集；"
+                "格式 字<TAB>读音（空格分隔）\n")
         f.write("\n".join(py_rows) + "\n")
 
     # 总笔画校验集（合成笔顺时，汉典总笔画与合成位数一致的字才显示画数）

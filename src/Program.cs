@@ -1,16 +1,18 @@
 ﻿using System;
 using System.Drawing;
 using System.IO;
+using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.0.3.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.3.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.0.3")]
+[assembly: System.Reflection.AssemblyVersion("2.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.0")]
 
 namespace Chaizi
 {
@@ -325,6 +327,7 @@ namespace Chaizi
                 string s = null;
                 try { s = e.TryGetWebMessageAsString(); } catch { }
                 if (s != null && s.StartsWith("lookup|", StringComparison.Ordinal)) LookupCustom(s.Substring(7));
+                else if (s != null && s.StartsWith("zdic|", StringComparison.Ordinal)) FetchZdic(s.Substring(5));
                 return;
             }
             if (raw.IndexOf("\"custom.pick\"", StringComparison.Ordinal) >= 0) { PickCustom(); return; }
@@ -349,6 +352,68 @@ namespace Chaizi
             }
             sb.Append("]}");
             SendHostJson(sb.ToString());
+        }
+
+        // 汉典在线（zdic.net）查询：只取拼音与笔顺编号，用于和本地数据对照
+        private void FetchZdic(string ch)
+        {
+            if (string.IsNullOrEmpty(ch)) return;
+            ThreadPool.QueueUserWorkItem(delegate { FetchZdicWorker(ch); });
+        }
+
+        private void FetchZdicWorker(string ch)
+        {
+            string pinyin = null, bs = null, error = null;
+            try
+            {
+                try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { }
+                var url = "https://www.zdic.net/hans/" + Uri.EscapeDataString(ch);
+                var req = (HttpWebRequest)WebRequest.Create(url);
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0";
+                req.Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+                req.Referer = "https://www.zdic.net/";
+                req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+                req.Timeout = 8000;
+                req.ReadWriteTimeout = 8000;
+                try { req.Headers.Add("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8"); } catch { }
+                using (var resp = (HttpWebResponse)req.GetResponse())
+                using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+                {
+                    var html = sr.ReadToEnd();
+                    pinyin = FirstMatch(html, "class=\"meta-pinyin\"[^>]*>\\s*([^<]+?)\\s*<");
+                    bs = FirstMatch(html, "笔顺</span>\\s*<span class=\"meta-value[^\"]*\">\\s*([1-5]+)");
+                    if (pinyin != null) pinyin = pinyin.Trim();
+                    if (pinyin == null && bs == null) error = "页面中未找到拼音/笔顺";
+                }
+            }
+            catch (WebException wex)
+            {
+                var hr = wex.Response as HttpWebResponse;
+                error = hr != null ? "HTTP " + (int)hr.StatusCode : wex.Message;
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+            var sb = new StringBuilder();
+            sb.Append("{\"cmd\":\"zdic.result\",\"ch\":").Append(JsonStr(ch))
+              .Append(",\"ok\":").Append(error == null ? "true" : "false")
+              .Append(",\"pinyin\":").Append(JsonStr(pinyin))
+              .Append(",\"bs\":").Append(JsonStr(bs))
+              .Append(",\"error\":").Append(JsonStr(error))
+              .Append('}');
+            var json = sb.ToString();
+            try { _view.BeginInvoke((Action)delegate { SendHostJson(json); }); } catch { }
+        }
+
+        private static string FirstMatch(string html, string pattern)
+        {
+            try
+            {
+                var m = Regex.Match(html, pattern);
+                return m.Success ? m.Groups[1].Value : null;
+            }
+            catch { return null; }
         }
 
         private void LookupCustom(string ch)

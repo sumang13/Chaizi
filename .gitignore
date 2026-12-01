@@ -16,8 +16,12 @@ npm-debug.log*
 # 原始素材（web/assets/xiaohe.png 已收录同一张图）
 小鹤音形-Full.png
 
-# 汉典 MDict 原始词典体积过大（>100MB），只提交 tools 抽出的 vendor/*.tsv
-汉典/
+# 第三方原始词典（汉典 MDict、pinyin-data、现代汉语词典）体积大，不随仓库分发
+三方文件/
+
+# 临时缓存
+.cache/
+__pycache__/
 
 # 用户自定义词库配置（程序目录生成）
 custom.txt

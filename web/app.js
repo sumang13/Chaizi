@@ -57,7 +57,7 @@
     });
   }
 
-  /* ---------- 标题区：拼音 / 笔顺 / 规范字 ---------- */
+  /* ---------- 标题区：拼音 / 笔顺 / 字表 ---------- */
   var LEVEL_NAME = { 1: "一级字", 2: "二级字", 3: "三级字" };
 
   function relBtn(ch) {
@@ -68,6 +68,77 @@
   }
 
   function sep() { return el("span", "zero", "·"); }
+
+  // 本字身份：一级字 / 二级字 / 三级字 / 表外字
+  function statusName(ch) {
+    var lv = NORM.levelOf[ch];
+    return lv && LEVEL_NAME[lv] ? LEVEL_NAME[lv] : "表外字";
+  }
+
+  function statusChip(ch) {
+    var name = statusName(ch);
+    var c = el("span", "st", name);
+    c.title = name === "表外字"
+      ? "不在《通用规范汉字表》（8105 字）内"
+      : "《通用规范汉字表》" + name;
+    return c;
+  }
+
+  function relItem(ch) {
+    var w = el("span", "relitem");
+    w.appendChild(relBtn(ch));
+    w.appendChild(statusChip(ch));
+    return w;
+  }
+
+  // 同一关系词下连续的字合成一组，渲染成「关系词 字[身份] 字[身份]」
+  function relGroups(list) {
+    var out = [];
+    list.forEach(function (e) {
+      var g = out[out.length - 1];
+      if (!g || g.label !== e.label) { g = { label: e.label, chars: [] }; out.push(g); }
+      if (g.chars.indexOf(e.ch) < 0) g.chars.push(e.ch);
+    });
+    return out;
+  }
+
+  function renderNorm(ch) {
+    var box = $("titleNorm");
+    box.innerHTML = "";
+    box.appendChild(el("span", "k", "字表"));
+    box.appendChild(statusChip(ch));
+
+    // 相关字：繁简关系排第一行，异体关系排第二行
+    var n = C.normOf(ch, NORM);
+    var entries = [];
+    n.trad.forEach(function (c) { entries.push({ label: "繁体", ch: c }); });
+    n.vars.forEach(function (c) { entries.push({ label: "异体", ch: c }); });
+    n.up.forEach(function (r) { entries.push({ label: r.k === "t" ? "简体" : "异体", ch: r.ch }); });
+
+    var first = [], second = [];
+    entries.forEach(function (e) { (e.label === "异体" ? second : first).push(e); });
+
+    var relBox = $("titleRel");
+    relBox.innerHTML = "";
+    var lines = el("div", "rellines");
+    [first, second].forEach(function (list) {
+      var groups = relGroups(list);
+      if (!groups.length) return;
+      var line = el("div", "relline");
+      groups.forEach(function (g) {
+        line.appendChild(el("span", "relword", g.label));
+        g.chars.forEach(function (c) { line.appendChild(relItem(c)); });
+      });
+      lines.appendChild(line);
+    });
+
+    var hasRel = lines.childNodes.length > 0;
+    relBox.style.display = hasRel ? "" : "none";
+    if (hasRel) {
+      relBox.appendChild(el("span", "k", "相关字"));
+      relBox.appendChild(lines);
+    }
+  }
 
   function headRow(id, label, groups) {
     var box = $(id);
@@ -105,31 +176,11 @@
     }
     headRow("titleBs", "笔顺", groups);
 
-    // 规范字 / 繁体 / 异体
-    var n = C.normOf(ch, NORM);
-    var normGroups = [];
-    if (n.level && LEVEL_NAME[n.level]) normGroups.push([el("span", "lv", LEVEL_NAME[n.level])]);
-    if (n.canon.length) {
-      var gc = [el("span", "k", "规范字")];
-      n.canon.forEach(function (c) {
-        gc.push(relBtn(c));
-        var lv = NORM.levelOf[c];
-        if (lv && LEVEL_NAME[lv]) gc.push(el("span", "lv", "（" + LEVEL_NAME[lv] + "）"));
-      });
-      normGroups.push(gc);
-    }
-    if (n.trad.length) {
-      var gt = [el("span", "k", "繁体")];
-      n.trad.forEach(function (c) { gt.push(relBtn(c)); });
-      normGroups.push(gt);
-    }
-    if (n.vars.length) {
-      var gv = [el("span", "k", "异体")];
-      n.vars.forEach(function (c) { gv.push(relBtn(c)); });
-      normGroups.push(gv);
-    }
-    if (!normGroups.length) normGroups.push([el("span", "lv", "表外")]);
-    headRow("titleNorm", "字表", normGroups);
+    // 字表：本字身份 + 相关字
+    renderNorm(ch);
+
+    // 汉典在线（zdic）拼音/笔顺对照
+    renderZdic(ch, py || "", st ? st.text : "");
   }
 
   /* ---------- render tree ---------- */
@@ -237,12 +288,14 @@
   function renderIx(ch) {
     var box = $("ixBox");
     box.innerHTML = "";
+    var link = $("ixLink");
+    if (link) link.href = "https://www.flypy.cc/ix/?q=" + encodeURIComponent(encodeURIComponent(ch));
     var d = IX[ch];
     if (!d) {
       box.appendChild(el("span", "chip muted", "未收录（小鹤表 8,407 字）"));
       return;
     }
-    var rows = [["全码", d["1"], true], ["二分", d["2"], false], ["三分", d["3"], false], ["拼音", d["4"], false]];
+    var rows = [["全码", d["1"], true], ["二分", d["2"], false], ["三分", d["3"], false]];
     rows.forEach(function (r) {
       if (!r[1]) return;
       var row = el("div", "ix-row");
@@ -261,11 +314,6 @@
       row.appendChild(v);
       box.appendChild(row);
     });
-    var a = el("a", "ix-link", "在 flypy.cc 打开 ↗");
-    a.href = "https://www.flypy.cc/ix/?q=" + encodeURIComponent(encodeURIComponent(ch));
-    a.target = "_blank";
-    a.rel = "noreferrer";
-    box.appendChild(a);
   }
 
   /* ---------- 自定义音形（用户词库，逐次热读取） ---------- */
@@ -353,6 +401,11 @@
       else customMsg("输入汉字查看编码");
       return;
     }
+    if (d.cmd === "zdic.result") {
+      zdicCache[d.ch] = d;
+      if (zdicCur.ch === d.ch) { clearTimeout(zdicCur.timer); showZdic(d); }
+      return;
+    }
     if (d.cmd === "custom.lookup") {
       if (d.ch !== state.ch) return;
       clearTimeout(customState.timer);
@@ -360,6 +413,71 @@
       if (d.name) { customState.name = d.name; customLabel(); }
       renderCustomCodes(d.ch, d.codes || []);
     }
+  }
+
+  /* ---------- 汉典在线（zdic.net，只取拼音与笔顺编号） ---------- */
+  var zdicCache = {};
+  var zdicCur = { ch: null, py: "", bs: "", timer: 0 };
+
+  function hostPostStr(s) {
+    try { if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage(s); } catch (e) {}
+  }
+
+  function zdicLine(label, remote, local, isPinyin) {
+    var row = el("div", "ix-row");
+    row.appendChild(el("span", "ix-k", label));
+    var v = el("span", "ix-v");
+    if (!remote) {
+      v.appendChild(el("span", "chip muted", "—"));
+    } else {
+      v.appendChild(el("span", "zdic-v", remote));
+      var same;
+      if (isPinyin) {
+        var first = String(remote).split(/\s+/)[0];
+        same = String(local || "").split(/\s+/).indexOf(first) >= 0;
+      } else {
+        same = String(local || "").replace(/\s+/g, "") === String(remote).replace(/\s+/g, "");
+      }
+      var cmp = el("span", "zdic-cmp" + (same ? "" : " diff"), "本地 " + (local || "—"));
+      cmp.title = same ? "与本地数据一致" : "与本地数据不一致";
+      v.appendChild(cmp);
+    }
+    row.appendChild(v);
+    return row;
+  }
+
+  function showZdic(d) {
+    var box = $("zdicBox");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!d.ok) {
+      box.appendChild(el("span", "chip muted", d.error || "在线数据不可用"));
+      return;
+    }
+    box.appendChild(zdicLine("拼音", d.pinyin, zdicCur.py, true));
+    box.appendChild(zdicLine("笔顺", d.bs, zdicCur.bs, false));
+  }
+
+  function renderZdic(ch, py, bs) {
+    var box = $("zdicBox");
+    if (!box) return;
+    zdicCur.ch = ch; zdicCur.py = py || ""; zdicCur.bs = bs || "";
+    clearTimeout(zdicCur.timer);
+    box.innerHTML = "";
+    var open = $("zdicOpen");
+    if (open) open.href = "https://www.zdic.net/hans/" + encodeURIComponent(ch);
+    if (!CUSTOM_READY) {
+      box.appendChild(el("span", "chip muted", "仅桌面程序支持"));
+      return;
+    }
+    if (zdicCache[ch]) { showZdic(zdicCache[ch]); return; }
+    box.appendChild(el("span", "chip muted", "查询中…"));
+    hostPostStr("zdic|" + ch);
+    zdicCur.timer = setTimeout(function () {
+      if (zdicCur.ch !== ch) return;
+      box.innerHTML = "";
+      box.appendChild(el("span", "chip muted", "在线查询超时"));
+    }, 12000);
   }
 
   var containsSeq = 0;
@@ -539,6 +657,11 @@
     $("backBtn").onclick = function () { goNav(-1); };
     $("fwdBtn").onclick = function () { goNav(1); };
     $("customPick").onclick = pickCustom;
+    $("zdicRefresh").onclick = function () {
+      if (!state.ch) return;
+      delete zdicCache[state.ch];
+      renderZdic(state.ch, zdicCur.py, zdicCur.bs);
+    };
     if (CUSTOM_READY) {
       window.chrome.webview.addEventListener("message", onHostMessage);
       hostPost({ cmd: "custom.info" });

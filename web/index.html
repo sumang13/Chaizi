@@ -24,6 +24,7 @@
           <div class="meta" id="titlePy"></div>
           <div class="meta" id="titleBs"></div>
           <div class="meta" id="titleNorm"></div>
+          <div class="meta rels" id="titleRel"></div>
         </div>
       </div>
       <div class="tools">
@@ -39,14 +40,24 @@
 
   <aside class="pane info-pane">
     <dl class="facts">
-      <div><dt>结构</dt><dd id="fStruct">—</dd></div>
-      <div><dt>层级</dt><dd id="fDepth">—</dd></div>
-      <div><dt>叶子</dt><dd id="fLeaves">—</dd></div>
-      <div><dt>状态</dt><dd id="fStatus">—</dd></div>
-      <div><dt>IDS</dt><dd id="fRaw" class="raw">—</dd></div>
+      <div><dt>结构</dt><dd id="fStruct">—</dd><dt class="sep">状态</dt><dd id="fStatus">—</dd></div>
+      <div><dt>层级</dt><dd id="fDepth">—</dd><dt class="sep">叶子</dt><dd id="fLeaves">—</dd></div>
+      <div class="wide"><dt>IDS</dt><dd id="fRaw" class="raw">—</dd></div>
     </dl>
     <div class="block">
-      <div class="label">小鹤音形 <span class="src">flypy.cc</span></div>
+      <div class="label label-row">
+        <span>汉典在线</span>
+        <span class="src" id="zdicSrc">zdic.net</span>
+        <a class="ix-link" id="zdicOpen" href="https://www.zdic.net/" target="_blank" rel="noreferrer">打开</a>
+        <button class="linkbtn" id="zdicRefresh" title="重新获取 zdic 数据">刷新</button>
+      </div>
+      <div id="zdicBox" class="ix"></div>
+    </div>
+    <div class="block">
+      <div class="label label-row">
+        <span>小鹤音形</span>
+        <a class="ix-link" id="ixLink" href="https://www.flypy.cc/ix/" target="_blank" rel="noreferrer">在 flypy.cc 中查看 ↗</a>
+      </div>
       <div id="ixBox" class="ix"></div>
     </div>
     <div class="block">
@@ -103,7 +114,7 @@
       <div id="batchResult" class="batch-result"></div>
     </div>
     <div id="aboutPane" class="hidden">
-      <p>拆字查询 v2.0.3</p>
+      <p>拆字查询 v2.1.0</p>
       <p>拆解数据：CJKVI IDS（基于 CHISE IDS Database），覆盖 89,937 个字符。</p>
       <p>音形数据：flypy.cc 的 ixdata.json（8,407 字），仅作并列展示。</p>
       <p>拼音数据：pinyin-data（MIT，Unicode/汉典），汉字 45,719 个；笔顺数据：汉典 + CNMan，57,943 个（未收录的字按部件推定）。</p>

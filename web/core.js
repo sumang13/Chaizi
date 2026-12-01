@@ -202,21 +202,23 @@
       if (p.length < 3 || !p[0]) continue;
       var row = { t: Array.from(p[1] || ""), v: Array.from(p[2] || "") };
       rows[p[0]] = row;
-      row.t.concat(row.v).forEach(function (c) {
-        (rev[c] || (rev[c] = [])).push(p[0]);
-      });
+      // 反向表保留来源列（t=繁体、v=异体），渲染时据此选「简体/异体」
+      row.t.forEach(function (c) { (rev[c] || (rev[c] = [])).push({ ch: p[0], k: "t" }); });
+      row.v.forEach(function (c) { (rev[c] || (rev[c] = [])).push({ ch: p[0], k: "v" }); });
     }
     return { levelOf: levelOf, rows: rows, rev: rev };
   }
 
   function normOf(ch, norm) {
-    if (!norm) return { level: 0, trad: [], vars: [], canon: [] };
+    if (!norm) return { level: 0, trad: [], vars: [], up: [], canon: [] };
     var row = norm.rows[ch];
+    var up = norm.rev[ch] || [];
     return {
-      level: norm.levelOf[ch] || 0,
-      trad: row ? row.t : [],
-      vars: row ? row.v : [],
-      canon: norm.rev[ch] || []
+      level: norm.levelOf[ch] || 0,   // 0 = 不在 8105 分级内（表外字）
+      trad: row ? row.t : [],         // 本字作为规范字时的繁体字
+      vars: row ? row.v : [],         // 本字作为规范字时的异体字
+      up: up,                         // 本字作为变体时的 [{ch, k}]，k: t=繁体列 / v=异体列
+      canon: up.map(function (r) { return r.ch; })
     };
   }
 
