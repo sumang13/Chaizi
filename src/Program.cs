@@ -10,9 +10,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.3.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.3.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.3")]
+[assembly: System.Reflection.AssemblyVersion("2.1.4.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.4.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.4")]
 
 namespace Chaizi
 {
@@ -96,6 +96,23 @@ namespace Chaizi
         private static DateTime _hygxNext = DateTime.MinValue;
         private static DateTime _zdicBlockedUntil = DateTime.MinValue;
         private static DateTime _hygxBlockedUntil = DateTime.MinValue;
+
+        // 在线结果磁盘缓存：exe 目录 online-cache.tsv，永久保存（不设过期时间与条数上限）
+        private static readonly object CacheGate = new object();
+        private static bool _cacheLoaded;
+        private static string _cacheFile;
+        private static readonly System.Collections.Generic.Dictionary<string, CacheRow> ZdicCache =
+            new System.Collections.Generic.Dictionary<string, CacheRow>();
+        private static readonly System.Collections.Generic.Dictionary<string, CacheRow> HygxCache =
+            new System.Collections.Generic.Dictionary<string, CacheRow>();
+
+        private sealed class CacheRow
+        {
+            public long Ts;
+            public string Pinyin;
+            public string A;
+            public string B;
+        }
 
         private readonly string _webRoot;
         private readonly string _startChar;
@@ -339,8 +356,10 @@ namespace Chaizi
                 string s = null;
                 try { s = e.TryGetWebMessageAsString(); } catch { }
                 if (s != null && s.StartsWith("lookup|", StringComparison.Ordinal)) LookupCustom(s.Substring(7));
-                else if (s != null && s.StartsWith("zdic|", StringComparison.Ordinal)) FetchZdic(s.Substring(5));
-                else if (s != null && s.StartsWith("hygx|", StringComparison.Ordinal)) FetchHygx(s.Substring(5));
+                else if (s != null && s.StartsWith("zdic!", StringComparison.Ordinal)) FetchZdic(s.Substring(5), true);
+                else if (s != null && s.StartsWith("zdic|", StringComparison.Ordinal)) FetchZdic(s.Substring(5), false);
+                else if (s != null && s.StartsWith("hygx!", StringComparison.Ordinal)) FetchHygx(s.Substring(5), true);
+                else if (s != null && s.StartsWith("hygx|", StringComparison.Ordinal)) FetchHygx(s.Substring(5), false);
                 return;
             }
             if (raw.IndexOf("\"custom.pick\"", StringComparison.Ordinal) >= 0) { PickCustom(); return; }
@@ -368,14 +387,19 @@ namespace Chaizi
         }
 
         // 汉典在线（zdic.net）查询：只取拼音与笔顺编号，用于和本地数据对照
-        private void FetchZdic(string ch)
+        private void FetchZdic(string ch, bool force)
         {
             if (string.IsNullOrEmpty(ch)) return;
-            ThreadPool.QueueUserWorkItem(delegate { FetchZdicWorker(ch); });
+            ThreadPool.QueueUserWorkItem(delegate { FetchZdicWorker(ch, force); });
         }
 
-        private void FetchZdicWorker(string ch)
+        private void FetchZdicWorker(string ch, bool force)
         {
+            if (!force)
+            {
+                var cached = CacheGet("zdic", ch);
+                if (cached != null) { SendZdicResult(ch, cached.Pinyin, cached.A, null); return; }
+            }
             string pinyin = null, bs = null, error = null;
             try
             {
@@ -403,6 +427,12 @@ namespace Chaizi
             {
                 error = NetError(ex);
             }
+            if (error == null) CachePut("zdic", ch, pinyin, bs, null);
+            SendZdicResult(ch, pinyin, bs, error);
+        }
+
+        private void SendZdicResult(string ch, string pinyin, string bs, string error)
+        {
             var sb = new StringBuilder();
             sb.Append("{\"cmd\":\"zdic.result\",\"ch\":").Append(JsonStr(ch))
               .Append(",\"ok\":").Append(error == null ? "true" : "false")
@@ -415,14 +445,19 @@ namespace Chaizi
         }
 
         // 汉语国学（hanyuguoxue.com）：拼音、笔顺名称、笔顺编码
-        private void FetchHygx(string ch)
+        private void FetchHygx(string ch, bool force)
         {
             if (string.IsNullOrEmpty(ch)) return;
-            ThreadPool.QueueUserWorkItem(delegate { FetchHygxWorker(ch); });
+            ThreadPool.QueueUserWorkItem(delegate { FetchHygxWorker(ch, force); });
         }
 
-        private void FetchHygxWorker(string ch)
+        private void FetchHygxWorker(string ch, bool force)
         {
+            if (!force)
+            {
+                var cached = CacheGet("hygx", ch);
+                if (cached != null) { SendHygxResult(ch, cached.Pinyin, cached.A, cached.B, null); return; }
+            }
             string pinyin = null, names = null, code = null, error = null;
             try
             {
@@ -466,6 +501,12 @@ namespace Chaizi
             {
                 error = NetError(ex);
             }
+            if (error == null) CachePut("hygx", ch, pinyin, names, code);
+            SendHygxResult(ch, pinyin, names, code, error);
+        }
+
+        private void SendHygxResult(string ch, string pinyin, string names, string code, string error)
+        {
             var sb = new StringBuilder();
             sb.Append("{\"cmd\":\"hygx.result\",\"ch\":").Append(JsonStr(ch))
               .Append(",\"ok\":").Append(error == null ? "true" : "false")
@@ -568,6 +609,108 @@ namespace Chaizi
                 next = (now > earliest ? now : earliest).AddMilliseconds(MinGapMs);
             }
             if (delay > 0) Thread.Sleep(delay);
+        }
+
+        // ---------------- 在线结果磁盘缓存 ----------------
+        private static long NowTs()
+        {
+            return (long)(DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
+        }
+
+        private static string CacheFilePath()
+        {
+            if (_cacheFile != null) return _cacheFile;
+            var candidates = new string[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "online-cache.tsv"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi", "online-cache.tsv")
+            };
+            foreach (var p in candidates)
+            {
+                try
+                {
+                    var dir = Path.GetDirectoryName(p);
+                    if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                    using (File.Open(p, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite)) { }
+                    _cacheFile = p;
+                    return p;
+                }
+                catch { }
+            }
+            _cacheFile = candidates[1];
+            return _cacheFile;
+        }
+
+        private static void EnsureCacheLoaded()
+        {
+            if (_cacheLoaded) return;
+            lock (CacheGate)
+            {
+                if (_cacheLoaded) return;
+                _cacheLoaded = true;
+                try
+                {
+                    var p = CacheFilePath();
+                    if (!File.Exists(p)) return;
+                    foreach (var line in File.ReadAllLines(p, Encoding.UTF8))
+                    {
+                        if (line.Length == 0 || line[0] == '#') continue;
+                        var f = line.Split('\t');
+                        if (f.Length < 5) continue;
+                        long ts;
+                        if (!long.TryParse(f[2], out ts)) continue;
+                        var row = new CacheRow { Ts = ts, Pinyin = f[3], A = f[4], B = f.Length > 5 ? f[5] : null };
+                        if (f[0] == "zdic") ZdicCache[f[1]] = row;
+                        else if (f[0] == "hygx") HygxCache[f[1]] = row;
+                    }
+                }
+                catch { }
+            }
+        }
+
+        private static CacheRow CacheGet(string kind, string ch)
+        {
+            EnsureCacheLoaded();
+            lock (CacheGate)
+            {
+                var dict = kind == "zdic" ? ZdicCache : HygxCache;
+                CacheRow row;
+                if (!dict.TryGetValue(ch, out row)) return null;
+                return row;
+            }
+        }
+
+        private static void CachePut(string kind, string ch, string pinyin, string a, string b)
+        {
+            EnsureCacheLoaded();
+            lock (CacheGate)
+            {
+                var dict = kind == "zdic" ? ZdicCache : HygxCache;
+                dict[ch] = new CacheRow { Ts = NowTs(), Pinyin = pinyin, A = a, B = b };
+                SaveCache();
+            }
+        }
+
+        private static void SaveCache()
+        {
+            try
+            {
+                var sb = new StringBuilder();
+                sb.Append("# Chaizi online cache v1\n");
+                foreach (var kv in ZdicCache)
+                {
+                    sb.Append("zdic\t").Append(kv.Key).Append('\t').Append(kv.Value.Ts).Append('\t')
+                      .Append(kv.Value.Pinyin ?? "").Append('\t').Append(kv.Value.A ?? "").Append('\n');
+                }
+                foreach (var kv in HygxCache)
+                {
+                    sb.Append("hygx\t").Append(kv.Key).Append('\t').Append(kv.Value.Ts).Append('\t')
+                      .Append(kv.Value.Pinyin ?? "").Append('\t').Append(kv.Value.A ?? "").Append('\t')
+                      .Append(kv.Value.B ?? "").Append('\n');
+                }
+                File.WriteAllText(CacheFilePath(), sb.ToString(), new UTF8Encoding(false));
+            }
+            catch { }
         }
 
         private static string NetError(Exception ex)

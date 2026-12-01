@@ -508,7 +508,7 @@
     }
     zdicPending[ch] = 1;
     box.appendChild(el("span", "chip muted", "查询中…"));
-    hostPostStr("zdic|" + ch);
+    hostPostStr((force ? "zdic!" : "zdic|") + ch);
     zdicCur.timer = setTimeout(function () {
       delete zdicPending[ch];
       if (zdicCur.ch !== ch) return;
@@ -577,7 +577,7 @@
     }
     hygxPending[ch] = 1;
     box.appendChild(el("span", "chip muted", "查询中…"));
-    hostPostStr("hygx|" + ch);
+    hostPostStr((force ? "hygx!" : "hygx|") + ch);
     hygxCur.timer = setTimeout(function () {
       delete hygxPending[ch];
       if (hygxCur.ch !== ch) return;
