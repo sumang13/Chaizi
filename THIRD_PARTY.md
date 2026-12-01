@@ -19,3 +19,22 @@
 ## 3. 键位图
 
 - `web/assets/xiaohe.png` 为小鹤音形字根图，版权归原作者；仅作说明用途。
+
+## 4. 拼音数据
+
+- 来源：https://github.com/mozillazg/pinyin-data （`pinyin.txt`，基于 Unihan 与汉典）
+- 许可：MIT
+- 用途：`vendor/py.tsv` → `web/data/py.js`，覆盖 45,719 字
+
+## 5. 笔顺数据
+
+- 主要来源：汉典 MDict 词典（2012-09-20 版，`汉典.mdx`），由 `tools/extract-hanzi.py` 抽出单字的「笔顺编号」与「总笔画」
+- 校正来源：https://github.com/CNMan/UnicodeCJK-WuBi （GB 13000.1 笔顺规范），8105 规范字优先取该表；npm 包 `chinese-character-strokes`（ISC）
+- 处理规则：汉典笔顺仅在「编号位数 == 总笔画」时采信；未收录的字按 IDS 部件编号合成，并在界面标注「推定」
+- 说明：派生数据以事实性编号为主，原始 MDict 文件不随仓库分发（见 `.gitignore`）
+
+## 6. 规范字对照表
+
+- 来源：国务院《通用规范汉字表》（2013）附件1《规范字与繁体字、异体字对照表》
+- 用途：`vendor/norm.tsv` → `web/data/norm.js`（3,120 规范字 / 2,546 组繁体 / 792 组异体）
+- 说明：官方文件通常不受著作权保护；转录差异以官方 PDF 为准

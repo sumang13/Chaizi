@@ -20,12 +20,17 @@
     <div class="pane-head">
       <div class="title">
         <span class="big" id="titleChar">—</span>
-        <span class="sub" id="titleCp"></span>
+        <div class="title-side">
+          <div class="meta" id="titlePy"></div>
+          <div class="meta" id="titleBs"></div>
+          <div class="meta" id="titleNorm"></div>
+        </div>
       </div>
       <div class="tools">
         <button class="btn small" id="expandAll">展开</button>
         <button class="btn small" id="collapseAll">折叠</button>
-        <button class="btn small" id="backBtn" disabled>←</button>
+        <button class="btn small" id="backBtn" disabled title="后退（Alt+←）">←</button>
+        <button class="btn small" id="fwdBtn" disabled title="前进（Alt+→）">→</button>
       </div>
     </div>
     <div id="tree" class="tree"></div>
@@ -43,6 +48,14 @@
     <div class="block">
       <div class="label">小鹤音形 <span class="src">flypy.cc</span></div>
       <div id="ixBox" class="ix"></div>
+    </div>
+    <div class="block">
+      <div class="label label-row">
+        <span>自定义音形</span>
+        <span class="src" id="customSrc"></span>
+        <button class="linkbtn" id="customPick" disabled>选择…</button>
+      </div>
+      <div id="customBox" class="ix"></div>
     </div>
     <div class="block">
       <div class="label">叶子序列</div>
@@ -90,8 +103,12 @@
       <div id="batchResult" class="batch-result"></div>
     </div>
     <div id="aboutPane" class="hidden">
+      <p>拆字查询 v2.0.0</p>
       <p>拆解数据：CJKVI IDS（基于 CHISE IDS Database），覆盖 89,937 个字符。</p>
       <p>音形数据：flypy.cc 的 ixdata.json（8,407 字），仅作并列展示。</p>
+      <p>拼音数据：pinyin-data（MIT，Unicode/汉典），汉字 45,719 个；笔顺数据：汉典 + CNMan，57,943 个（未收录的字按部件推定）。</p>
+      <p>简繁异体：国务院《通用规范汉字表》（2013）附件1。</p>
+      <p>自定义音形：程序目录 custom.txt 指定词库路径（一行），每次查询实时读取，只读不写。</p>
       <p>规则：递归展开到 IDS 不能再拆为止；不做字根映射、不做变体归并、不做截断。</p>
       <p>清除记录：删除程序目录及 %LOCALAPPDATA%\Chaizi 即可。</p>
     </div>
@@ -101,7 +118,7 @@
 <script>
 (function () {
   var v = "?v=" + Date.now().toString(36);
-  var list = ["data/ids.js", "data/ix.js", "core.js", "app.js"];
+  var list = ["data/ids.js", "data/ix.js", "data/bs.js", "data/py.js", "data/norm.js", "core.js", "app.js"];
   for (var i = 0; i < list.length; i++) {
     document.write('<script src="' + list[i] + v + '"><\/script>');
   }

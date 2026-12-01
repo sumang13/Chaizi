@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -7,6 +7,10 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
+
+[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.0.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.0.0")]
 
 namespace Chaizi
 {
@@ -183,6 +187,8 @@ namespace Chaizi
                 core.Settings.IsStatusBarEnabled = false;
                 core.Settings.AreDevToolsEnabled = true;
                 core.Settings.IsZoomControlEnabled = true;
+                // 自定义音形：消息通道按查询实时读文件（只读）
+                core.WebMessageReceived += OnWebMessage;
                 core.NewWindowRequested += delegate(object s2, CoreWebView2NewWindowRequestedEventArgs ev)
                 {
                     ev.Handled = true;
@@ -209,6 +215,219 @@ namespace Chaizi
         private void ShowLoadError(string msg)
         {
             MessageBox.Show(this, msg, "拆字查询", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        /* ---------- 自定义音形词库（只读） ---------- */
+
+        private static string CustomConfigPath()
+        {
+            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "custom.txt");
+        }
+
+        private static string ReadCustomPath()
+        {
+            try
+            {
+                var p = CustomConfigPath();
+                if (!File.Exists(p)) return null;
+                var s = File.ReadAllText(p, Encoding.UTF8).Trim().Trim('\uFEFF');
+                if (s.Length == 0) return null;
+                return Path.IsPathRooted(s) ? s : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, s);
+            }
+            catch { return null; }
+        }
+
+        private static void WriteCustomPath(string path)
+        {
+            var p = CustomConfigPath();
+            var tmp = p + ".tmp";
+            File.WriteAllText(tmp, path, new UTF8Encoding(false));
+            if (File.Exists(p)) File.Delete(p);
+            File.Move(tmp, p);
+        }
+
+        private static string JsonStr(string s)
+        {
+            if (s == null) return "null";
+            var sb = new StringBuilder("\"");
+            foreach (var c in s)
+            {
+                if (c == '"' || c == '\\') { sb.Append('\\'); sb.Append(c); }
+                else if (c < 0x20) sb.Append("\\u").Append(((int)c).ToString("x4"));
+                else sb.Append(c);
+            }
+            sb.Append('"');
+            return sb.ToString();
+        }
+
+        private void SendHostJson(string json)
+        {
+            try { if (_view.CoreWebView2 != null) _view.CoreWebView2.PostWebMessageAsJson(json); } catch { }
+        }
+
+        private void SendCustomInfo()
+        {
+            var path = ReadCustomPath();
+            var ok = path != null && File.Exists(path);
+            SendHostJson("{\"cmd\":\"custom.info\",\"configured\":" + (ok ? "true" : "false") +
+                ",\"name\":" + JsonStr(ok ? Path.GetFileName(path) : "") +
+                ",\"path\":" + JsonStr(path) + "}");
+        }
+
+        private void OnWebMessage(object sender, CoreWebView2WebMessageReceivedEventArgs e)
+        {
+            string raw;
+            try { raw = e.WebMessageAsJson; } catch { return; }
+            if (raw == null) return;
+            if (raw.Length > 0 && raw[0] == '"')
+            {
+                string s = null;
+                try { s = e.TryGetWebMessageAsString(); } catch { }
+                if (s != null && s.StartsWith("lookup|", StringComparison.Ordinal)) LookupCustom(s.Substring(7));
+                return;
+            }
+            if (raw.IndexOf("\"custom.pick\"", StringComparison.Ordinal) >= 0) { PickCustom(); return; }
+            if (raw.IndexOf("\"custom.info\"", StringComparison.Ordinal) >= 0) { SendCustomInfo(); }
+        }
+
+        private void SendLookup(string ch, string name, System.Collections.Generic.List<string> codes, string error)
+        {
+            var sb = new StringBuilder();
+            sb.Append("{\"cmd\":\"custom.lookup\",\"ch\":").Append(JsonStr(ch))
+              .Append(",\"name\":").Append(JsonStr(name))
+              .Append(",\"ok\":").Append(error == null ? "true" : "false")
+              .Append(",\"error\":").Append(error == null ? "null" : JsonStr(error))
+              .Append(",\"codes\":[");
+            if (codes != null)
+            {
+                for (var i = 0; i < codes.Count; i++)
+                {
+                    if (i > 0) sb.Append(',');
+                    sb.Append(JsonStr(codes[i]));
+                }
+            }
+            sb.Append("]}");
+            SendHostJson(sb.ToString());
+        }
+
+        private void LookupCustom(string ch)
+        {
+            var path = ReadCustomPath();
+            var name = path != null ? Path.GetFileName(path) : "";
+            if (path == null)
+            {
+                SendLookup(ch, name, null, "未配置自定义词库：在程序目录 custom.txt 写入路径，或点「选择…」。");
+                return;
+            }
+            if (!File.Exists(path))
+            {
+                SendLookup(ch, name, null, "词库文件不存在：" + path);
+                return;
+            }
+
+            string text;
+            try
+            {
+                byte[] bytes;
+                using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var ms = new MemoryStream())
+                {
+                    fs.CopyTo(ms);
+                    bytes = ms.ToArray();
+                }
+                text = new UTF8Encoding(false, true).GetString(bytes).TrimStart('\uFEFF');
+            }
+            catch (DecoderFallbackException) { SendLookup(ch, name, null, "词库文件不是有效的 UTF-8"); return; }
+            catch (Exception ex) { SendLookup(ch, name, null, "读取失败：" + ex.Message); return; }
+
+            var codes = new System.Collections.Generic.List<string>();
+            foreach (var lineRaw in text.Split('\n'))
+            {
+                var line = lineRaw.TrimEnd('\r');
+                if (line.Length == 0 || line[0] == '#') continue;
+                var t = line.IndexOf('\t');
+                if (t <= 0) continue;
+                if (!string.Equals(line.Substring(0, t), ch, StringComparison.Ordinal)) continue;
+                var code = line.Substring(t + 1).Split('\t')[0].Trim();
+                if (code.Length > 0 && !codes.Contains(code)) codes.Add(code);
+            }
+            SendLookup(ch, name, codes, null);
+        }
+
+        private void PickCustom()
+        {
+            var current = ReadCustomPath();
+            using (var dlg = new OpenFileDialog())
+            {
+                dlg.Title = "选择自定义音形词库（只读）";
+                dlg.Filter = "词库文件 (*.yaml;*.txt;*.dict)|*.yaml;*.txt;*.dict|所有文件 (*.*)|*.*";
+                dlg.CheckFileExists = true;
+                try
+                {
+                    var dir = current != null ? Path.GetDirectoryName(current) : null;
+                    if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir)) dlg.InitialDirectory = dir;
+                }
+                catch { }
+                if (dlg.ShowDialog(this) != DialogResult.OK)
+                {
+                    SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":false,\"cancelled\":true}");
+                    return;
+                }
+                var err = ValidateCustomFile(dlg.FileName);
+                if (err != null)
+                {
+                    SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":false,\"error\":" + JsonStr(err) + "}");
+                    return;
+                }
+                try { WriteCustomPath(dlg.FileName); }
+                catch (Exception ex)
+                {
+                    SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":false,\"error\":" + JsonStr("保存配置失败：" + ex.Message) + "}");
+                    return;
+                }
+                SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":true,\"name\":" + JsonStr(Path.GetFileName(dlg.FileName)) +
+                    ",\"path\":" + JsonStr(dlg.FileName) + "}");
+            }
+        }
+
+        private static string ValidateCustomFile(string path)
+        {
+            byte[] bytes;
+            try
+            {
+                if (new FileInfo(path).Length > 50L * 1024 * 1024) return "文件过大（超过 50MB）";
+                using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var ms = new MemoryStream())
+                {
+                    fs.CopyTo(ms);
+                    bytes = ms.ToArray();
+                }
+            }
+            catch (Exception ex) { return "无法读取：" + ex.Message; }
+
+            string text;
+            try { text = new UTF8Encoding(false, true).GetString(bytes); }
+            catch (DecoderFallbackException) { return "文件不是有效的 UTF-8"; }
+            text = text.TrimStart('\uFEFF');
+
+            var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
+            var valid = 0;
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i];
+                if (line.Length == 0 || line[0] == '#') continue;
+                var t = line.IndexOf('\t');
+                if (t <= 0) return "第 " + (i + 1) + " 行不是「字 + 制表符 + 编码」";
+                var key = line.Substring(0, t);
+                var code = line.Substring(t + 1).Split('\t')[0].Trim();
+                if (new System.Globalization.StringInfo(key).LengthInTextElements != 1)
+                    return "第 " + (i + 1) + " 行的字不是单个字符";
+                if (code.Length == 0 || code.IndexOf(' ') >= 0)
+                    return "第 " + (i + 1) + " 行的编码为空或含空格";
+                valid++;
+            }
+            if (valid == 0) return "没有找到任何「字 + 编码」行";
+            return null;
         }
 
         private void FallbackToEdge(Exception ex)

@@ -1,6 +1,7 @@
 ﻿param(
     [switch]$SkipData,
-    [switch]$NoIx
+    [switch]$NoIx,
+    [switch]$NoEnrich
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -36,6 +37,15 @@ if (-not $NoIx) {
 } else {
     $ix = Join-Path $root "web\data\ix.js"
     if (Test-Path $ix) { Remove-Item $ix -Force }
+}
+if (-not $NoEnrich) {
+    node (Join-Path $root "tools\make-enrich.mjs")
+    if ($LASTEXITCODE -ne 0) { throw "make-enrich failed" }
+} else {
+    foreach ($f in @("bs.js", "py.js", "norm.js")) {
+        $p = Join-Path $root ("web\data\" + $f)
+        if (Test-Path $p) { Remove-Item $p -Force }
+    }
 }
 
 # check generated data

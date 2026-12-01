@@ -3,8 +3,15 @@
   var C = window.ChaiziCore;
   var DATA = window.IDS_DATA || {};
   var IX = window.IX_DATA || {};
+  var PY = C.parseTsv(window.PY_TSV || "");
+  var BS = C.parseTsv(window.BS_TSV || "");
+  var ST = {};
+  Array.from(window.BS_TOTAL || "").forEach(function (c) { ST[c] = 1; });
+  var NORM = C.buildNorm(window.NORM_LEVELS || [], window.NORM_GROUPS || "");
   var MAX_DEPTH = 40;
-  var state = { ch: null, tree: null, alt: 0, stack: [], lastBatch: null };
+  var HISTORY_MAX = 500;   // 存储上限
+  var HISTORY_SHOW = 120;  // 单行渲染上限，超出直接隐藏
+  var state = { ch: null, tree: null, alt: 0, nav: { list: [], pos: -1 }, lastBatch: null };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -27,7 +34,7 @@
     try { return JSON.parse(localStorage.getItem("chaizi.history") || "[]"); } catch (e) { return []; }
   }
   function saveHistory(h) {
-    try { localStorage.setItem("chaizi.history", JSON.stringify(h.slice(0, 30))); } catch (e) {}
+    try { localStorage.setItem("chaizi.history", JSON.stringify(h.slice(0, HISTORY_MAX))); } catch (e) {}
   }
   function pushHistory(ch) {
     var h = loadHistory();
@@ -42,12 +49,87 @@
     box.innerHTML = "";
     var h = loadHistory();
     if (!h.length) { box.appendChild(el("span", "chip muted", "暂无")); return; }
-    h.forEach(function (ch) {
+    h.slice(0, HISTORY_SHOW).forEach(function (ch) {
       var b = el("button", "chip", ch);
       b.title = "查询 " + ch;
       b.onclick = function () { query(ch); };
       box.appendChild(b);
     });
+  }
+
+  /* ---------- 标题区：拼音 / 笔顺 / 规范字 ---------- */
+  var LEVEL_NAME = { 1: "一级字", 2: "二级字", 3: "三级字" };
+
+  function relBtn(ch) {
+    var b = el("button", "rel", ch);
+    b.title = "查询 " + ch;
+    b.onclick = function (e) { e.stopPropagation(); query(ch); };
+    return b;
+  }
+
+  function sep() { return el("span", "zero", "·"); }
+
+  function headRow(id, label, groups) {
+    var box = $(id);
+    box.innerHTML = "";
+    box.appendChild(el("span", "k", label));
+    var used = 0;
+    (groups || []).forEach(function (g) {
+      if (!g || !g.length) return;
+      if (used++) box.appendChild(sep());
+      g.forEach(function (n) { box.appendChild(n); });
+    });
+    if (!used) box.appendChild(el("span", "v zero", "—"));
+  }
+
+  function renderHead(ch) {
+    $("titleChar").textContent = ch;
+
+    // 拼音
+    var py = PY[ch];
+    var pyV = el("span", "v", py || "—");
+    if (!py) pyV.classList.add("zero");
+    if (py) pyV.title = py;
+    headRow("titlePy", "拼音", [[pyV]]);
+
+    // 笔顺
+    var st = C.strokeOf(ch, { bs: BS, ids: DATA, st: ST });
+    var groups = [];
+    if (st) {
+      var mono = el("span", "v mono", st.text);
+      mono.title = st.text + (st.direct ? "" : "（按部件推定）");
+      var g = [mono];
+      if (st.count) g.push(el("span", "lv", "（" + st.count + " 画）"));
+      if (!st.direct) g.push(el("span", "lv", "推定"));
+      groups.push(g);
+    }
+    headRow("titleBs", "笔顺", groups);
+
+    // 规范字 / 繁体 / 异体
+    var n = C.normOf(ch, NORM);
+    var normGroups = [];
+    if (n.level && LEVEL_NAME[n.level]) normGroups.push([el("span", "lv", LEVEL_NAME[n.level])]);
+    if (n.canon.length) {
+      var gc = [el("span", "k", "规范字")];
+      n.canon.forEach(function (c) {
+        gc.push(relBtn(c));
+        var lv = NORM.levelOf[c];
+        if (lv && LEVEL_NAME[lv]) gc.push(el("span", "lv", "（" + LEVEL_NAME[lv] + "）"));
+      });
+      normGroups.push(gc);
+    }
+    if (n.trad.length) {
+      var gt = [el("span", "k", "繁体")];
+      n.trad.forEach(function (c) { gt.push(relBtn(c)); });
+      normGroups.push(gt);
+    }
+    if (n.vars.length) {
+      var gv = [el("span", "k", "异体")];
+      n.vars.forEach(function (c) { gv.push(relBtn(c)); });
+      normGroups.push(gv);
+    }
+    if (!normGroups.length) normGroups.push([el("span", "lv", "表外")]);
+    headRow("titleNorm", "字表", normGroups);
   }
 
   /* ---------- render tree ---------- */
@@ -113,8 +195,6 @@
 
   /* ---------- info ---------- */
   function renderInfo(ch, tree) {
-    $("titleChar").textContent = ch;
-    $("titleCp").textContent = C.cp(ch);
     var root = tree.kids && tree.kids[0];
     $("fStruct").textContent = root && root.t === "op" ? root.name : "—";
     $("fDepth").textContent = String(C.depthOf(tree));
@@ -150,6 +230,7 @@
     }
 
     renderIx(ch);
+    renderCustom(ch);
     renderContains(ch);
   }
 
@@ -185,6 +266,100 @@
     a.target = "_blank";
     a.rel = "noreferrer";
     box.appendChild(a);
+  }
+
+  /* ---------- 自定义音形（用户词库，逐次热读取） ---------- */
+  var CUSTOM_READY = !!(window.chrome && window.chrome.webview && window.chrome.webview.postMessage);
+  var customState = { known: false, configured: false, name: "", seq: 0 };
+
+  function hostPost(obj) {
+    try { window.chrome.webview.postMessage(obj); } catch (e) {}
+  }
+
+  function customLabel() {
+    var btn = $("customPick");
+    btn.textContent = customState.configured ? "更换" : "选择…";
+    btn.disabled = !CUSTOM_READY;
+    btn.title = CUSTOM_READY ? "选择自定义音形词库（只读）" : "仅桌面程序支持（请在 Chaizi.exe 中使用）";
+    var src = $("customSrc");
+    src.textContent = customState.name || "";
+    src.title = customState.name || "";
+  }
+
+  function customMsg(text) {
+    var box = $("customBox");
+    box.innerHTML = "";
+    box.appendChild(el("span", "chip muted", text));
+  }
+
+  function renderCustomCodes(ch, codes) {
+    var box = $("customBox");
+    box.innerHTML = "";
+    if (!codes || !codes.length) {
+      box.appendChild(el("span", "chip muted", "未收录（" + (customState.name || "自定义词库") + "）"));
+      return;
+    }
+    codes.forEach(function (code) {
+      var b = el("button", "code", code);
+      b.title = "复制 " + code;
+      b.onclick = function () { copy(code, "已复制 " + code); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderCustom(ch) {
+    if (!CUSTOM_READY) { customMsg("仅桌面程序支持（请在 Chaizi.exe 中使用）"); return; }
+    if (!customState.known) { customMsg("读取中…"); return; }
+    if (!customState.configured) { customMsg("未选择词库文件"); return; }
+    var seq = ++customState.seq;
+    customMsg("读取中…");
+    hostPost("lookup|" + ch);
+    clearTimeout(customState.timer);
+    customState.timer = setTimeout(function () {
+      if (seq === customState.seq) customMsg("读取失败：桌面程序无响应");
+    }, 3000);
+  }
+
+  function pickCustom() {
+    if (!CUSTOM_READY) return;
+    $("customPick").disabled = true;
+    hostPost({ cmd: "custom.pick" });
+  }
+
+  function onHostMessage(e) {
+    var d = e && e.data;
+    if (!d || !d.cmd) return;
+    if (d.cmd === "custom.info") {
+      customState.known = true;
+      customState.configured = !!d.configured;
+      customState.name = d.name || "";
+      customLabel();
+      if (state.ch) renderCustom(state.ch);
+      else customMsg(customState.configured ? "输入汉字查看编码" : "未选择词库文件");
+      return;
+    }
+    if (d.cmd === "custom.pick") {
+      $("customPick").disabled = !CUSTOM_READY;
+      if (!d.ok) {
+        if (!d.cancelled) toast(d.error || "选择失败");
+        return;
+      }
+      customState.known = true;
+      customState.configured = true;
+      customState.name = d.name || "";
+      customLabel();
+      toast("已切换到 " + customState.name);
+      if (state.ch) renderCustom(state.ch);
+      else customMsg("输入汉字查看编码");
+      return;
+    }
+    if (d.cmd === "custom.lookup") {
+      if (d.ch !== state.ch) return;
+      clearTimeout(customState.timer);
+      if (!d.ok) { customMsg(d.error || "读取失败"); return; }
+      if (d.name) { customState.name = d.name; customLabel(); }
+      renderCustomCodes(d.ch, d.codes || []);
+    }
   }
 
   var containsSeq = 0;
@@ -227,20 +402,42 @@
     return false;
   }
 
-  /* ---------- query ---------- */
+  /* ---------- query / 前进后退 ---------- */
+  function syncNav() {
+    var nav = state.nav;
+    $("backBtn").disabled = nav.pos <= 0;
+    $("fwdBtn").disabled = nav.pos >= nav.list.length - 1;
+  }
+
   function query(ch, opts) {
     opts = opts || {};
     if (!ch || !isSingleChar(ch)) { toast("请输入单个汉字"); return; }
+    var nav = state.nav;
+    if (!opts.history) {
+      // 新查询：截断前进历史
+      nav.list.length = nav.pos + 1;
+      if (nav.list[nav.list.length - 1] !== ch) {
+        nav.list.push(ch);
+        nav.pos = nav.list.length - 1;
+      }
+    }
     state.ch = ch;
     state.alt = 0;
-    if (!opts.noPush) state.stack.push(ch);
     rerender();
-    pushHistory(ch);
+    if (!opts.history) pushHistory(ch);
     var u = "?c=" + encodeURIComponent(ch);
     try { history.replaceState(null, "", u); } catch (e) {}
     document.title = "拆字查询 — " + ch;
     $("empty").style.display = "none";
-    $("backBtn").disabled = state.stack.length < 2;
+    syncNav();
+  }
+
+  function goNav(delta) {
+    var nav = state.nav;
+    var next = nav.pos + delta;
+    if (next < 0 || next >= nav.list.length) return;
+    nav.pos = next;
+    query(nav.list[next], { history: true });
   }
 
   function rerender() {
@@ -248,6 +445,7 @@
     var tree = C.expand(state.ch, { data: DATA, maxDepth: MAX_DEPTH, alt: state.alt });
     state.tree = tree;
     renderTree(tree);
+    renderHead(state.ch);
     renderInfo(state.ch, tree);
   }
 
@@ -338,12 +536,13 @@
     $("modal").onclick = function (e) { if (e.target === this) this.classList.add("hidden"); };
     $("runBatch").onclick = runBatch;
     $("exportBatch").onclick = exportBatch;
-    $("backBtn").onclick = function () {
-      if (state.stack.length < 2) return;
-      state.stack.pop();
-      var prev = state.stack[state.stack.length - 1];
-      query(prev, { noPush: true });
-    };
+    $("backBtn").onclick = function () { goNav(-1); };
+    $("fwdBtn").onclick = function () { goNav(1); };
+    $("customPick").onclick = pickCustom;
+    if (CUSTOM_READY) {
+      window.chrome.webview.addEventListener("message", onHostMessage);
+      hostPost({ cmd: "custom.info" });
+    }
     $("expandAll").onclick = function () {
       Array.prototype.forEach.call(document.querySelectorAll("#tree .node.collapsed"), function (n) {
         n.classList.remove("collapsed");
@@ -364,7 +563,8 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && view.open) { closeMap(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("q").focus(); $("q").select(); }
-      if (e.altKey && e.key === "ArrowLeft") { $("backBtn").click(); }
+      if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); goNav(-1); }
+      if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); goNav(1); }
     });
   }
 
@@ -394,6 +594,8 @@
     bind();
     bindViewer();
     renderHistory();
+    customLabel();
+    customMsg(CUSTOM_READY ? "读取中…" : "仅桌面程序支持（请在 Chaizi.exe 中使用）");
     if (/[?&]map=1/.test(location.search)) { openMap(); }
     var m = location.search.match(/[?&]c=([^&]+)/);
     if (m) {

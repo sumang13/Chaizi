@@ -118,8 +118,111 @@
     return lines.join("\n");
   }
 
+  /* ---------- 增强数据：拼音 / 笔顺 / 规范字表 ---------- */
+
+  // 包围、重叠、旋转、翻转结构不参与笔顺合成
+  var STRICT_OPS = { "\u2FF4": 1, "\u2FF5": 1, "\u2FF6": 1, "\u2FF7": 1, "\u2FF8": 1, "\u2FF9": 1,
+    "\u2FFA": 1, "\u2FFB": 1, "\u2FFC": 1, "\u2FFD": 1, "\u2FFE": 1, "\u2FFF": 1 };
+
+  function parseTsv(str) {
+    var out = {};
+    if (!str) return out;
+    var lines = str.split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line) continue;
+      var k = line.indexOf("\t");
+      if (k < 0) continue;
+      out[line.slice(0, k)] = line.slice(k + 1);
+    }
+    return out;
+  }
+
+  // 沿 IDS 向下找「自带笔顺的部件」，遇到包围/重叠/循环就放弃
+  function breakdown(ch, bs, ids, maxParts) {
+    var raw = ids[ch];
+    if (!raw) return null;
+    var tree;
+    try { tree = parseIds(raw.split("\t")[0]); } catch (e) { return null; }
+    if (tree.t === "bad") return null;
+    var out = [], seen = {}, ok = true, guard = 0;
+    var limit = maxParts || 24;
+    function walk(n) {
+      if (!ok) return;
+      if (++guard > 400) { ok = false; return; }
+      if (n.t === "op") {
+        if (STRICT_OPS[n.op]) { ok = false; return; }
+        for (var i = 0; i < n.kids.length; i++) walk(n.kids[i]);
+        return;
+      }
+      if (n.t !== "ch") { ok = false; return; }
+      var c = n.ch;
+      if (bs[c]) { out.push({ ch: c, code: bs[c] }); return; }
+      if (!ids[c] || seen[c] || out.length >= limit) { ok = false; return; }
+      seen[c] = 1;
+      var sub = parseIds(ids[c].split("\t")[0]);
+      if (sub.t === "bad") { ok = false; return; }
+      walk(sub);
+    }
+    walk(tree);
+    return ok && out.length ? out : null;
+  }
+
+  // 返回 null（无数据）或 { direct, code, text, count, parts }
+  function strokeOf(ch, opts) {
+    opts = opts || {};
+    var bs = opts.bs || {}, ids = opts.ids || {}, st = opts.st || null;
+    var code = bs[ch];
+    if (code) return { direct: true, code: code, text: code, count: code.length, parts: null };
+    var parts = breakdown(ch, bs, ids, opts.maxParts);
+    if (!parts) return null;
+    var total = 0;
+    for (var i = 0; i < parts.length; i++) total += parts[i].code.length;
+    return {
+      direct: false, code: null, parts: parts, total: total,
+      text: parts.map(function (p) { return p.ch + p.code; }).join(" + "),
+      // 只有汉典「总笔画」与合成位数一致时才敢显示画数（由构建期校验）
+      count: st && st[ch] ? total : null
+    };
+  }
+
+  // 规范字表：levels 为三级字符串，groupsTsv 为「规范字\t繁体\t异体」
+  function buildNorm(levels, groupsTsv) {
+    var levelOf = {}, rows = {}, rev = {};
+    levels = levels || [];
+    for (var lv = 0; lv < levels.length; lv++) {
+      var arr = Array.from(levels[lv] || "");
+      for (var i = 0; i < arr.length; i++) if (!levelOf[arr[i]]) levelOf[arr[i]] = lv + 1;
+    }
+    var lines = (groupsTsv || "").split("\n");
+    for (var j = 0; j < lines.length; j++) {
+      var line = lines[j];
+      if (!line) continue;
+      var p = line.split("\t");
+      if (p.length < 3 || !p[0]) continue;
+      var row = { t: Array.from(p[1] || ""), v: Array.from(p[2] || "") };
+      rows[p[0]] = row;
+      row.t.concat(row.v).forEach(function (c) {
+        (rev[c] || (rev[c] = [])).push(p[0]);
+      });
+    }
+    return { levelOf: levelOf, rows: rows, rev: rev };
+  }
+
+  function normOf(ch, norm) {
+    if (!norm) return { level: 0, trad: [], vars: [], canon: [] };
+    var row = norm.rows[ch];
+    return {
+      level: norm.levelOf[ch] || 0,
+      trad: row ? row.t : [],
+      vars: row ? row.v : [],
+      canon: norm.rev[ch] || []
+    };
+  }
+
   var api = { OPS: OPS, cp: cp, parseIds: parseIds, expand: expand, leaves: leaves, flat: flat,
-    depthOf: depthOf, statusOf: statusOf, isPlaceholder: isPlaceholder, labelOf: labelOf, treeText: treeText };
+    depthOf: depthOf, statusOf: statusOf, isPlaceholder: isPlaceholder, labelOf: labelOf, treeText: treeText,
+    parseTsv: parseTsv, breakdown: breakdown, strokeOf: strokeOf, buildNorm: buildNorm, normOf: normOf };
   root.ChaiziCore = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
