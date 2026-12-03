@@ -285,6 +285,7 @@
 
     renderIx(ch);
     renderCustom(ch);
+    renderBf(ch);
     renderContains(ch);
   }
 
@@ -319,49 +320,64 @@
     });
   }
 
-  /* ---------- 自定义音形（用户词库，逐次热读取） ---------- */
+  /* ---------- 自定义词库（音形 + 二分，逐次热读取） ---------- */
   var CUSTOM_READY = !!(window.chrome && window.chrome.webview && window.chrome.webview.postMessage);
-  var customState = { known: false, configured: false, name: "", seq: 0 };
+  var customState = { known: false, configured: false, name: "", path: "", seq: 0 };
+  var bfState = { known: false, configured: false, name: "", path: "", seq: 0, timer: null };
+  var exportDir = "";
 
   function hostPost(obj) {
     try { window.chrome.webview.postMessage(obj); } catch (e) {}
   }
 
   function customLabel() {
-    var btn = $("customPick");
-    btn.textContent = customState.configured ? "更换" : "选择…";
-    btn.disabled = !CUSTOM_READY;
-    btn.title = CUSTOM_READY ? "选择自定义音形词库（只读）" : "仅桌面程序支持（请在 Chaizi.exe 中使用）";
     var src = $("customSrc");
-    src.textContent = customState.name || "";
-    src.title = customState.name || "";
+    var names = [];
+    if (customState.name) names.push(customState.name);
+    if (bfState.name) names.push(bfState.name);
+    src.textContent = names.join(" · ");
+    var paths = [];
+    if (customState.path) paths.push(customState.path);
+    if (bfState.path) paths.push(bfState.path);
+    src.title = paths.join("\n");
   }
 
   function customMsg(text) {
     var box = $("customBox");
     box.innerHTML = "";
-    box.appendChild(el("span", "chip muted", text));
+    if (!text) return;
+    var row = el("div", "ix-row");
+    row.appendChild(el("span", "ix-k", "全码"));
+    var v = el("span", "ix-v");
+    v.appendChild(el("span", "chip muted", text));
+    row.appendChild(v);
+    box.appendChild(row);
   }
 
   function renderCustomCodes(ch, codes) {
     var box = $("customBox");
     box.innerHTML = "";
+    var row = el("div", "ix-row");
+    row.appendChild(el("span", "ix-k", "全码"));
+    var v = el("span", "ix-v");
     if (!codes || !codes.length) {
-      box.appendChild(el("span", "chip muted", "未收录（" + (customState.name || "自定义词库") + "）"));
-      return;
+      v.appendChild(el("span", "chip muted", "未收录（" + (customState.name || "自定义词库") + "）"));
+    } else {
+      codes.forEach(function (code) {
+        var b = el("button", "code", code);
+        b.title = "复制 " + code;
+        b.onclick = function () { copy(code, "已复制 " + code); };
+        v.appendChild(b);
+      });
     }
-    codes.forEach(function (code) {
-      var b = el("button", "code", code);
-      b.title = "复制 " + code;
-      b.onclick = function () { copy(code, "已复制 " + code); };
-      box.appendChild(b);
-    });
+    row.appendChild(v);
+    box.appendChild(row);
   }
 
   function renderCustom(ch) {
     if (!CUSTOM_READY) { customMsg("仅桌面程序支持（请在 Chaizi.exe 中使用）"); return; }
     if (!customState.known) { customMsg("读取中…"); return; }
-    if (!customState.configured) { customMsg("未选择词库文件"); return; }
+    if (!customState.configured) { customMsg("未选择词库文件（在「设置」里选择）"); return; }
     var seq = ++customState.seq;
     customMsg("读取中…");
     hostPost("lookup|" + ch);
@@ -371,37 +387,128 @@
     }, 3000);
   }
 
-  function pickCustom() {
+  function bfMsg(text) {
+    var box = $("bfBox");
+    box.innerHTML = "";
+    if (!text) return;
+    var row = el("div", "ix-row");
+    row.appendChild(el("span", "ix-k", "二分"));
+    var v = el("span", "ix-v");
+    v.appendChild(el("span", "chip muted", text));
+    row.appendChild(v);
+    box.appendChild(row);
+  }
+
+  function renderBf(ch) {
+    if (!CUSTOM_READY) { bfMsg(""); return; }
+    if (!bfState.known) { bfMsg("读取中…"); return; }
+    if (!bfState.configured) { bfMsg(""); return; }
+    var seq = ++bfState.seq;
+    bfMsg("读取中…");
+    hostPost("bf|" + ch);
+    clearTimeout(bfState.timer);
+    bfState.timer = setTimeout(function () {
+      if (seq === bfState.seq) bfMsg("读取失败：桌面程序无响应");
+    }, 3000);
+  }
+
+  function renderBfParts(ch, parts) {
+    var box = $("bfBox");
+    box.innerHTML = "";
+    var row = el("div", "ix-row");
+    row.appendChild(el("span", "ix-k", "二分"));
+    var v = el("span", "ix-v");
+    if (!parts || !parts.length) {
+      v.appendChild(el("span", "chip muted", "未收录（" + (bfState.name || "二分表") + "）"));
+    } else {
+      var text = parts.join(" ");
+      v.textContent = text;
+      row.title = "复制 " + text;
+      row.style.cursor = "pointer";
+      row.onclick = function () { copy(text, "已复制 " + text); };
+    }
+    row.appendChild(v);
+    box.appendChild(row);
+  }
+
+  function settingsRowInfo() {
+    var ixName = $("setIxName"), bfName = $("setBfName"), ed = $("setExportDir");
+    ixName.textContent = customState.configured ? customState.name : "未选择";
+    ixName.title = customState.path || "";
+    bfName.textContent = bfState.configured ? bfState.name : "未选择";
+    bfName.title = bfState.path || "";
+    ed.textContent = exportDir || "未设置（首次导出时选目录）";
+    ed.title = exportDir || "";
+    ["setIxPick", "setBfPick", "setExportPick"].forEach(function (id) {
+      var b = $(id);
+      if (b) b.disabled = !CUSTOM_READY;
+    });
+  }
+
+  function openSettings() {
+    $("modalTitle").textContent = "设置";
+    $("batchPane").classList.add("hidden");
+    $("aboutPane").classList.add("hidden");
+    $("settingsPane").classList.remove("hidden");
+    $("modal").classList.remove("hidden");
+    settingsRowInfo();
+    if (CUSTOM_READY) hostPost({ cmd: "settings.info" });
+  }
+
+  function pickSetting(which) {
     if (!CUSTOM_READY) return;
-    $("customPick").disabled = true;
-    hostPost({ cmd: "custom.pick" });
+    var btn = which === "bf" ? "setBfPick" : which === "ix" ? "setIxPick" : "setExportPick";
+    if ($(btn)) $(btn).disabled = true;
+    hostPost({ cmd: "settings.pick." + which });
   }
 
   function onHostMessage(e) {
     var d = e && e.data;
     if (!d || !d.cmd) return;
-    if (d.cmd === "custom.info") {
+    if (d.cmd === "settings.info") {
       customState.known = true;
-      customState.configured = !!d.configured;
-      customState.name = d.name || "";
+      customState.configured = !!(d.ix && d.ix.configured);
+      customState.name = (d.ix && d.ix.name) || "";
+      customState.path = (d.ix && d.ix.path) || "";
+      bfState.known = true;
+      bfState.configured = !!(d.bf && d.bf.configured);
+      bfState.name = (d.bf && d.bf.name) || "";
+      bfState.path = (d.bf && d.bf.path) || "";
+      exportDir = d.exportDir || "";
       customLabel();
-      if (state.ch) renderCustom(state.ch);
-      else customMsg(customState.configured ? "输入汉字查看编码" : "未选择词库文件");
+      settingsRowInfo();
+      if (state.ch) { renderCustom(state.ch); renderBf(state.ch); }
+      else { customMsg(""); bfMsg(""); }
       return;
     }
-    if (d.cmd === "custom.pick") {
-      $("customPick").disabled = !CUSTOM_READY;
+    if (d.cmd === "settings.pick") {
+      var which = d.which;
+      var btnId = which === "bf" ? "setBfPick" : which === "ix" ? "setIxPick" : "setExportPick";
+      if ($(btnId)) $(btnId).disabled = !CUSTOM_READY;
       if (!d.ok) {
-        if (!d.cancelled) toast(d.error || "选择失败");
+        if (!d.cancelled) toast(d.error || "设置失败");
         return;
       }
-      customState.known = true;
-      customState.configured = true;
-      customState.name = d.name || "";
+      if (which === "ix") {
+        customState.known = true;
+        customState.configured = true;
+        customState.name = d.name || "";
+        customState.path = d.path || "";
+        toast("音形词库：" + customState.name);
+      } else if (which === "bf") {
+        bfState.known = true;
+        bfState.configured = true;
+        bfState.name = d.name || "";
+        bfState.path = d.path || "";
+        toast("二分表：" + bfState.name);
+      } else {
+        exportDir = d.path || "";
+        toast("导出目录：" + exportDir);
+      }
       customLabel();
-      toast("已切换到 " + customState.name);
-      if (state.ch) renderCustom(state.ch);
-      else customMsg("输入汉字查看编码");
+      settingsRowInfo();
+      if (state.ch) { renderCustom(state.ch); renderBf(state.ch); }
+      else { customMsg(""); bfMsg(""); }
       return;
     }
     if (d.cmd === "zdic.result") {
@@ -422,6 +529,22 @@
       if (!d.ok) { customMsg(d.error || "读取失败"); return; }
       if (d.name) { customState.name = d.name; customLabel(); }
       renderCustomCodes(d.ch, d.codes || []);
+      return;
+    }
+    if (d.cmd === "bf.lookup") {
+      if (d.ch !== state.ch) return;
+      clearTimeout(bfState.timer);
+      if (!d.ok) { bfMsg(d.error || "读取失败"); return; }
+      if (d.name) { bfState.name = d.name; }
+      renderBfParts(d.ch, d.parts || []);
+      return;
+    }
+    if (d.cmd === "export.result") {
+      $("exportBatch").disabled = false;
+      if (d.cancelled) return;
+      if (!d.ok) { toast(d.error || "导出失败"); return; }
+      toast("已导出：" + d.path);
+      return;
     }
   }
 
@@ -692,6 +815,7 @@
     $("modalTitle").textContent = "批量查询";
     $("batchPane").classList.remove("hidden");
     $("aboutPane").classList.add("hidden");
+    $("settingsPane").classList.add("hidden");
     $("modal").classList.remove("hidden");
     $("batchInput").focus();
   }
@@ -733,7 +857,13 @@
     state.lastBatch.forEach(function (r) {
       lines.push([r.ch, r.flat, r.depth, r.st].join("\t"));
     });
-    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/tab-separated-values;charset=utf-8" });
+    var text = lines.join("\r\n");
+    if (CUSTOM_READY) {
+      $("exportBatch").disabled = true;
+      hostPost("export|" + text);
+      return;
+    }
+    var blob = new Blob(["\ufeff" + text], { type: "text/tab-separated-values;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "chaizi-batch.tsv";
@@ -753,6 +883,7 @@
     $("aboutBtn").onclick = function () {
       $("modalTitle").textContent = "关于";
       $("batchPane").classList.add("hidden");
+      $("settingsPane").classList.add("hidden");
       $("aboutPane").classList.remove("hidden");
       $("modal").classList.remove("hidden");
     };
@@ -762,7 +893,10 @@
     $("exportBatch").onclick = exportBatch;
     $("backBtn").onclick = function () { goNav(-1); };
     $("fwdBtn").onclick = function () { goNav(1); };
-    $("customPick").onclick = pickCustom;
+    $("settingsBtn").onclick = openSettings;
+    $("setIxPick").onclick = function () { pickSetting("ix"); };
+    $("setBfPick").onclick = function () { pickSetting("bf"); };
+    $("setExportPick").onclick = function () { pickSetting("export"); };
     $("zdicAuto").onclick = function () {
       zdicAuto = !zdicAuto;
       try { localStorage.setItem("chaizi.zdicAuto", zdicAuto ? "1" : "0"); } catch (e) {}
@@ -787,7 +921,7 @@
     };
     if (CUSTOM_READY) {
       window.chrome.webview.addEventListener("message", onHostMessage);
-      hostPost({ cmd: "custom.info" });
+      hostPost({ cmd: "settings.info" });
     }
     $("expandAll").onclick = function () {
       Array.prototype.forEach.call(document.querySelectorAll("#tree .node.collapsed"), function (n) {
@@ -816,9 +950,35 @@
 
   /* ---------- keymap viewer ---------- */
   var view = { open: false };
+  var MAP_RATIO = 1254 / 1108;
+
+  function mapBottom() {
+    var chips = $("history").querySelectorAll(".chip");
+    if (chips.length) return chips[chips.length - 1].getBoundingClientRect().bottom;
+    var bar = document.querySelector(".bar.bottom");
+    var pad = parseFloat(getComputedStyle(bar).paddingBottom) || 0;
+    return bar.getBoundingClientRect().bottom - pad;
+  }
+
+  /* 上沿对齐查询框上沿，下沿齐最近查询行底；宽度按图片比例，窄窗口退化为贴边 */
+  function fitMap() {
+    var card = document.querySelector(".viewer-card");
+    var img = $("viewerImg");
+    var top = $("q").getBoundingClientRect().top;
+    var ratio = (img.naturalWidth && img.naturalHeight)
+      ? img.naturalWidth / img.naturalHeight : MAP_RATIO;
+    var h = mapBottom() - top;
+    var w = h * ratio;
+    if (w > window.innerWidth) { w = window.innerWidth; h = w / ratio; }
+    card.style.top = top + "px";
+    card.style.height = h + "px";
+    card.style.width = w + "px";
+    card.style.left = ((window.innerWidth - w) / 2) + "px";
+  }
 
   function openMap() {
     view.open = true;
+    fitMap();
     $("viewer").classList.remove("hidden");
   }
   function closeMap() {
@@ -832,6 +992,8 @@
       if (e.target === this) closeMap();
     });
     $("viewerImg").addEventListener("click", function (e) { e.stopPropagation(); });
+    window.addEventListener("resize", function () { if (view.open) fitMap(); });
+    $("viewerImg").addEventListener("load", function () { if (view.open) fitMap(); });
   }
 
   window.chaiziQuery = function (ch) { query(ch); };
@@ -841,7 +1003,6 @@
     bindViewer();
     renderHistory();
     customLabel();
-    customMsg(CUSTOM_READY ? "读取中…" : "仅桌面程序支持（请在 Chaizi.exe 中使用）");
     if (/[?&]map=1/.test(location.search)) { openMap(); }
     var m = location.search.match(/[?&]c=([^&]+)/);
     if (m) {

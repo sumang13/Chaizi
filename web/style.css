@@ -100,6 +100,11 @@ main{flex:1 1 auto;display:flex;min-height:0}
 .modal-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:10px}
 #batchInput{width:100%;height:110px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
 .modal-actions{display:flex;gap:8px;margin:10px 0}
+#settingsPane{overflow:auto;min-height:0}
+.set-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.set-k{flex:0 0 6.5em;color:var(--muted);font-size:12px;letter-spacing:.5px}
+.set-v{flex:1;min-width:0;font-size:13px;color:#5c574d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-hint{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.6}
 .batch-result{overflow:auto;flex:1;min-height:0}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
@@ -129,14 +134,12 @@ td .g{font-family:var(--glyph);font-size:18px}
 .linkbtn:hover{text-decoration:underline}
 .linkbtn:disabled{color:#b9b3a6;cursor:default;text-decoration:none}
 
-.viewer{position:fixed;inset:0;z-index:20;background:rgba(20,18,14,.45);
-  display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(20,18,14,.45);cursor:zoom-out}
 .viewer.hidden{display:none}
-.viewer-card{position:relative;background:#fff;border-radius:10px;padding:8px;cursor:default;
-  box-shadow:0 18px 50px rgba(0,0,0,.35);max-width:76vw;max-height:76vh;display:flex}
-.viewer-card img{display:block;max-width:calc(76vw - 16px);max-height:calc(76vh - 16px);
-  border-radius:6px;user-select:none}
-.viewer-close{position:absolute;top:-14px;right:-14px;width:30px;height:30px;border-radius:50%;
+.viewer-card{position:absolute;left:0;top:0;background:#fff;border-radius:10px;padding:0;
+  cursor:default;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.viewer-card img{display:block;width:100%;height:100%;user-select:none}
+.viewer-close{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;
   border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;line-height:1;
   cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:0}
 .viewer-close:hover{border-color:var(--accent);color:var(--accent)}

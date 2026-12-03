@@ -10,9 +10,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.4.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.4.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.4")]
+[assembly: System.Reflection.AssemblyVersion("2.1.5.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.5.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.5")]
 
 namespace Chaizi
 {
@@ -318,6 +318,88 @@ namespace Chaizi
             File.Move(tmp, p);
         }
 
+        /* ---------- 设置（二分表 / 导出目录；音形表仍在 custom.txt） ---------- */
+
+        private static string SettingsFilePath()
+        {
+            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.txt");
+        }
+
+        private static string ReadSetting(string key)
+        {
+            try
+            {
+                var p = SettingsFilePath();
+                if (!File.Exists(p)) return null;
+                foreach (var lineRaw in File.ReadAllLines(p, Encoding.UTF8))
+                {
+                    var line = lineRaw.TrimStart('\uFEFF').TrimEnd('\r');
+                    if (line.Length == 0 || line[0] == '#') continue;
+                    var t = line.IndexOf('\t');
+                    if (t <= 0) continue;
+                    if (!string.Equals(line.Substring(0, t).Trim(), key, StringComparison.Ordinal)) continue;
+                    var v = line.Substring(t + 1).Trim();
+                    if (v.Length == 0) return null;
+                    return Path.IsPathRooted(v) ? v : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, v);
+                }
+                return null;
+            }
+            catch { return null; }
+        }
+
+        private static void WriteSetting(string key, string value)
+        {
+            var p = SettingsFilePath();
+            var lines = new System.Collections.Generic.List<string>();
+            var found = false;
+            try
+            {
+                if (File.Exists(p))
+                {
+                    foreach (var lineRaw in File.ReadAllLines(p, Encoding.UTF8))
+                    {
+                        var line = lineRaw.TrimStart('\uFEFF').TrimEnd('\r');
+                        if (line.Length == 0) continue;
+                        var t = line.IndexOf('\t');
+                        var k = t > 0 ? line.Substring(0, t).Trim() : line.Trim();
+                        if (string.Equals(k, key, StringComparison.Ordinal)) { lines.Add(key + "\t" + value); found = true; }
+                        else lines.Add(line);
+                    }
+                }
+            }
+            catch { }
+            if (!found) lines.Add(key + "\t" + value);
+            var tmp = p + ".tmp";
+            File.WriteAllText(tmp, string.Join("\r\n", lines.ToArray()) + "\r\n", new UTF8Encoding(false));
+            if (File.Exists(p)) File.Delete(p);
+            File.Move(tmp, p);
+        }
+
+        private static string ReadBfPath()
+        {
+            return ReadSetting("bf");
+        }
+
+        private void SendSettingsInfo()
+        {
+            var ix = ReadCustomPath();
+            var bf = ReadBfPath();
+            var okIx = ix != null && File.Exists(ix);
+            var okBf = bf != null && File.Exists(bf);
+            var dir = ReadSetting("export");
+            var sb = new StringBuilder();
+            sb.Append("{\"cmd\":\"settings.info\",\"ix\":{")
+              .Append("\"configured\":").Append(okIx ? "true" : "false")
+              .Append(",\"name\":").Append(JsonStr(okIx ? Path.GetFileName(ix) : ""))
+              .Append(",\"path\":").Append(JsonStr(ix))
+              .Append("},\"bf\":{")
+              .Append("\"configured\":").Append(okBf ? "true" : "false")
+              .Append(",\"name\":").Append(JsonStr(okBf ? Path.GetFileName(bf) : ""))
+              .Append(",\"path\":").Append(JsonStr(bf))
+              .Append("},\"exportDir\":").Append(JsonStr(dir)).Append("}");
+            SendHostJson(sb.ToString());
+        }
+
         private static string JsonStr(string s)
         {
             if (s == null) return "null";
@@ -356,12 +438,18 @@ namespace Chaizi
                 string s = null;
                 try { s = e.TryGetWebMessageAsString(); } catch { }
                 if (s != null && s.StartsWith("lookup|", StringComparison.Ordinal)) LookupCustom(s.Substring(7));
+                else if (s != null && s.StartsWith("bf|", StringComparison.Ordinal)) LookupBf(s.Substring(3));
+                else if (s != null && s.StartsWith("export|", StringComparison.Ordinal)) ExportBatch(s.Substring(7));
                 else if (s != null && s.StartsWith("zdic!", StringComparison.Ordinal)) FetchZdic(s.Substring(5), true);
                 else if (s != null && s.StartsWith("zdic|", StringComparison.Ordinal)) FetchZdic(s.Substring(5), false);
                 else if (s != null && s.StartsWith("hygx!", StringComparison.Ordinal)) FetchHygx(s.Substring(5), true);
                 else if (s != null && s.StartsWith("hygx|", StringComparison.Ordinal)) FetchHygx(s.Substring(5), false);
                 return;
             }
+            if (raw.IndexOf("\"settings.pick.ix\"", StringComparison.Ordinal) >= 0) { PickSettingFile("ix"); return; }
+            if (raw.IndexOf("\"settings.pick.bf\"", StringComparison.Ordinal) >= 0) { PickSettingFile("bf"); return; }
+            if (raw.IndexOf("\"settings.pick.export\"", StringComparison.Ordinal) >= 0) { PickExportDir(); return; }
+            if (raw.IndexOf("\"settings.info\"", StringComparison.Ordinal) >= 0) { SendSettingsInfo(); return; }
             if (raw.IndexOf("\"custom.pick\"", StringComparison.Ordinal) >= 0) { PickCustom(); return; }
             if (raw.IndexOf("\"custom.info\"", StringComparison.Ordinal) >= 0) { SendCustomInfo(); }
         }
@@ -848,13 +936,16 @@ namespace Chaizi
             SendLookup(ch, name, codes, null);
         }
 
-        private void PickCustom()
+        private void PickSettingFile(string which)
         {
-            var current = ReadCustomPath();
+            var isBf = which == "bf";
+            var current = isBf ? ReadBfPath() : ReadCustomPath();
             using (var dlg = new OpenFileDialog())
             {
-                dlg.Title = "选择自定义音形词库（只读）";
-                dlg.Filter = "词库文件 (*.yaml;*.txt;*.dict)|*.yaml;*.txt;*.dict|所有文件 (*.*)|*.*";
+                dlg.Title = isBf ? "选择二分表（字 + Tab + 部件）" : "选择自定义音形词库（只读）";
+                dlg.Filter = isBf
+                    ? "表格/文本 (*.tsv;*.txt)|*.tsv;*.txt|所有文件 (*.*)|*.*"
+                    : "词库文件 (*.yaml;*.txt;*.dict)|*.yaml;*.txt;*.dict|所有文件 (*.*)|*.*";
                 dlg.CheckFileExists = true;
                 try
                 {
@@ -864,24 +955,154 @@ namespace Chaizi
                 catch { }
                 if (dlg.ShowDialog(this) != DialogResult.OK)
                 {
-                    SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":false,\"cancelled\":true}");
+                    SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"" + which + "\",\"ok\":false,\"cancelled\":true}");
                     return;
                 }
-                var err = ValidateCustomFile(dlg.FileName);
+                var err = isBf ? ValidateBfFile(dlg.FileName) : ValidateCustomFile(dlg.FileName);
                 if (err != null)
                 {
-                    SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":false,\"error\":" + JsonStr(err) + "}");
+                    SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"" + which + "\",\"ok\":false,\"error\":" + JsonStr(err) + "}");
                     return;
                 }
-                try { WriteCustomPath(dlg.FileName); }
+                try
+                {
+                    if (isBf) WriteSetting("bf", dlg.FileName);
+                    else WriteCustomPath(dlg.FileName);
+                }
                 catch (Exception ex)
                 {
-                    SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":false,\"error\":" + JsonStr("保存配置失败：" + ex.Message) + "}");
+                    SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"" + which + "\",\"ok\":false,\"error\":" + JsonStr("保存配置失败：" + ex.Message) + "}");
                     return;
                 }
-                SendHostJson("{\"cmd\":\"custom.pick\",\"ok\":true,\"name\":" + JsonStr(Path.GetFileName(dlg.FileName)) +
+                SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"" + which + "\",\"ok\":true,\"name\":" + JsonStr(Path.GetFileName(dlg.FileName)) +
                     ",\"path\":" + JsonStr(dlg.FileName) + "}");
             }
+        }
+
+        private void PickExportDir()
+        {
+            var cur = ReadSetting("export");
+            using (var dlg = new FolderBrowserDialog())
+            {
+                dlg.Description = "选择批量导出 TSV 的目录";
+                dlg.ShowNewFolderButton = true;
+                if (!string.IsNullOrEmpty(cur) && Directory.Exists(cur)) dlg.SelectedPath = cur;
+                if (dlg.ShowDialog(this) != DialogResult.OK)
+                {
+                    SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"export\",\"ok\":false,\"cancelled\":true}");
+                    return;
+                }
+                try { WriteSetting("export", dlg.SelectedPath); }
+                catch (Exception ex)
+                {
+                    SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"export\",\"ok\":false,\"error\":" + JsonStr("保存配置失败：" + ex.Message) + "}");
+                    return;
+                }
+                SendHostJson("{\"cmd\":\"settings.pick\",\"which\":\"export\",\"ok\":true,\"path\":" + JsonStr(dlg.SelectedPath) + "}");
+            }
+        }
+
+        private void LookupBf(string ch)
+        {
+            var path = ReadBfPath();
+            var name = path != null ? Path.GetFileName(path) : "";
+            if (path == null)
+            {
+                SendBf(ch, name, null, "未配置二分表：在「设置」里选择文件");
+                return;
+            }
+            if (!File.Exists(path))
+            {
+                SendBf(ch, name, null, "二分表不存在：" + path);
+                return;
+            }
+
+            string text;
+            try
+            {
+                byte[] bytes;
+                using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var ms = new MemoryStream())
+                {
+                    fs.CopyTo(ms);
+                    bytes = ms.ToArray();
+                }
+                text = new UTF8Encoding(false, true).GetString(bytes).TrimStart('\uFEFF');
+            }
+            catch (DecoderFallbackException) { SendBf(ch, name, null, "二分表不是有效的 UTF-8"); return; }
+            catch (Exception ex) { SendBf(ch, name, null, "读取失败：" + ex.Message); return; }
+
+            var parts = new System.Collections.Generic.List<string>();
+            foreach (var lineRaw in text.Split('\n'))
+            {
+                var line = lineRaw.TrimEnd('\r');
+                if (line.Length == 0 || line[0] == '#') continue;
+                var t = line.IndexOf('\t');
+                if (t <= 0) continue;
+                if (!string.Equals(line.Substring(0, t), ch, StringComparison.Ordinal)) continue;
+                var val = line.Substring(t + 1).Trim();
+                if (val.Length == 0) continue;
+                foreach (var seg in val.Split(new char[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries)) parts.Add(seg);
+                break;
+            }
+            SendBf(ch, name, parts, null);
+        }
+
+        private void SendBf(string ch, string name, System.Collections.Generic.List<string> parts, string error)
+        {
+            var sb = new StringBuilder();
+            sb.Append("{\"cmd\":\"bf.lookup\",\"ch\":").Append(JsonStr(ch))
+              .Append(",\"name\":").Append(JsonStr(name))
+              .Append(",\"ok\":").Append(error == null ? "true" : "false")
+              .Append(",\"error\":").Append(error == null ? "null" : JsonStr(error))
+              .Append(",\"parts\":[");
+            if (parts != null)
+            {
+                for (var i = 0; i < parts.Count; i++)
+                {
+                    if (i > 0) sb.Append(',');
+                    sb.Append(JsonStr(parts[i]));
+                }
+            }
+            sb.Append("]}");
+            SendHostJson(sb.ToString());
+        }
+
+        private void ExportBatch(string tsv)
+        {
+            var dir = ReadSetting("export");
+            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+            {
+                using (var dlg = new FolderBrowserDialog())
+                {
+                    dlg.Description = "选择批量导出 TSV 的目录";
+                    dlg.ShowNewFolderButton = true;
+                    if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir)) dlg.SelectedPath = dir;
+                    if (dlg.ShowDialog(this) != DialogResult.OK)
+                    {
+                        SendHostJson("{\"cmd\":\"export.result\",\"ok\":false,\"cancelled\":true}");
+                        return;
+                    }
+                    dir = dlg.SelectedPath;
+                    try { WriteSetting("export", dir); } catch { }
+                }
+            }
+            var name = "chaizi-batch-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".tsv";
+            var full = Path.Combine(dir, name);
+            try
+            {
+                File.WriteAllText(full, tsv, new UTF8Encoding(true));
+                SendHostJson("{\"cmd\":\"export.result\",\"ok\":true,\"path\":" + JsonStr(full) + "}");
+            }
+            catch (Exception ex)
+            {
+                SendHostJson("{\"cmd\":\"export.result\",\"ok\":false,\"error\":" + JsonStr("写入失败：" + ex.Message) + "}");
+            }
+        }
+
+        private void PickCustom()
+        {
+            PickSettingFile("ix");
         }
 
         private static string ValidateCustomFile(string path)
@@ -921,6 +1142,45 @@ namespace Chaizi
                 valid++;
             }
             if (valid == 0) return "没有找到任何「字 + 编码」行";
+            return null;
+        }
+
+        private static string ValidateBfFile(string path)
+        {
+            byte[] bytes;
+            try
+            {
+                if (new FileInfo(path).Length > 50L * 1024 * 1024) return "文件过大（超过 50MB）";
+                using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var ms = new MemoryStream())
+                {
+                    fs.CopyTo(ms);
+                    bytes = ms.ToArray();
+                }
+            }
+            catch (Exception ex) { return "无法读取：" + ex.Message; }
+
+            string text;
+            try { text = new UTF8Encoding(false, true).GetString(bytes); }
+            catch (DecoderFallbackException) { return "文件不是有效的 UTF-8"; }
+            text = text.TrimStart('\uFEFF');
+
+            var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
+            var valid = 0;
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i];
+                if (line.Length == 0 || line[0] == '#') continue;
+                var t = line.IndexOf('\t');
+                if (t <= 0) return "第 " + (i + 1) + " 行不是「字 + 制表符 + 二分」";
+                var key = line.Substring(0, t);
+                var val = line.Substring(t + 1).Trim();
+                if (new System.Globalization.StringInfo(key).LengthInTextElements != 1)
+                    return "第 " + (i + 1) + " 行的字不是单个字符";
+                if (val.Length == 0) return "第 " + (i + 1) + " 行的二分为空";
+                valid++;
+            }
+            if (valid == 0) return "没有找到任何「字 + 二分」行";
             return null;
         }
 
