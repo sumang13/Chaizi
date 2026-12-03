@@ -22,6 +22,7 @@ for (const [url, name] of sources) {
 }
 
 const data = new Map();
+let multiAlt = 0;
 for (const [, name] of sources) {
   const txt = fs.readFileSync(path.join(cache, name), "utf8");
   for (const line of txt.split("\n")) {
@@ -30,8 +31,9 @@ for (const [, name] of sources) {
     if (!parts[0].startsWith("U+")) continue;
     const ch = parts[1];
     if (!ch) continue;
-    const alts = parts[2].split("\t").map(function (s) { return s.replace(/\[[^\]]*\]/g, "").trim(); }).filter(Boolean);
+    const alts = parts.slice(2).map(function (s) { return s.replace(/\[[^\]]*\]/g, "").trim(); }).filter(Boolean);
     if (!alts.length) continue;
+    if (alts.length > 1) multiAlt++;
     const prev = data.get(ch);
     if (prev) { for (const a of alts) if (prev.indexOf(a) < 0) prev.push(a); }
     else data.set(ch, alts);
@@ -39,5 +41,6 @@ for (const [, name] of sources) {
 }
 const obj = {};
 for (const [k, v] of data) obj[k] = v.join("\t");
+if (multiAlt === 0) throw new Error("IDS 源没有任何多拆法，解析规则可能失效");
 fs.writeFileSync(out, "window.IDS_DATA=" + JSON.stringify(obj) + ";\n", "utf8");
-console.log("entries:", data.size, "bytes:", fs.statSync(out).size);
+console.log("entries:", data.size, "multi-alt chars:", multiAlt, "bytes:", fs.statSync(out).size);

@@ -10,9 +10,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.5.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.5.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.5")]
+[assembly: System.Reflection.AssemblyVersion("2.1.6.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.6.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.6")]
 
 namespace Chaizi
 {
