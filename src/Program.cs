@@ -6,13 +6,14 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.6.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.6.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.6")]
+[assembly: System.Reflection.AssemblyVersion("2.1.7.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.1.7.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.1.7")]
 
 namespace Chaizi
 {
@@ -118,6 +119,10 @@ namespace Chaizi
         private readonly string _startChar;
         private readonly bool _wantMap;
         private WebView2 _view;
+        private CoreWebView2Environment _env;
+        private Form _verifyHost;
+        private WebView2 _verifyView;
+        private static readonly object CookieGate = new object();
         private bool _fatal;
         private bool _sizeApplied;
         private Size _expectedSize = Size.Empty;
@@ -162,6 +167,7 @@ namespace Chaizi
         public MainForm(string[] args)
         {
             _webRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web");
+            MigrateLegacyFiles();
             string first = args != null && args.Length > 0 ? args[0] : null;
             _wantMap = first == "--map";
             _startChar = (_wantMap || first == null) ? null : FirstChar(first);
@@ -252,8 +258,9 @@ namespace Chaizi
         {
             try
             {
-                var env = await CoreWebView2Environment.CreateAsync(null, UserDataFolder(), null);
-                await _view.EnsureCoreWebView2Async(env);
+                var opts = new CoreWebView2EnvironmentOptions("--disable-backgrounding-occluded-windows --disable-renderer-backgrounding");
+                _env = await CoreWebView2Environment.CreateAsync(null, UserDataFolder(), opts);
+                await _view.EnsureCoreWebView2Async(_env);
                 var core = _view.CoreWebView2;
                 core.SetVirtualHostNameToFolderMapping("app.local", _webRoot, CoreWebView2HostResourceAccessKind.Allow);
                 core.Settings.IsStatusBarEnabled = false;
@@ -289,11 +296,65 @@ namespace Chaizi
             MessageBox.Show(this, msg, "拆字查询", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        /* ---------- 用户数据目录（统一放 userdata\，更新时保留这一项即可） ---------- */
+
+        private static string _dataDir;
+        private static bool _legacyMigrated;
+
+        private static string DataDir()
+        {
+            if (_dataDir != null) return _dataDir;
+            try
+            {
+                var dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "userdata");
+                Directory.CreateDirectory(dir);
+                _dataDir = dir;
+            }
+            catch
+            {
+                var dir2 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi");
+                Directory.CreateDirectory(dir2);
+                _dataDir = dir2;
+            }
+            return _dataDir;
+        }
+
+        // 旧版把 custom.txt / settings.txt / window.txt / online-cache.tsv 放在 exe 根目录，首次运行时搬进 userdata
+        private static void MigrateLegacyFiles()
+        {
+            if (_legacyMigrated) return;
+            lock (typeof(MainForm))
+            {
+                if (_legacyMigrated) return;
+                _legacyMigrated = true;
+                MigrateOne("custom.txt");
+                MigrateOne("settings.txt");
+                MigrateOne("window.txt");
+                MigrateOne("online-cache.tsv");
+            }
+        }
+
+        private static void MigrateOne(string name)
+        {
+            try
+            {
+                var target = Path.Combine(DataDir(), name);
+                if (File.Exists(target)) return;
+                var legacy = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name);
+                if (!File.Exists(legacy))
+                    legacy = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi", name);
+                if (!File.Exists(legacy)) return;
+                if (string.Equals(legacy, target, StringComparison.OrdinalIgnoreCase)) return;
+                File.Move(legacy, target);
+            }
+            catch { }
+        }
+
         /* ---------- 自定义音形词库（只读） ---------- */
 
         private static string CustomConfigPath()
         {
-            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "custom.txt");
+            return Path.Combine(DataDir(), "custom.txt");
         }
 
         private static string ReadCustomPath()
@@ -322,7 +383,7 @@ namespace Chaizi
 
         private static string SettingsFilePath()
         {
-            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.txt");
+            return Path.Combine(DataDir(), "settings.txt");
         }
 
         private static string ReadSetting(string key)
@@ -559,25 +620,36 @@ namespace Chaizi
                     WaitTurn(ref _hygxNext);
                     // 汉语国学用十进制码位：https://www.hanyuguoxue.com/zidian/zi-30177
                     var cp = char.ConvertToUtf32(ch, 0).ToString();
-                    var html = FetchHtml("https://www.hanyuguoxue.com/zidian/zi-" + cp, "https://www.hanyuguoxue.com/");
-                    pinyin = ExtractHygxPinyin(html);
-                    // 页面内嵌的 __HYGX_ZIDIAN_DETAIL__ 有 strokeNames（服务端渲染，图片笔顺页也有）
-                    var strokes = ParseHygxStrokeNames(html);
-                    if (strokes != null)
+                    var url = "https://www.hanyuguoxue.com/zidian/zi-" + cp;
+                    var html = FetchHtml(url, "https://www.hanyuguoxue.com/");
+                    if (IsVerificationPage(html))
                     {
-                        names = string.Join("、", strokes);
-                        var codeSb = new StringBuilder();
-                        foreach (var n in strokes) codeSb.Append(StrokeCode(n));
-                        code = codeSb.ToString();
+                        // 纯 HTTP 过不了 JS 验证：用隐藏的 WebView2 跑一次挑战，取渲染后的页面
+                        var rendered = VerifyHygxPage(url);
+                        if (rendered != null && !IsVerificationPage(rendered)) html = rendered;
+                        else error = "站点要求安全验证，内嵌浏览器验证未通过；请点上方链接在浏览器打开，或稍后点「刷新」重试";
                     }
-                    if (code == null) code = FirstMatch(html, "笔顺编码</dt>\\s*<dd>\\s*(\\d+)");
-                    if (code == null) code = FirstMatch(html, "hygx-zd-stroke-codes__value\">\\s*(\\d+)");
-                    if (names == null)
+                    if (error == null)
                     {
-                        var m = Regex.Match(html, "笔顺名称</dt>\\s*<dd>(.*?)</dd>", RegexOptions.Singleline);
-                        names = m.Success ? StripTags(m.Groups[1].Value) : null;
+                        pinyin = ExtractHygxPinyin(html);
+                        // 页面内嵌的 __HYGX_ZIDIAN_DETAIL__ 有 strokeNames（服务端渲染，图片笔顺页也有）
+                        var strokes = ParseHygxStrokeNames(html);
+                        if (strokes != null)
+                        {
+                            names = string.Join("、", strokes);
+                            var codeSb = new StringBuilder();
+                            foreach (var n in strokes) codeSb.Append(StrokeCode(n));
+                            code = codeSb.ToString();
+                        }
+                        if (code == null) code = FirstMatch(html, "笔顺编码</dt>\\s*<dd>\\s*(\\d+)");
+                        if (code == null) code = FirstMatch(html, "hygx-zd-stroke-codes__value\">\\s*(\\d+)");
+                        if (names == null)
+                        {
+                            var m = Regex.Match(html, "笔顺名称</dt>\\s*<dd>(.*?)</dd>", RegexOptions.Singleline);
+                            names = m.Success ? StripTags(m.Groups[1].Value) : null;
+                        }
+                        if (pinyin == null && names == null && code == null) error = "页面中未找到拼音/笔顺";
                     }
-                    if (pinyin == null && names == null && code == null) error = "页面中未找到拼音/笔顺";
                 }
             }
             catch (RateLimitedException rex)
@@ -710,7 +782,7 @@ namespace Chaizi
             if (_cacheFile != null) return _cacheFile;
             var candidates = new string[]
             {
-                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "online-cache.tsv"),
+                Path.Combine(DataDir(), "online-cache.tsv"),
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi", "online-cache.tsv")
             };
             foreach (var p in candidates)
@@ -845,6 +917,149 @@ namespace Chaizi
                 case "撇": return '3';
                 case "点": case "捺": return '4';
                 default: return '5';
+            }
+        }
+
+        // 汉语国学的 JS 安全验证页：正文缺失，但 HTTP 200
+        private static bool IsVerificationPage(string html)
+        {
+            if (string.IsNullOrEmpty(html)) return false;
+            return html.IndexOf("正在安全验证", StringComparison.Ordinal) >= 0
+                || html.IndexOf("acw_sc__v2", StringComparison.Ordinal) >= 0
+                || html.IndexOf("正在加载 - 汉语国学", StringComparison.Ordinal) >= 0;
+        }
+
+        // 纯 HTTP 过不了 JS 验证时，用一个隐藏的 WebView2 打开页面、执行站点脚本，取渲染后的 HTML
+        private string VerifyHygxPage(string url)
+        {
+            if (_env == null) return null;
+            var tcs = new TaskCompletionSource<string>();
+            try
+            {
+                if (_view == null || !_view.IsHandleCreated) return null;
+                _view.BeginInvoke(new Action(delegate { VerifyHygxOnUi(url, tcs); }));
+            }
+            catch { return null; }
+            try
+            {
+                if (!tcs.Task.Wait(7000)) return null;
+                return tcs.Task.Result;
+            }
+            catch { return null; }
+        }
+
+        private async void VerifyHygxOnUi(string url, TaskCompletionSource<string> tcs)
+        {
+            try
+            {
+                if (_verifyView == null)
+                {
+                    _verifyHost = new HiddenForm();
+                    _verifyHost.FormBorderStyle = FormBorderStyle.None;
+                    _verifyHost.ShowInTaskbar = false;
+                    _verifyHost.StartPosition = FormStartPosition.Manual;
+                    _verifyHost.Location = new Point(-32000, -32000);
+                    _verifyHost.Size = new Size(1100, 820);
+                    _verifyView = new WebView2();
+                    _verifyView.Dock = DockStyle.Fill;
+                    _verifyHost.Controls.Add(_verifyView);
+                    _verifyHost.Show();
+                    await _verifyView.EnsureCoreWebView2Async(_env);
+                    var c0 = _verifyView.CoreWebView2;
+                    c0.Settings.AreDevToolsEnabled = false;
+                    c0.Settings.AreDefaultContextMenusEnabled = false;
+                    c0.Settings.IsStatusBarEnabled = false;
+                    c0.NewWindowRequested += delegate(object s, CoreWebView2NewWindowRequestedEventArgs e) { e.Handled = true; };
+                }
+                var core = _verifyView.CoreWebView2;
+                var nav = new TaskCompletionSource<bool>();
+                EventHandler<CoreWebView2NavigationCompletedEventArgs> h = null;
+                h = delegate(object s, CoreWebView2NavigationCompletedEventArgs e) { nav.TrySetResult(true); };
+                core.NavigationCompleted += h;
+                core.Navigate(url);
+                await Task.WhenAny(nav.Task, Task.Delay(5000));
+                core.NavigationCompleted -= h;
+                for (var i = 0; i < 8; i++)
+                {
+                    var n = await core.ExecuteScriptAsync("document.querySelectorAll('.hygx-zd-py-text').length");
+                    if (!string.IsNullOrEmpty(n) && n != "0" && n != "null") break;
+                    await Task.Delay(400);
+                }
+                var raw = await core.ExecuteScriptAsync("document.documentElement.outerHTML");
+                var html = JsStringToText(raw);
+                try
+                {
+                    var cookies = await core.CookieManager.GetCookiesAsync("https://www.hanyuguoxue.com/");
+                    lock (CookieGate)
+                    {
+                        foreach (var ck in cookies)
+                        {
+                            try { CookieJar.Add(new Uri("https://www.hanyuguoxue.com/"), new Cookie(ck.Name, ck.Value, ck.Path, ck.Domain)); } catch { }
+                        }
+                    }
+                }
+                catch { }
+                tcs.TrySetResult(html);
+            }
+            catch (Exception ex)
+            {
+                Program.Log("hygx verify: " + ex.Message);
+                tcs.TrySetResult(null);
+            }
+        }
+
+        // ExecuteScriptAsync 返回的是 JSON 字符串，还原成文本
+        private static string JsStringToText(string json)
+        {
+            if (string.IsNullOrEmpty(json)) return null;
+            if (json.Length < 2 || json[0] != '"') return json;
+            var sb = new StringBuilder(json.Length);
+            for (var i = 1; i < json.Length - 1; i++)
+            {
+                var ch = json[i];
+                if (ch != '\\') { sb.Append(ch); continue; }
+                i++;
+                if (i >= json.Length - 1) break;
+                var e = json[i];
+                switch (e)
+                {
+                    case 'n': sb.Append('\n'); break;
+                    case 'r': sb.Append('\r'); break;
+                    case 't': sb.Append('\t'); break;
+                    case 'b': sb.Append('\b'); break;
+                    case 'f': sb.Append('\f'); break;
+                    case '"': sb.Append('"'); break;
+                    case '\\': sb.Append('\\'); break;
+                    case '/': sb.Append('/'); break;
+                    case 'u':
+                        if (i + 4 < json.Length)
+                        {
+                            int code;
+                            if (int.TryParse(json.Substring(i + 1, 4), System.Globalization.NumberStyles.HexNumber, null, out code))
+                            {
+                                sb.Append((char)code);
+                                i += 4;
+                            }
+                        }
+                        break;
+                    default: sb.Append(e); break;
+                }
+            }
+            return sb.ToString();
+        }
+
+        // 不抢焦点、不出现在任务栏的隐藏窗体（放到屏幕外）
+        private sealed class HiddenForm : Form
+        {
+            protected override bool ShowWithoutActivation { get { return true; } }
+            protected override CreateParams CreateParams
+            {
+                get
+                {
+                    var cp = base.CreateParams;
+                    cp.ExStyle |= 0x08000000; // WS_EX_NOACTIVATE
+                    return cp;
+                }
             }
         }
 
@@ -1266,18 +1481,7 @@ namespace Chaizi
 
         private string SettingsPath()
         {
-            try
-            {
-                var dir = AppDomain.CurrentDomain.BaseDirectory;
-                Directory.CreateDirectory(dir);
-                return Path.Combine(dir, "window.txt");
-            }
-            catch
-            {
-                var dir2 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Chaizi");
-                Directory.CreateDirectory(dir2);
-                return Path.Combine(dir2, "window.txt");
-            }
+            return Path.Combine(DataDir(), "window.txt");
         }
 
         private void LoadBounds()

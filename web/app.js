@@ -1003,6 +1003,8 @@
     bindViewer();
     renderHistory();
     customLabel();
+    zdicAutoLabel();
+    hygxAutoLabel();
     if (/[?&]map=1/.test(location.search)) { openMap(); }
     var m = location.search.match(/[?&]c=([^&]+)/);
     if (m) {
