@@ -706,7 +706,7 @@
       if (hygxCur.ch !== ch) return;
       box.innerHTML = "";
       box.appendChild(el("span", "chip muted", "在线查询超时"));
-    }, 12000);
+    }, 20000);
   }
 
   var containsSeq = 0;

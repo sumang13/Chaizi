@@ -11,9 +11,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: System.Reflection.AssemblyVersion("2.1.7.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.1.7.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("2.1.7")]
+[assembly: System.Reflection.AssemblyVersion("2.2.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.2.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2.2.0")]
 
 namespace Chaizi
 {
@@ -123,6 +123,7 @@ namespace Chaizi
         private Form _verifyHost;
         private WebView2 _verifyView;
         private static readonly object CookieGate = new object();
+        private readonly object _hygxViewGate = new object();
         private bool _fatal;
         private bool _sizeApplied;
         private Size _expectedSize = Size.Empty;
@@ -621,14 +622,10 @@ namespace Chaizi
                     // 汉语国学用十进制码位：https://www.hanyuguoxue.com/zidian/zi-30177
                     var cp = char.ConvertToUtf32(ch, 0).ToString();
                     var url = "https://www.hanyuguoxue.com/zidian/zi-" + cp;
-                    var html = FetchHtml(url, "https://www.hanyuguoxue.com/");
-                    if (IsVerificationPage(html))
-                    {
-                        // 纯 HTTP 过不了 JS 验证：用隐藏的 WebView2 跑一次挑战，取渲染后的页面
-                        var rendered = VerifyHygxPage(url);
-                        if (rendered != null && !IsVerificationPage(rendered)) html = rendered;
-                        else error = "站点要求安全验证，内嵌浏览器验证未通过；请点上方链接在浏览器打开，或稍后点「刷新」重试";
-                    }
+                    // 站点会按客户端指纹直接掐断普通 HTTP 请求，这里统一用内嵌 WebView2 取页
+                    var html = FetchHygxViaBrowser(url);
+                    if (html == null) error = "内嵌浏览器取页失败：请点上方链接在浏览器打开，或稍后点「刷新」重试";
+                    else if (IsVerificationPage(html)) error = "站点要求安全验证，内嵌浏览器未能通过；请点上方链接在浏览器打开，或稍后点「刷新」重试";
                     if (error == null)
                     {
                         pinyin = ExtractHygxPinyin(html);
@@ -929,23 +926,26 @@ namespace Chaizi
                 || html.IndexOf("正在加载 - 汉语国学", StringComparison.Ordinal) >= 0;
         }
 
-        // 纯 HTTP 过不了 JS 验证时，用一个隐藏的 WebView2 打开页面、执行站点脚本，取渲染后的 HTML
-        private string VerifyHygxPage(string url)
+        // 用隐藏的 WebView2 打开页面（真实浏览器内核），取渲染后的 HTML
+        private string FetchHygxViaBrowser(string url)
         {
             if (_env == null) return null;
-            var tcs = new TaskCompletionSource<string>();
-            try
+            lock (_hygxViewGate)
             {
-                if (_view == null || !_view.IsHandleCreated) return null;
-                _view.BeginInvoke(new Action(delegate { VerifyHygxOnUi(url, tcs); }));
+                var tcs = new TaskCompletionSource<string>();
+                try
+                {
+                    if (_view == null || !_view.IsHandleCreated) return null;
+                    _view.BeginInvoke(new Action(delegate { VerifyHygxOnUi(url, tcs); }));
+                }
+                catch { return null; }
+                try
+                {
+                    if (!tcs.Task.Wait(12000)) return null;
+                    return tcs.Task.Result;
+                }
+                catch { return null; }
             }
-            catch { return null; }
-            try
-            {
-                if (!tcs.Task.Wait(7000)) return null;
-                return tcs.Task.Result;
-            }
-            catch { return null; }
         }
 
         private async void VerifyHygxOnUi(string url, TaskCompletionSource<string> tcs)
@@ -970,6 +970,14 @@ namespace Chaizi
                     c0.Settings.AreDefaultContextMenusEnabled = false;
                     c0.Settings.IsStatusBarEnabled = false;
                     c0.NewWindowRequested += delegate(object s, CoreWebView2NewWindowRequestedEventArgs e) { e.Handled = true; };
+                    // 拦掉页面里的广告请求，减少加载量，避免拖慢正文
+                    c0.AddWebResourceRequestedFilter("*://*.doubleclick.net/*", CoreWebView2WebResourceContext.All);
+                    c0.AddWebResourceRequestedFilter("*://*.googlesyndication.com/*", CoreWebView2WebResourceContext.All);
+                    c0.AddWebResourceRequestedFilter("*://*.googleadservices.com/*", CoreWebView2WebResourceContext.All);
+                    c0.WebResourceRequested += delegate(object s, CoreWebView2WebResourceRequestedEventArgs e)
+                    {
+                        try { e.Response = _env.CreateWebResourceResponse(null, 403, "Blocked", "text/plain"); } catch { }
+                    };
                 }
                 var core = _verifyView.CoreWebView2;
                 var nav = new TaskCompletionSource<bool>();
@@ -977,13 +985,13 @@ namespace Chaizi
                 h = delegate(object s, CoreWebView2NavigationCompletedEventArgs e) { nav.TrySetResult(true); };
                 core.NavigationCompleted += h;
                 core.Navigate(url);
-                await Task.WhenAny(nav.Task, Task.Delay(5000));
+                await Task.WhenAny(nav.Task, Task.Delay(8000));
                 core.NavigationCompleted -= h;
-                for (var i = 0; i < 8; i++)
+                for (var i = 0; i < 10; i++)
                 {
                     var n = await core.ExecuteScriptAsync("document.querySelectorAll('.hygx-zd-py-text').length");
                     if (!string.IsNullOrEmpty(n) && n != "0" && n != "null") break;
-                    await Task.Delay(400);
+                    await Task.Delay(500);
                 }
                 var raw = await core.ExecuteScriptAsync("document.documentElement.outerHTML");
                 var html = JsStringToText(raw);
